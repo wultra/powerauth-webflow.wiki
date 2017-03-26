@@ -40,7 +40,7 @@ SERVER => CLIENT
     "showCaptcha: "false"
 }
 ```
-The client displays the login form and waits for user input.
+The client displays the login form and waits for user input. Captcha is optional.
 
 ### User fills in the login form and clicks "Log In"
 
