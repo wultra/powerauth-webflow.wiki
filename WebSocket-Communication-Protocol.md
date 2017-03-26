@@ -4,20 +4,19 @@ PowerAuth 2.0 Web Auth Server uses Web Sockets for communication between the use
 
 Web Auth server uses Web Sockets for two-way communication between UI frontend and backend. The UI usually sends user input and the backend sends back responses or asynchronous requests to the UI to do actions such as showing different messages or performing redirects. Web Sockets are used to provide better responsiveness over polling, when available. All messages use the JSON format.
 
-## Communication Protocol Description
-
-### Registration of new Web Socket client
+## Registration of new Web Socket client
 
 Each web socket client needs to register to initiate communication with the Web Auth server using WebSockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "REGISTER"
 }
 ```
 
-Message from the server (direct response to client request):
+Direct response to client request:
+SERVER => CLIENT
 ```json
 {
     "action": "CONFIRM_REGISTRATION",
@@ -25,9 +24,13 @@ Message from the server (direct response to client request):
 }
 ```
 
+## Messages for user authentication
+
 ### Server asks the client to display the login form
 
-Message from the server (initiated when the authentication is required):
+This action is called when the authentication is required.
+
+SERVER => CLIENT
 ```json
 {
     "action": "DISPLAY_LOGIN_FORM",
@@ -40,7 +43,7 @@ The client displays the login form and waits for user input.
 
 ### User fills in the login form and clicks "Log In"
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "LOGIN",
@@ -56,7 +59,7 @@ The credentials value is a string - a username and password separated by colon (
 
 ### User cancels the login form
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "LOGIN_CANCELED",
@@ -67,9 +70,13 @@ Message from the client:
 
 The server handles the canceled login state.
 
+## Messages for payments
+
 ### Server asks the client to display the payment information form
 
-Message from the server (initiated when the payment is initialized):
+This action is called when the payment is initialized.
+
+SERVER => CLIENT:
 ```json
 {
     "action": "DISPLAY_PAYMENT_INFO",
@@ -83,7 +90,7 @@ The client displays the payment details and waits for user to confirm the paymen
 
 ### User confirms the payment
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "PAYMENT_CONFIRM",
@@ -96,7 +103,7 @@ The server processes the payment confirmation.
 
 ### User cancels the payment
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "PAYMENT_CANCEL",
@@ -109,7 +116,9 @@ The server processes the payment cancelation.
 
 ### Server asks the client to display the payment authorization form
 
-Message from the server (initiated when the payment authorization is required):
+This action is called when the payment authorization is required.
+
+SERVER => CLIENT
 ```json
 {
     "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
@@ -121,7 +130,7 @@ The client displays the payment authorization form and waits for user input.
 
 ### User fills in the payment authorization form and clicks "Authorize"
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "AUTHORIZE_PAYMENT",
@@ -135,7 +144,7 @@ The server processes the authorization message from the client.
 
 ### User cancels the payment authorization
 
-Message from the client:
+CLIENT => SERVER
 ```json
 {
     "action": "CANCEL_PAYMENT_AUTHORIZATION",
@@ -146,10 +155,13 @@ Message from the client:
 
 The server processes the cancel authorization message from the client.
 
+## General communication - messages and redirects
+
 ### Server asks the client to show a message
 
-Message from the server (initiated when a message needs to be displayed to the user). This message is used to display both information and error messages to the client.
+This action is called when a message needs to be displayed to the user. This message is used to display both information and error messages to the client.
 
+SERVER => CLIENT
 ```json
 {
     "action": "SHOW_MESSAGE",
@@ -160,6 +172,7 @@ Message from the server (initiated when a message needs to be displayed to the u
 ```
 
 Similarly for error messages the server would send following message:
+SERVER => CLIENT
 ```json
 {
     "action": "SHOW_MESSAGE",
@@ -170,8 +183,10 @@ Similarly for error messages the server would send following message:
 ```
 
 ### Server asks the client to close the communication channel
+
 This message is sent to terminate the communication without a redirect (the last message remains displayed, usually an error in this case).
 
+SERVER => CLIENT
 ```json
 {
     "action": "CLOSE",
@@ -182,6 +197,7 @@ This message is sent to terminate the communication without a redirect (the last
 ### Server asks the client to close the communication channel and proceed with a redirect
 This message is sent to terminate the communication with a redirect to an external URL.
 
+SERVER => CLIENT
 ```json
 {
     "action": "CLOSE_REDIRECT",
