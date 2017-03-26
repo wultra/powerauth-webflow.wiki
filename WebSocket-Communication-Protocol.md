@@ -20,7 +20,7 @@ Direct response to client request:
 SERVER => CLIENT
 ```json
 {
-    "action": "CONFIRM_REGISTRATION",
+    "action": "REGISTRATION_CONFIRM",
     "sessionId": "12345678"
 }
 ```
