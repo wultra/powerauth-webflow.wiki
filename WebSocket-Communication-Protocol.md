@@ -172,6 +172,7 @@ SERVER => CLIENT
 ```
 
 Similarly for error messages the server would send following message:
+
 SERVER => CLIENT
 ```json
 {
