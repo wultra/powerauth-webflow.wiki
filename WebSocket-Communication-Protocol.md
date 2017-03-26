@@ -47,7 +47,7 @@ The client displays the login form and waits for user input.
 CLIENT => SERVER
 ```json
 {
-    "action": "LOGIN",
+    "action": "LOGIN_CONFIRM",
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239",
     "method": "BASE64",
