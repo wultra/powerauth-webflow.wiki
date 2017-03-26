@@ -62,7 +62,7 @@ The credentials value is a string - a username and password separated by colon (
 CLIENT => SERVER
 ```json
 {
-    "action": "LOGIN_CANCELED",
+    "action": "LOGIN_CANCEL",
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
@@ -133,7 +133,7 @@ The client displays the payment authorization form and waits for user input.
 CLIENT => SERVER
 ```json
 {
-    "action": "AUTHORIZE_PAYMENT",
+    "action": "PAYMENT_AUTHORIZATION_CONFIRM",
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239",
     "authorizationCode": "54873215"
@@ -147,7 +147,7 @@ The server processes the authorization message from the client.
 CLIENT => SERVER
 ```json
 {
-    "action": "CANCEL_PAYMENT_AUTHORIZATION",
+    "action": "PAYMENT_AUTHORIZATION_CANCEL",
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
