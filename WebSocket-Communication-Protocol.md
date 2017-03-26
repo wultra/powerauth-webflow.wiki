@@ -8,7 +8,7 @@ Web Auth server uses Web Sockets for two-way communication between UI frontend a
 
 ### Registration of new Web Socket client
 
-Each web socket client needs to register to initiate communication with the Web Auth server using WebSockets. The server responds with a sessionid which is used in all future communication with this client until communication is terminated. In case the sessionid is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
+Each web socket client needs to register to initiate communication with the Web Auth server using WebSockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
 Message from the client:
 ```json
@@ -21,7 +21,7 @@ Message from the server (direct response to client request):
 ```json
 {
     "action": "CONFIRM_REGISTRATION",
-    "sessionid": "12345678"
+    "sessionId": "12345678"
 }
 ```
 
@@ -31,8 +31,9 @@ Message from the server (initiated when the authentication is required):
 ```json
 {
     "action": "DISPLAY_LOGIN_FORM",
-    "sessionid": "12345678",
-    "show_captcha: "false"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
+    "showCaptcha: "false"
 }
 ```
 The client displays the login form and waits for user input.
@@ -43,7 +44,8 @@ Message from the client:
 ```json
 {
     "action": "LOGIN",
-    "sessionid": "12345678",
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
     "method": "BASE64",
     "credentials": "dXNlcm5hbWU6cGFzc3dvcmQ=",
     "captcha": "179421"
@@ -58,7 +60,7 @@ Message from the client:
 ```json
 {
     "action": "LOGIN_CANCELED",
-    "sessionid": "12345678"
+    "sessionId": "12345678"
 }
 ```
 
@@ -70,8 +72,8 @@ Message from the server (initiated when the payment is initialized):
 ```json
 {
     "action": "DISPLAY_PAYMENT_INFO",
-    "sessionid": "12345678",
-    "transactionid": "8721456478",
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
     "amount": "100",
     "currency": "CZK"
 }
@@ -84,8 +86,8 @@ Message from the client:
 ```json
 {
     "action": "PAYMENT_CONFIRM",
-    "sessionid": "12345678",
-    "transactionid": "8721456478"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
 }
 ```
 
@@ -97,8 +99,8 @@ Message from the client:
 ```json
 {
     "action": "PAYMENT_CANCEL",
-    "sessionid": "12345678",
-    "transactionid": "8721456478"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
 ```
 
@@ -110,8 +112,8 @@ Message from the server (initiated when the payment authorization is required):
 ```json
 {
     "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
-    "transactionid": "8721456478",
-    "sessionid": "12345678"
+    "sessionid": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
 ```
 The client displays the payment authorization form and waits for user input.
@@ -122,9 +124,9 @@ Message from the client:
 ```json
 {
     "action": "AUTHORIZE_PAYMENT",
-    "sessionid": "12345678",
-    "transactionid": "8721456478",
-    "authorization_code": "54873215"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
+    "authorizationCode": "54873215"
 }
 ```
 
@@ -136,8 +138,8 @@ Message from the client:
 ```json
 {
     "action": "CANCEL_PAYMENT_AUTHORIZATION",
-    "transactionid": "8721456478",
-    "sessionid": "12345678"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
 ```
 
@@ -150,8 +152,8 @@ Message from the server (initiated when a message needs to be displayed to the u
 ```json
 {
     "action": "SHOW_MESSAGE",
-    "sessionid": "12345678",
-    "message_type": "information",
+    "sessionId": "12345678",
+    "messageType": "information",
     "message": "Payment was authorized, redirecting..."
 }
 ```
@@ -160,8 +162,8 @@ Similarly for error messages the server would send following message:
 ```json
 {
     "action": "SHOW_MESSAGE",
-    "sessionid": "12345678",
-    "message_type": "error",
+    "sessionId": "12345678",
+    "messageType": "error",
     "message": "Transaction was rejected."
 }
 ```
@@ -172,7 +174,7 @@ This message is sent to terminate the communication without a redirect (the last
 ```json
 {
     "action": "CLOSE",
-    "sessionid": "12345678"
+    "sessionId": "12345678"
 }
 ```
 
@@ -182,8 +184,8 @@ This message is sent to terminate the communication with a redirect to an extern
 ```json
 {
     "action": "CLOSE_REDIRECT",
-    "sessionid": "12345678",
-    "redirect_url": "https://...",
+    "sessionId": "12345678",
+    "redirectUrl": "https://...",
     "delay": 5
 }
 ```
