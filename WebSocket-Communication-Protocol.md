@@ -52,7 +52,7 @@ Message from the client:
 
 The credentials value is a string - a username and password separated by colon (same format as in HTTP Basic authentication). This value is base64encoded to ensure special characters are transferred properly via web sockets. Captcha value is sent only when it was requested by the server.
 
-### User cancels the login form.
+### User cancels the login form
 
 Message from the client:
 ```json
@@ -88,7 +88,7 @@ Message from the client:
 
 The server processes the authorization message from the client.
 
-### User cancels the payment authorization.
+### User cancels the payment authorization
 
 Message from the client:
 ```json
