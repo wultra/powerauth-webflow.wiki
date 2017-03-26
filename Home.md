@@ -1,1 +1,1 @@
-PowerAuth 2.0 Web Auth server is used as a frontend for multifactor authentication using PowerAuth 2.0 and the Next Step server as backends.
+PowerAuth 2.0 Web Auth server is used as a web frontend for multi-factor authentication using PowerAuth 2.0 and the Next Step server as backends.
