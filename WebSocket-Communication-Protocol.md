@@ -16,6 +16,7 @@ CLIENT => SERVER
 ```
 
 Direct response to client request:
+
 SERVER => CLIENT
 ```json
 {
