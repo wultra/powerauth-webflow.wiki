@@ -6,7 +6,7 @@ Web Auth server uses Web Sockets for two-way communication between UI frontend a
 
 ## Communication Protocol Description
 
-1. Registration of new Web Socket client
+* Registration of new Web Socket client
 
 Each web socket client needs to register to initiate communication with the Web Auth server using WebSockets. The server responds with a sessionid which is used in all future communication with this client until communication is terminated. In case the sessionid is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
@@ -25,7 +25,7 @@ Message from the server (direct response to client request):
 }
 ```
 
-2. Server asks the client to display the login form
+* Server asks the client to display the login form
 
 Message from the server (initiated when the authentication is required):
 ```json
@@ -37,7 +37,7 @@ Message from the server (initiated when the authentication is required):
 ```
 The client displays the login form and waits for user input.
 
-3. User fills in the login form and clicks "Log In"
+* User fills in the login form and clicks "Log In"
 
 Message from the client:
 ```json
@@ -52,7 +52,7 @@ Message from the client:
 
 The credentials value is a string - a username and password separated by colon (same format as in HTTP Basic authentication). This value is base64encoded to ensure special characters are transferred properly via web sockets. Captcha value is sent only when it was requested by the server.
 
-4. User cancels the login form.
+* User cancels the login form.
 
 Message from the client:
 ```json
@@ -64,7 +64,7 @@ Message from the client:
 
 The server handles the canceled login state.
 
-5. Server asks the client to display the payment authorization form
+* Server asks the client to display the payment authorization form
 
 Message from the server (initiated when the payment authornization is required):
 ```json
@@ -75,7 +75,7 @@ Message from the server (initiated when the payment authornization is required):
 ```
 The client displays the payment authorization form and waits for user input.
 
-6. User fills in the payment authorization form and clicks "Authorize"
+* User fills in the payment authorization form and clicks "Authorize"
 
 Message from the client:
 ```json
@@ -88,7 +88,7 @@ Message from the client:
 
 The server processes the authorization message from the client.
 
-7. User cancels the payment authorization.
+* User cancels the payment authorization.
 
 Message from the client:
 ```json
@@ -100,7 +100,7 @@ Message from the client:
 
 The server processes the cancel authorization message from the client.
 
-8. Server asks the client to show a message
+* Server asks the client to show a message
 
 Message from the server (initiated when a message needs to be displayed to the user). This message is used to display both information and error messages to the client.
 
@@ -123,7 +123,7 @@ Similarly for error messages the server would send following message:
 }
 ```
 
-9. Server asks the client to close the communication channel
+* Server asks the client to close the communication channel
 This message is sent to terminate the communication without a redirect (the last message remains displayed, usually an error in this case).
 
 ```json
@@ -133,7 +133,7 @@ This message is sent to terminate the communication without a redirect (the last
 }
 ```
 
-10. Server asks the client to close the communication channel and proceed with a redirect
+* Server asks the client to close the communication channel and proceed with a redirect
 This message is sent to terminate the communication with a redirect to an external URL.
 
 ```json
