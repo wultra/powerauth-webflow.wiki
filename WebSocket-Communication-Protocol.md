@@ -110,6 +110,7 @@ Message from the server (initiated when the payment authorization is required):
 ```json
 {
     "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
+    "transactionid": "8721456478",
     "sessionid": "12345678"
 }
 ```
@@ -122,6 +123,7 @@ Message from the client:
 {
     "action": "AUTHORIZE_PAYMENT",
     "sessionid": "12345678",
+    "transactionid": "8721456478",
     "authorization_code": "54873215"
 }
 ```
@@ -134,6 +136,7 @@ Message from the client:
 ```json
 {
     "action": "CANCEL_PAYMENT_AUTHORIZATION",
+    "transactionid": "8721456478",
     "sessionid": "12345678"
 }
 ```
