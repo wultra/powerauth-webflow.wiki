@@ -140,7 +140,7 @@ This message is sent to terminate the communication with a redirect to an extern
 {
     "action": "CLOSE_REDIRECT",
     "sessionid": "12345678",
-    "redirect_url": "http://...",
+    "redirect_url": "https://...",
     "delay": 5
 }
 ```
