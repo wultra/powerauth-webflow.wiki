@@ -64,9 +64,49 @@ Message from the client:
 
 The server handles the canceled login state.
 
+### Server asks the client to display the payment information form
+
+Message from the server (initiated when the payment is initialized):
+```json
+{
+    "action": "DISPLAY_PAYMENT_INFO",
+    "sessionid": "12345678",
+    "transactionid": "8721456478",
+    "amount": "100",
+    "currency": "CZK"
+}
+```
+The client displays the payment details and waits for user to confirm the payment.
+
+### User confirms the payment
+
+Message from the client:
+```json
+{
+    "action": "PAYMENT_CONFIRM",
+    "sessionid": "12345678",
+    "transactionid": "8721456478"
+}
+```
+
+The server processes the payment confirmation.
+
+### User cancels the payment
+
+Message from the client:
+```json
+{
+    "action": "PAYMENT_CANCEL",
+    "sessionid": "12345678",
+    "transactionid": "8721456478"
+}
+```
+
+The server processes the payment cancelation.
+
 ### Server asks the client to display the payment authorization form
 
-Message from the server (initiated when the payment authornization is required):
+Message from the server (initiated when the payment authorization is required):
 ```json
 {
     "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
