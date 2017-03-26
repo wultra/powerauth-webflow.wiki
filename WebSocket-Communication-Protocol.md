@@ -1,12 +1,12 @@
-PowerAuth 2.0 Web Auth Server uses Web Sockets for communication between the user interface and the Web Auth backend. This chapter describes the communication protocol.
+PowerAuth 2.0 WebAuth Server uses Web Sockets for communication between the user interface and the WebAuth backend. This chapter describes the communication protocol.
 
 ## Introduction
 
-Web Auth server uses Web Sockets for two-way communication between UI frontend and backend. The UI usually sends user input and the backend sends back responses or asynchronous requests to the UI to do actions such as showing different messages or performing redirects. Web Sockets are used to provide better responsiveness over polling, when available. All messages use the JSON format.
+WebAuth server uses Web Sockets for two-way communication between UI frontend and backend. The UI usually sends user input and the backend sends back responses or asynchronous requests to the UI to do actions such as showing different messages or performing redirects. Web Sockets are used to provide better responsiveness over polling, when available. All messages use the JSON format.
 
 ## Registration of new Web Socket client
 
-Each web socket client needs to register to initiate communication with the Web Auth server using WebSockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
+Each web socket client needs to register to initiate communication with the WebAuth server using WebSockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
 CLIENT => SERVER
 ```json
