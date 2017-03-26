@@ -60,7 +60,8 @@ Message from the client:
 ```json
 {
     "action": "LOGIN_CANCELED",
-    "sessionId": "12345678"
+    "sessionId": "12345678",
+    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
 }
 ```
 
