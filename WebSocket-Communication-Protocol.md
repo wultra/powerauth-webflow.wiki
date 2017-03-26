@@ -51,12 +51,11 @@ CLIENT => SERVER
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239",
     "method": "BASE64",
-    "credentials": "dXNlcm5hbWU6cGFzc3dvcmQ=",
-    "captcha": "179421"
+    "credentials": "dXNlcm5hbWU6cGFzc3dvcmQ="
 }
 ```
 
-The credentials value is a string - a username and password separated by colon (same format as in HTTP Basic authentication). This value is base64encoded to ensure special characters are transferred properly via web sockets. Captcha value is sent only when it was requested by the server.
+The credentials value is a string - a username and password separated by colon (same format as in HTTP Basic authentication). This value is base64encoded to ensure special characters are transferred properly via web sockets. 
 
 ### User cancels the login form
 
