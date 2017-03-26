@@ -6,7 +6,7 @@ WebAuth server uses Web Sockets for two-way communication between UI frontend an
 
 ## Registration of new Web Socket client
 
-Each web socket client needs to register to initiate communication with the WebAuth server using WebSockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
+Each web socket client needs to register to initiate communication with the WebAuth server using Web Sockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
 CLIENT => SERVER
 ```json
