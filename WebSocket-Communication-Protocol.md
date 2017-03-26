@@ -1,0 +1,1 @@
+PowerAuth 2.0 Web Auth Server uses WebSockets for communication between the user interface and Web Auth backend. This chapter descibes the communication protocol.
