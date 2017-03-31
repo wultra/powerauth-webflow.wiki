@@ -190,7 +190,7 @@ This message is sent to terminate the communication without a redirect (the last
 SERVER => CLIENT
 ```json
 {
-    "action": "CLOSE",
+    "action": "TERMINATE",
     "sessionId": "12345678"
 }
 ```
@@ -201,7 +201,7 @@ This message is sent to terminate the communication with a redirect to an extern
 SERVER => CLIENT
 ```json
 {
-    "action": "CLOSE_REDIRECT",
+    "action": "TERMINATE_REDIRECT",
     "sessionId": "12345678",
     "redirectUrl": "https://...",
     "delay": 5
