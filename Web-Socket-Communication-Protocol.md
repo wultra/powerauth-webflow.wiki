@@ -164,7 +164,7 @@ This action is called when a message needs to be displayed to the user. This mes
 SERVER => CLIENT
 ```json
 {
-    "action": "SHOW_MESSAGE",
+    "action": "DISPLAY_MESSAGE",
     "sessionId": "12345678",
     "messageType": "information",
     "message": "Payment was authorized, redirecting..."
@@ -176,7 +176,7 @@ Similarly for error messages the server would send following message:
 SERVER => CLIENT
 ```json
 {
-    "action": "SHOW_MESSAGE",
+    "action": "DISPLAY_MESSAGE",
     "sessionId": "12345678",
     "messageType": "error",
     "message": "Transaction was rejected."
