@@ -167,7 +167,7 @@ SERVER => CLIENT
     "action": "DISPLAY_MESSAGE",
     "sessionId": "12345678",
     "messageType": "information",
-    "message": "Payment was authorized, redirecting..."
+    "text": "Payment was authorized, redirecting..."
 }
 ```
 
@@ -179,7 +179,7 @@ SERVER => CLIENT
     "action": "DISPLAY_MESSAGE",
     "sessionId": "12345678",
     "messageType": "error",
-    "message": "Transaction was rejected."
+    "text": "Transaction was rejected."
 }
 ```
 
