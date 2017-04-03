@@ -4,18 +4,20 @@ There are following Maven profiles defined:
 * dev - used for development in the IDE
 * prod - used for deployment to a production environment
 
-### Development
+## Development
 
 During development you can start the backend and the frontend separately for easier continuous redeployment.
 
+### Backend
 To start the backend part in the IDE, simply point the IDE to run Main class `io.getlime.security.powerauth.app.webauth.PowerAuthWebAuthApplication` after compilation. You should see a Spring boot console in IDE log and the last message should start with "Started PowerAuthWebAuthApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
 
+### Frontend
 To start the frontend part in the IDE, use the deploy phase with "dev" Maven profile:
 `mvn deploy -P dev`
 
 Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see webpack.config.js and webpack-deploy.js). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
 
-### Production
+## Production
 
 To build the application for deployment to production or a separate test environment, run the package phase of Maven using "prod" Maven profile (this is the default profile so you can also omit it):
 `mvn package -P prod`
