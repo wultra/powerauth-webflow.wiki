@@ -8,7 +8,7 @@ There are following Maven profiles defined:
 
 During development you can start the backend and the frontend separately for easier continuous redeployment.
 
-To start the backend part in the IDE, simply point the IDE to run Main class io.getlime.security.powerauth.app.webauth.PowerAuthWebAuthApplication after compilation. You should see a Spring boot concole in IDE log and the last message should start with "Started PowerAuthWebAuthApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
+To start the backend part in the IDE, simply point the IDE to run Main class `io.getlime.security.powerauth.app.webauth.PowerAuthWebAuthApplication` after compilation. You should see a Spring boot concole in IDE log and the last message should start with "Started PowerAuthWebAuthApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
 
 To start the frontend part in the IDE, use the deploy phase with "dev" Maven profile:
 `mvn deploy -P dev`
