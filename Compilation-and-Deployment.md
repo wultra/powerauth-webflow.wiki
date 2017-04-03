@@ -1,8 +1,8 @@
 Web Auth uses Maven for compilation and packaging.
 
 There are following Maven profiles defined:
-* **dev**- used for development in the IDE
-* **prod**- used for deployment to a production environment
+* **dev** - used for development in the IDE
+* **prod** - used for deployment to a production environment
 
 ## Development
 
