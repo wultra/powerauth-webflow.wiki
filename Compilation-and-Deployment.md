@@ -15,7 +15,7 @@ To start the backend part in the IDE, simply point the IDE to run Main class `io
 To start the frontend part in the IDE, use the deploy phase with "dev" Maven profile:
 `mvn deploy -P dev`
 
-Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see webpack.config.js and webpack-deploy.js). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
+Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see [powerauth-webauth/webpack.config.js](webpack.config.js) and webpack-deploy.js). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
 
 ## Production
 
