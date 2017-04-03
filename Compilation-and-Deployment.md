@@ -16,7 +16,7 @@ To start the backend part in the IDE, simply point the IDE to run Main class:
 You should see a Spring boot console in IDE log and the last message should start with "Started PowerAuthWebAuthApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
 
 ### Frontend
-To start the frontend part in the IDE, use the deploy phase with "dev" Maven profile:
+To start the frontend part in the IDE, use the **deploy** phase with the "dev" Maven profile:
 
 `mvn deploy -P dev`
 
@@ -24,7 +24,7 @@ Maven builds the application and stops the deployment in the moment when webpack
 
 ## Production
 
-To build the application for deployment to the production or any separate test environment, run the package phase of Maven using "prod" Maven profile (this is the default profile so you can also omit it):
+To build the application for deployment to the production or any separate test environment, run the **package** phase of Maven with the "prod" Maven profile (this is the default profile so you can also omit it):
 
 `mvn package -P prod`
 
