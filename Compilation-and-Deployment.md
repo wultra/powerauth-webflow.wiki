@@ -24,7 +24,7 @@ Maven builds the application and stops the deployment in the moment when webpack
 
 ## Production
 
-To build the application for deployment to production or a separate test environment, run the package phase of Maven using "prod" Maven profile (this is the default profile so you can also omit it):
+To build the application for deployment to the production or any separate test environment, run the package phase of Maven using "prod" Maven profile (this is the default profile so you can also omit it):
 
 `mvn package -P prod`
 
