@@ -28,8 +28,11 @@ To build the application for deployment to the production or any separate test e
 
 `mvn package -P prod`
 
-The output of mvn package command is a war package located in the target folder, which you can deploy to any Java web container, such as Tomcat or any Java EE server. The package contains both backend and frontend binaries. The frontend binary size is optimized for production use. Compiled frontend code is again located in target/classes/static/built/bundle.js.
+The output of mvn package command is a war package located in the target folder. The package contains both backend and frontend binaries. The frontend binary size is optimized for production use. Compiled frontend code is again located in target/classes/static/built/bundle.js.
 
+## Deployment
+
+Once you create a war package using steps above, you can deploy the war file to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.1-SNAPSHOT.war to powerauth-webauth.war). After deployment, the application frontend should be available at http[s]://host:port/powerauth-webauth.
 
 
 
