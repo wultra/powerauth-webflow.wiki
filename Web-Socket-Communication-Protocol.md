@@ -8,8 +8,7 @@ WebAuth server uses Web Sockets for two-way communication between UI frontend an
 
 Each web socket client needs to register to initiate communication with the WebAuth server using Web Sockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
 
-CLIENT => SERVER
-topic: /topic/registration
+CLIENT => SERVER, topic: /topic/registration
 ```json
 {
     "action": "REGISTER"
@@ -18,8 +17,7 @@ topic: /topic/registration
 
 Direct response to client request:
 
-SERVER => CLIENT
-topic: /topic/registration
+SERVER => CLIENT, topic: /topic/registration
 ```json
 {
     "action": "REGISTRATION_CONFIRM",
@@ -33,8 +31,7 @@ topic: /topic/registration
 
 This action is called when the authentication is required.
 
-SERVER => CLIENT
-topic: /topic/authentication
+SERVER => CLIENT, topic: /topic/authentication
 ```json
 {
     "action": "DISPLAY_LOGIN_FORM",
@@ -47,8 +44,7 @@ The client displays the login form and waits for user input. Captcha is optional
 
 ### User fills in the login form and clicks "Log In"
 
-CLIENT => SERVER
-topic: /topic/authentication
+CLIENT => SERVER, topic: /topic/authentication
 ```json
 {
     "action": "LOGIN_CONFIRM",
@@ -63,8 +59,7 @@ The credentials value is a string - a username and password separated by colon (
 
 ### User cancels the login form
 
-CLIENT => SERVER
-topic: /topic/authentication
+CLIENT => SERVER, topic: /topic/authentication
 ```json
 {
     "action": "LOGIN_CANCEL",
@@ -81,8 +76,7 @@ The server handles the canceled login state.
 
 This action is called when the payment is initialized.
 
-SERVER => CLIENT
-topic: /topic/authorization
+SERVER => CLIENT, topic: /topic/authorization
 ```json
 {
     "action": "DISPLAY_PAYMENT_INFO",
@@ -96,8 +90,7 @@ The client displays the payment details and waits for user to confirm the paymen
 
 ### User confirms the payment
 
-CLIENT => SERVER
-topic: /topic/authorization
+CLIENT => SERVER, topic: /topic/authorization
 ```json
 {
     "action": "PAYMENT_CONFIRM",
@@ -110,8 +103,7 @@ The server processes the payment confirmation.
 
 ### User cancels the payment
 
-CLIENT => SERVER
-topic: /topic/authorization
+CLIENT => SERVER, topic: /topic/authorization
 ```json
 {
     "action": "PAYMENT_CANCEL",
@@ -126,8 +118,7 @@ The server processes the payment cancelation.
 
 This action is called when the payment authorization is required.
 
-SERVER => CLIENT
-topic: /topic/authorization
+SERVER => CLIENT, topic: /topic/authorization
 ```json
 {
     "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
@@ -139,8 +130,7 @@ The client displays the payment authorization form and waits for user input.
 
 ### User fills in the payment authorization form and clicks "Authorize"
 
-CLIENT => SERVER
-topic: /topic/authorization
+CLIENT => SERVER, topic: /topic/authorization
 ```json
 {
     "action": "PAYMENT_AUTHORIZATION_CONFIRM",
@@ -154,8 +144,7 @@ The server processes the authorization message from the client.
 
 ### User cancels the payment authorization
 
-CLIENT => SERVER
-topic: /topic/authorization
+CLIENT => SERVER, topic: /topic/authorization
 ```json
 {
     "action": "PAYMENT_AUTHORIZATION_CANCEL",
@@ -172,8 +161,7 @@ The server processes the cancel authorization message from the client.
 
 This action is called when a message needs to be displayed to the user. This message is used to display both information and error messages to the client.
 
-SERVER => CLIENT
-topic: /topic/messages
+SERVER => CLIENT, topic: /topic/messages
 ```json
 {
     "action": "DISPLAY_MESSAGE",
@@ -185,8 +173,7 @@ topic: /topic/messages
 
 Similarly for error messages the server would send following message:
 
-SERVER => CLIENT
-topic: /topic/messages
+SERVER => CLIENT, topic: /topic/messages
 ```json
 {
     "action": "DISPLAY_MESSAGE",
@@ -200,8 +187,7 @@ topic: /topic/messages
 
 This message is sent to terminate the communication without a redirect (the last message remains displayed, usually an error in this case).
 
-SERVER => CLIENT
-topic: /topic/registration
+SERVER => CLIENT, topic: /topic/registration
 ```json
 {
     "action": "TERMINATE",
@@ -212,8 +198,7 @@ topic: /topic/registration
 ### Server asks the client to close the communication channel and proceed with a redirect
 This message is sent to terminate the communication with a redirect to an external URL.
 
-SERVER => CLIENT
-topic: /topic/registration
+SERVER => CLIENT, topic: /topic/registration
 ```json
 {
     "action": "TERMINATE_REDIRECT",
