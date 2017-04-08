@@ -186,6 +186,8 @@ This message should be sent when the Credentials server receives a correct messa
 
 ### Response - internal error
 
+This error should be used for all unexpected errors.
+
 - Status Code: `500`
 - Headers:
 	- `Content-Type: application/json`
