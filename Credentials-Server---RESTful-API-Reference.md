@@ -123,7 +123,7 @@ This error should be return when password format is invalid - either it contains
     "status": "ERROR",
     "responseObject": {
         "code": "PASSWORD_FORMAT_INVALID",
-        "message": "Invalid request: username format is invalid"
+        "message": "Invalid request: password format is invalid"
     }
 }
 ```
