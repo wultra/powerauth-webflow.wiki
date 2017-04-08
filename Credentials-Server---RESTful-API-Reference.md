@@ -1,5 +1,9 @@
 PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
+There are two modes of operation:
+* *test* - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used), this method is used for testing during development
+* *production* - authentication requests are sent in production mode and real authentication against a credential store is performed
+
 ## Error handling
 
 PowerAuth 2.0 compliant Credentials Server uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down), following status codes may be returned:
@@ -48,12 +52,14 @@ Performs an authentication operation.
     "authenticate": {        
         "username": "userxyz",
         "password": "secret",
+        "authMethod": "BASIC",
         "requestType": "test"
     }
 }
 ```
 
-The requestType values are either "test" or "production".
+* The requestType values are either "test" or "production".
+* The only currently supported authentication method is BASIC, however this field is present for future extensions of the API.
 
 ### Response - authentication succeeded
 
@@ -135,6 +141,23 @@ This message should be sent when the Credentials server receives a correct messa
     }
 }
 ```
+
+### Response - authMethod is missing or empty
+
+- Status Code: `400`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "AUTH_METHOD_MISSING",
+        "message": "Invalid request: authMethod is missing"
+    }
+}
+```
+
 
 ### Response - username format is invalid
 
