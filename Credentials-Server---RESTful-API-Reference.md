@@ -34,7 +34,7 @@ Performs an authentication operation.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/authorization</code></td>
+		<td><code>/authentication</code></td>
 	</tr>
 </table>
 
