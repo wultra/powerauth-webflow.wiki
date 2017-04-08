@@ -194,6 +194,23 @@ This error should be return when password format is invalid - either it contains
 }
 ```
 
+### Response - unsupported authentication method (currently only BASIC method is supported)
+
+- Status Code: `400`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "AUTH_METHOD_UNSUPPORTED",
+        "message": "Invalid request: method is not supported"
+    }
+}
+```
+
+
 ### Response - requestType is invalid (does not contain 'TEST' or 'PROD')
 
 - Status Code: `400`
