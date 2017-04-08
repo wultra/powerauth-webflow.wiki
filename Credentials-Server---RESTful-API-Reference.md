@@ -58,8 +58,8 @@ Performs an authentication operation.
 }
 ```
 
-* The requestType values are either "TEST" or "PROD".
 * The only currently supported authentication method is BASIC, however this field is present for future extensions of the API.
+* The requestType values are either "TEST" or "PROD", as explained above.
 
 ### Response - authentication succeeded
 
