@@ -49,12 +49,10 @@ Performs an authentication operation.
 
 ```json
 {
-    "authenticate": {        
-        "username": "userxyz",
-        "password": "secret",
-        "authMethod": "BASIC",
-        "requestType": "TEST"
-    }
+    "username": "userxyz",
+    "password": "secret",
+    "authMethod": "BASIC",
+    "requestType": "TEST"
 }
 ```
 
