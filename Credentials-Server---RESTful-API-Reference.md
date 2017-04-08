@@ -59,7 +59,7 @@ Performs an authentication operation.
 ```
 
 * The only currently supported authentication method is BASIC, however this field is present for future extensions of the API.
-* The requestType values are either "TEST" or "PROD", as explained above.
+* The requestType values are either "TEST" or "PROD", as explained in the introduction text.
 
 ### Response - authentication succeeded
 
