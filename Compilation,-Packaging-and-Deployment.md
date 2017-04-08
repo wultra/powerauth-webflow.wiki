@@ -4,7 +4,9 @@ There are following Maven profiles defined:
 * **dev** - used for development in the IDE
 * **prod** - used for deployment to a production environment
 
-Path to the pom.xml file: lime-security-powerauth-webauth/powerauth-webauth/pom.xml
+Path to the pom.xml file: 
+
+`lime-security-powerauth-webauth/powerauth-webauth/pom.xml`
 
 ## Development
 
