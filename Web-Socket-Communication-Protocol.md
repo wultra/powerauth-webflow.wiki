@@ -50,7 +50,7 @@ CLIENT => SERVER, topic: /topic/authentication
     "action": "LOGIN_CONFIRM",
     "sessionId": "12345678",
     "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-    "method": "BASE64",
+    "method": "BASIC_BASE64",
     "credentials": "dXNlcm5hbWU6cGFzc3dvcmQ="
 }
 ```
