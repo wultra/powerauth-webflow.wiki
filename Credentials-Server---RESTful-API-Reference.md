@@ -1,7 +1,7 @@
 PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
 There are two modes of operation:
-* **test** - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used), this mode is used for testing during development
+* **test** - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used for testing), this mode is used for testing during development
 * **production** - authentication requests are sent in production mode and real authentication against a credential store is performed, this mode is used for real deployment
 
 ## Error handling
