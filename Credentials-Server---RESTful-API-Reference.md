@@ -96,7 +96,7 @@ This message should be sent when the Credentials server receives a correct messa
 
 ### Response - username format is invalid
 
-This error should be return when username format is invalid - either it contains unsupported characters or it is too long.
+This error should be return when username format is invalid - either it contains unsupported characters or it is empty or too long.
 
 - Status Code: `400`
 - Headers:
@@ -114,7 +114,7 @@ This error should be return when username format is invalid - either it contains
 
 ### Response - password format is invalid
 
-This error should be return when password format is invalid - either it contains unsupported characters or it is too long.
+This error should be return when password format is invalid - either it contains unsupported characters or it is empty or too long.
 
 - Status Code: `400`
 - Headers:
