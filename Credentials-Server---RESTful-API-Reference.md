@@ -1,8 +1,8 @@
 PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
 There are two modes of operation:
-* **test** - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used for testing), this mode is used for testing during development
-* **production** - authentication requests are sent in production mode and real authentication against a credential store is performed, this mode is used for real deployment
+* **TEST** - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used for testing), this mode is used for testing during development
+* **PROD** - authentication requests are sent in production mode and real authentication against a credential store is performed, this mode is used for real deployment
 
 ## Error handling
 
@@ -53,12 +53,12 @@ Performs an authentication operation.
         "username": "userxyz",
         "password": "secret",
         "authMethod": "BASIC",
-        "requestType": "test"
+        "requestType": "TEST"
     }
 }
 ```
 
-* The requestType values are either "test" or "production".
+* The requestType values are either "TEST" or "PROD".
 * The only currently supported authentication method is BASIC, however this field is present for future extensions of the API.
 
 ### Response - authentication succeeded
@@ -126,22 +126,6 @@ This message should be sent when the Credentials server receives a correct messa
 }
 ```
 
-### Response - requestType is missing or empty
-
-- Status Code: `400`
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-    "status": "ERROR",
-    "responseObject": {
-        "code": "REQUEST_TYPE_MISSING",
-        "message": "Invalid request: requestType is missing"
-    }
-}
-```
-
 ### Response - authMethod is missing or empty
 
 - Status Code: `400`
@@ -158,6 +142,21 @@ This message should be sent when the Credentials server receives a correct messa
 }
 ```
 
+### Response - requestType is missing or empty
+
+- Status Code: `400`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "REQUEST_TYPE_MISSING",
+        "message": "Invalid request: requestType is missing"
+    }
+}
+```
 
 ### Response - username format is invalid
 
@@ -195,7 +194,7 @@ This error should be return when password format is invalid - either it contains
 }
 ```
 
-### Response - requestType is invalid (does not contain 'test' or 'production')
+### Response - requestType is invalid (does not contain 'TEST' or 'PROD')
 
 - Status Code: `400`
 - Headers:
