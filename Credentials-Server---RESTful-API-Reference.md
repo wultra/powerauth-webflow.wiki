@@ -138,6 +138,8 @@ This message should be sent when the Credentials server receives a correct messa
 
 ### Response - username format is invalid
 
+This error should be return when username format is invalid - either it contains unsupported characters or it is too long.
+
 - Status Code: `400`
 - Headers:
 	- `Content-Type: application/json`
@@ -146,7 +148,7 @@ This message should be sent when the Credentials server receives a correct messa
 {
     "status": "ERROR",
     "responseObject": {
-        "code": USERNAME_FORMAT_INVALID",
+        "code": "USERNAME_FORMAT_INVALID",
         "message": "Invalid request: username format is invalid"
     }
 }
@@ -154,6 +156,8 @@ This message should be sent when the Credentials server receives a correct messa
 
 ### Response - password format is invalid
 
+This error should be return when password format is invalid - either it contains unsupported characters or it is too long.
+
 - Status Code: `400`
 - Headers:
 	- `Content-Type: application/json`
@@ -162,7 +166,7 @@ This message should be sent when the Credentials server receives a correct messa
 {
     "status": "ERROR",
     "responseObject": {
-        "code": PASSWORD_FORMAT_INVALID",
+        "code": "PASSWORD_FORMAT_INVALID",
         "message": "Invalid request: username format is invalid"
     }
 }
