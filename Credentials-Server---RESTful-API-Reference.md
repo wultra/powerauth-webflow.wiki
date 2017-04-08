@@ -69,7 +69,7 @@ Performs an authentication operation.
 
 ```json
 {
-    "status": "OK",
+    "status": "AUTH_SUCCESS",
     "userId": "12345678"
 }
 ```
@@ -88,7 +88,7 @@ This message should be sent when the Credentials server receives a correct messa
 {
     "status": "ERROR",
     "responseObject": {
-        "code": "AUTH_FAILED",
+        "code": "AUTH_FAIL",
         "message": "User authentication failed"
     }
 }
