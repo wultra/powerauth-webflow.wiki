@@ -1,13 +1,16 @@
 PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
-## Error handling
+## Status codes and error handling
 
-PowerAuth 2.0 compliant Credentials Server uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down), following status codes may be returned:
+PowerAuth 2.0 compliant Credentials Server uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
+
+The list of expected status codes during authentication:
 
 | Code | Description |
 |------|-------------|
-| 200  | OK response, no issues |
-| 400  | Issue with a request format, or issue of the business logic |
+| 200  | OK response, user was authenticated |
+| 400  | Bad request - username and/or password is missing or has invalid format |
+| 401  | Authentication failed - you can provide reason in the message in case it is available |
 
 All error responses that are produced by the Credentials Server should have following body:
 
@@ -46,13 +49,12 @@ Performs an authentication operation.
 ```json
 {
     "username": "userxyz",
-    "password": "secret",
+    "password": "s3cret",
     "type": "BASIC"
 }
 ```
 
 * The only currently supported authentication method is BASIC, however this field is present for future extensions of the API.
-* The requestType values are either "TEST" or "PROD", as explained in the introduction text.
 
 ### Response - authentication succeeded
 
@@ -94,7 +96,7 @@ When the authentication fails because of another reason, such as too many attemp
     "status": "ERROR",
     "responseObject": {
         "code": "AUTH_FAIL",
-        "message": "User authentication failed (maximum number of attempts exceeded for given username)"
+        "message": "User authentication failed, reason: maximum number of attempts exceeded for given username"
     }
 }
 ```
