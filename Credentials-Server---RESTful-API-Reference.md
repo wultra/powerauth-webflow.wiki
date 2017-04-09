@@ -1,9 +1,5 @@
 PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
-There are two modes of operation:
-* **TEST** - authentication requests are sent in test mode and real authentication is not performed (predefined list of usernames and passwords is used for testing), this mode is used for testing during development
-* **PROD** - authentication requests are sent in production mode and real authentication against a credential store is performed, this mode is used for real deployment
-
 ## Error handling
 
 PowerAuth 2.0 compliant Credentials Server uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down), following status codes may be returned:
@@ -51,8 +47,7 @@ Performs an authentication operation.
 {
     "username": "userxyz",
     "password": "secret",
-    "authMethod": "BASIC",
-    "requestType": "TEST"
+    "type": "BASIC"
 }
 ```
 
@@ -92,6 +87,19 @@ This message should be sent when the Credentials server receives a correct messa
 }
 ```
 
+When the authentication fails because of another reason, such as too many attempts to authenticate for given username, return:
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "AUTH_FAIL",
+        "message": "User authentication failed (maximum number of attempts exceeded for given username)"
+    }
+}
+```
+
+
 ### Response - username format is invalid
 
 This error should be return when username format is invalid - either it contains unsupported characters or it is empty or too long.
@@ -128,7 +136,7 @@ This error should be return when password format is invalid - either it contains
 }
 ```
 
-### Response - unsupported authentication method (currently only BASIC method is supported)
+### Response - unsupported authentication type (currently only BASIC type is supported)
 
 - Status Code: `400`
 - Headers:
@@ -140,23 +148,6 @@ This error should be return when password format is invalid - either it contains
     "responseObject": {
         "code": "AUTH_METHOD_UNSUPPORTED",
         "message": "Invalid request: method is not supported"
-    }
-}
-```
-
-
-### Response - requestType is invalid (does not contain 'TEST' or 'PROD')
-
-- Status Code: `400`
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-    "status": "ERROR",
-    "responseObject": {
-        "code": "REQUEST_TYPE_INVALID",
-        "message": "Invalid request: requestType is invalid"
     }
 }
 ```
