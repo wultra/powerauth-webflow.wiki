@@ -173,7 +173,7 @@ This error should be used for all unexpected errors.
 {
     "status": "ERROR",
     "responseObject": {
-        "code": INTERNAL_SERVER_ERROR",
+        "code": "INTERNAL_SERVER_ERROR",
         "message": "Exception occurred at ..."
     }
 }
