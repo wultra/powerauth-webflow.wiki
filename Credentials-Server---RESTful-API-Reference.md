@@ -48,9 +48,11 @@ Performs an authentication operation.
 
 ```json
 {
-    "username": "userxyz",
-    "password": "s3cret",
-    "type": "BASIC"
+    "requestObject": {
+        "username": "userxyz",
+        "password": "s3cret",
+        "type": "BASIC"
+    }
 }
 ```
 
@@ -65,7 +67,9 @@ Performs an authentication operation.
 ```json
 {
     "status": "SUCCESS",
-    "userId": "12345678"
+    "responseObject": {
+        "userId": "12345678"
+    }
 }
 ```
 
