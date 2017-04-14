@@ -66,7 +66,7 @@ Performs an authentication operation.
 
 ```json
 {
-    "status": "SUCCESS",
+    "status": "OK",
     "responseObject": {
         "userId": "12345678"
     }
