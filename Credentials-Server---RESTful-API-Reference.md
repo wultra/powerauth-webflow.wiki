@@ -87,7 +87,7 @@ This message should be sent when the Credentials server receives a correct messa
 {
     "status": "ERROR",
     "responseObject": {
-        "code": "AUTH_FAIL",
+        "code": "AUTHENTICATION_FAILED",
         "message": "User authentication failed"
     }
 }
@@ -99,34 +99,16 @@ When the authentication fails because of another reason, such as too many attemp
 {
     "status": "ERROR",
     "responseObject": {
-        "code": "AUTH_FAIL",
+        "code": "AUTHENTICATION_FAILED",
         "message": "User authentication failed, reason: maximum number of attempts exceeded for given username"
     }
 }
 ```
 
 
-### Response - username format is invalid
+### Response - input validation errors
 
-This error should be return when username format is invalid - either it contains unsupported characters or it is empty or too long.
-
-- Status Code: `400`
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-    "status": "ERROR",
-    "responseObject": {
-        "code": "USERNAME_FORMAT_INVALID",
-        "message": "Invalid request: username format is invalid"
-    }
-}
-```
-
-### Response - password format is invalid
-
-This error should be return when password format is invalid - either it contains unsupported characters or it is empty or too long.
+This error should be returned when username or password format is invalid - either it contains unsupported characters or it is empty or too long. This error is also used when authentication type is not supported.
 
 - Status Code: `400`
 - Headers:
@@ -136,27 +118,13 @@ This error should be return when password format is invalid - either it contains
 {
     "status": "ERROR",
     "responseObject": {
-        "code": "PASSWORD_FORMAT_INVALID",
-        "message": "Invalid request: password format is invalid"
+        "code": "INPUT_INVALID",
+        "message": "Invalid request: username is empty"
     }
 }
 ```
 
-### Response - unsupported authentication type (currently only BASIC type is supported)
-
-- Status Code: `400`
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-    "status": "ERROR",
-    "responseObject": {
-        "code": "AUTH_METHOD_UNSUPPORTED",
-        "message": "Invalid request: method is not supported"
-    }
-}
-```
+For more information, see classes AuthenticationRequestValidator and DefaultExceptionResolver.
 
 ### Response - internal error
 
