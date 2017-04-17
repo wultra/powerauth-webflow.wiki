@@ -120,7 +120,7 @@ This error should be returned when username or password format is invalid - eith
     "status": "ERROR",
     "responseObject": {
         "code": "INPUT_INVALID",
-        "message": "Invalid request: username is empty"
+        "message": "Input validation failed: username is empty"
     }
 }
 ```
