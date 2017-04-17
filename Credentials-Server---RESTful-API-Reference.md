@@ -9,8 +9,9 @@ The list of expected status codes during authentication:
 | Code | Description |
 |------|-------------|
 | 200  | OK response, user was authenticated |
-| 400  | Bad request - username and/or password is missing or has invalid format |
+| 400  | Invalid input - username and/or password is missing or has invalid format, unsupported authentication tyepe |
 | 401  | Authentication failed - you can provide reason in the message in case it is available |
+| 500  | Server errors - provide error details in the message |
 
 All error responses that are produced by the Credentials Server should have following body:
 
@@ -138,7 +139,7 @@ This error should be used for all unexpected errors.
 {
     "status": "ERROR",
     "responseObject": {
-        "code": "INTERNAL_SERVER_ERROR",
+        "code": "ERROR_GENERIC",
         "message": "Exception occurred at ..."
     }
 }
