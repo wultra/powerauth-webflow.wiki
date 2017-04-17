@@ -9,7 +9,7 @@ The list of expected status codes during authentication:
 | Code | Description |
 |------|-------------|
 | 200  | OK response, user was authenticated |
-| 400  | Invalid input - username and/or password is missing or has invalid format, unsupported authentication tyepe |
+| 400  | Invalid input - username and/or password has invalid format, unsupported authentication tyepe |
 | 401  | Authentication failed - you can provide reason in the message in case it is available |
 | 500  | Server errors - provide error details in the message |
 
