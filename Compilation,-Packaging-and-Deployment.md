@@ -19,21 +19,6 @@ Other dependencies are resolved automatically by Maven by downloading packages f
 
 Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artifacts. The war files will be built in target subfolders of project folders. In case the compilation fails, check for missing PowerAuth dependencies to be installed.
 
-## Database Setup
-
-Web Flow requires an SQL database to store data. It has been tested extensively with MySQL, however it should work with any JDBC-compliant database.
-
-Steps to set up the database for Web Flow:
-* Create a new database or reuse an existing PowerAuth 2.0 database.
-* Copy the JDBC driver to the lib folder of your application server.
-* Configure the following datasource properties in application.properties (in Tomcat it should be stored in the lib folder):
-  * spring.datasource.url=jdbc:mysql://localhost:3306/powerauth
-  * spring.datasource.username=powerauth
-  * spring.datasource.password=********
-  * spring.datasource.driver-class-name=com.mysql.jdbc.Driver
-* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
-* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data) script to load initial data.
-
 ## Deployment
 
 Once you create a war package using steps above and set up database for Web Flow, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.15-SNAPSHOT.war to powerauth-webauth.war). After deployment, the client application frontend should be available at http[s]://host:port/powerauth-webauth-client.
@@ -43,6 +28,8 @@ The following war files need to be deployed for a fully functional demo of Web F
 * powerauth-nextstep.war - the Next Step service
 * powerauth-credential-server-sample.war - a simple Credential Service for user authentication
 * powerauth-webauth-client.war - demo client application
+
+The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/lime-security-powerauth-webauth/wiki/Web-Flow-Installation-Manual).
 
 ## Testing Web Flow
 
