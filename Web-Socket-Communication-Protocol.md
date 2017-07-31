@@ -1,4 +1,4 @@
-Web Flow uses Web Sockets to deliver a better user experience with instant reaction to authorization events. This chapter describes the communication protocol.
+Web Flow uses Web Sockets to deliver a better user experience with instant reaction of the web user interface to authorization events. This chapter describes the communication protocol.
 
 ## Introduction
 
