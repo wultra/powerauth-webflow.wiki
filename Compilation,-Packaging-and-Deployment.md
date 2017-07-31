@@ -46,7 +46,7 @@ The following war files need to be deployed for a fully functional demo of Web F
 
 
 
-## Maven Profiles (advanced topic)
+## Maven Profiles (Advanced)
 
 There are following Maven profiles defined:
 * **dev** - used for development in the IDE
