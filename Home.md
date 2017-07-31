@@ -1,1 +1,1 @@
-PowerAuth 2.0 WebAuth provides Federated Authentication and Authorization services for web applications. WebAuth leverages PowerAuth 2.0 and PowerAuth 2.0 Next Step servers on the backend.
+PowerAuth 2.0 Web Flow provides Federated Authentication and Authorization services for web applications. Web Flow leverages PowerAuth 2.0 and PowerAuth 2.0 Push server to deliver push messages to mobile clients.
