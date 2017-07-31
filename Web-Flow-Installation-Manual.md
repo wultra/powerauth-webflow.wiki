@@ -76,9 +76,9 @@ Copy XML files from "configurations.zip" file to "/opt/tomcat/conf/Catalina/loca
 
 For example, modify addresses in XML files, so that the addresses and database properties are correct. Make sure to use absolute URL, not reference to `localhost`, for example:
 
-`<Parameter name="powerauth.credentials.service.url" value="http://10.60.5.19:8080/powerauth-credential-server-sample"/>`
+`<Parameter name="powerauth.credentials.service.url" value="http://127.0.0.1:8080/powerauth-credential-server-sample"/>`
 
-`<Parameter name="powerauth.nextstep.service.url" value="http://10.60.5.19:8080/powerauth-nextstep"/>`
+`<Parameter name="powerauth.nextstep.service.url" value="http://127.0.0.1:8080/powerauth-nextstep"/>`
 
 ### Copy applications
 
