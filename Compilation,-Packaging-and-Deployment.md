@@ -7,8 +7,8 @@ Web Flow can be deployed to any Java web container (such as Tomcat) using war ar
 In order to build Web Flow using Maven, following PowerAuth dependencies need to be satisfied:
 
 * [powerauth-restful-security-spring](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-security-spring)
-* [rest-model-base](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-model)
 * [powerauth-push-client](https://github.com/lime-company/powerauth-push-server/tree/master/powerauth-push-client)
+* [rest-model-base](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-model)
 * [lime-java-core](https://github.com/lime-company/lime-java-core)
 
 These projects should be installed into local Maven repository using the "install" goal before building Web Flow.
