@@ -26,7 +26,9 @@ Installation of Bouncy Castle is done in two steps:
 * Create a Bouncy Castle provider entry in the $JAVA_HOME/jre/lib/security/java.security file
 
 The entry to java.security will look something like the following:
-security.provider.N=org.bouncycastle.jce.provider.BouncyCastleProvider
+
+`security.provider.N=org.bouncycastle.jce.provider.BouncyCastleProvider`
+
 Replace N with the order of precedence you would like to give Bouncy Castle in comparison to the other providers in the file. Recommended would be the last entry in the list - N being the highest number in the list. Warning: Configuring Bouncy Castle as the first provider (security.provider.1) may cause JVM errors.
 
 You can get the Bouncy Castle provider here:
