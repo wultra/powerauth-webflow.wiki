@@ -46,7 +46,7 @@ Change owner of the files to "tomcat" user:
 
 ### Customize application
 
-Copy contents of "ext-resources.zip" folder to "/opt/ext-resources".
+Create folder "/opt/ext-resources".
 
 Change owner of the "/opt/ext-resources" to "tomcat:tomcat":
 
@@ -56,10 +56,24 @@ Change owner of the "/opt/ext-resources" to "tomcat:tomcat":
 
 `$ sudo chmod -R -x+X /opt/ext-resources/`
 
+Copy all resources which you want to modify into this folder. See resources in projects powerauth-webauth and powerauth-webauth-i18n which contain original resources which can be modified for the concrete installation.
+
 ### Add required libraries
+
+#### Oracle:
 Copy "ojdbc6.jar" to "/opt/tomcat/lib" folder, so that the Oracle DB connector is on classpath. You can get the required JAR here:
 
 https://mvnrepository.com/artifact/oracle/ojdbc6/11.2.0.3
+
+#### MySQL:
+
+Copy "mysql-connector-java-6.0.6.jar" to "/opt/tomtact/lib" folder, so that the MySQL DB connector is on classpath. You can get the required JAR here:
+
+http://central.maven.org/maven2/mysql/mysql-connector-java/6.0.6
+
+#### Other databases
+
+Find the JDBC client driver for the database and install it using similar steps as the steps above.
 
 ### Fix address configurations on Tomcat
 
@@ -68,7 +82,10 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct ad
 `<Connector port="8080" protocol="HTTP/1.1" address="10.x.x.x" connectionTimeout="20000" redirectPort="8443" />`
 
 ### Create database schema
-Use scripts in "sql-schema.zip" file to create the default database schema.
+
+* Create a new database or reuse an existing PowerAuth 2.0 database.
+* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
+* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data) script to load initial data.
 
 ### Copy and update application configurations
 
@@ -82,7 +99,7 @@ For example, modify addresses in XML files, so that the addresses and database p
 
 ### Copy applications
 
-Copy WAR files from "applications.zip" file to "/opt/tomcat/webapps".
+Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/lime-security-powerauth-webauth/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
 
 ### Starting Tomcat
 
