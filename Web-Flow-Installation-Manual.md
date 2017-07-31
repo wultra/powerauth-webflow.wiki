@@ -87,15 +87,53 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct ad
 * Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
 * Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data) script to load initial data.
 
-### Copy and update application configurations
+### Update application configurations
 
-Copy XML files from "configurations.zip" file to "/opt/tomcat/conf/Catalina/localhost". Then, update configurations in the files to reflect expected values.
-
-For example, modify addresses in XML files, so that the addresses and database properties are correct. Make sure to use absolute URL, not reference to `localhost`, for example:
+Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, update configurations in the files to reflect expected values. Make sure to use absolute URL, not reference to `localhost`, for example:
 
 `<Parameter name="powerauth.credentials.service.url" value="http://10.x.x.x:8080/powerauth-credential-server-sample"/>`
 
 `<Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>`
+
+#### powerauth-webauth.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- PowerAuth 2.0 Credential Service URL -->
+    <Parameter name="powerauth.credentials.service.url" value="http://10.x.x.x:8080/powerauth-credential-server-sample"/>
+
+    <!-- PowerAuth 2.0 Next Step Service URL -->
+    <Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>
+
+    <!-- PowerAuth 2.0 Server Service URL -->
+    <Parameter name="powerauth.service.url" value="http://10.x.x.x:8080/powerauth-java-server/soap"/>
+
+    <!-- PowerAuth 2.0 Server Service Security Settings -->
+    <Parameter name="powerauth.service.security.clientToken" value=""/>
+    <Parameter name="powerauth.service.security.clientSecret" value=""/>
+    <Parameter name="powerauth.service.ssl.acceptInvalidSslCertificate" value="false"/>
+
+    <!-- PowerAuth 2.0 Push Server URL -->
+    <Parameter name="powerauth.push.service.url" value="http://10.x.x.x:8080/powerauth-push-server"/>
+    <Parameter name="powerauth.push.service.appId" value="2"/>
+
+    <!-- PowerAuth 2.0 WebFlow Page Customization -->
+    <Parameter name="powerauth.webauth.page.title" value="XYZ Bank - Web Authentication"/>
+    <Parameter name="powerauth.webauth.page.ext-resources.location" value="file:/opt/ext-resources/"/>
+    <Parameter name="powerauth.webauth.page.custom-css.url" value=""/>
+
+    <!-- Database Configuration - JDBC -->
+    <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
+    <Parameter name="spring.datasource.username" value="powerauth"/>
+    <Parameter name="spring.datasource.password" value="********"/>
+    <Parameter name="spring.datasource.driver-class-name" value="oracle.jdbc.OracleDriver"/>
+    <Parameter name="spring.jpa.hibernate.ddl-auto" value="none"/>
+    <Parameter name="spring.jpa.properties.hibernate.default_schema" value="powerauth"/>
+
+</Context>
+```
 
 ### Copy applications
 
