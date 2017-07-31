@@ -85,7 +85,7 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct ad
 
 * Create a new database or reuse an existing PowerAuth 2.0 database.
 * Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
-* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data) script to load initial data.
+* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data.sql) script to load initial data.
 
 ### Update application configurations
 
@@ -123,6 +123,115 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
     <Parameter name="powerauth.webauth.page.title" value="XYZ Bank - Web Authentication"/>
     <Parameter name="powerauth.webauth.page.ext-resources.location" value="file:/opt/ext-resources/"/>
     <Parameter name="powerauth.webauth.page.custom-css.url" value=""/>
+
+    <!-- Database Configuration - JDBC -->
+    <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
+    <Parameter name="spring.datasource.username" value="powerauth"/>
+    <Parameter name="spring.datasource.password" value="********"/>
+    <Parameter name="spring.datasource.driver-class-name" value="oracle.jdbc.OracleDriver"/>
+    <Parameter name="spring.jpa.hibernate.ddl-auto" value="none"/>
+    <Parameter name="spring.jpa.properties.hibernate.default_schema" value="powerauth"/>
+
+</Context>
+```
+
+#### powerauth-java-server.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- Database Configuration - JDBC -->
+    <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
+    <Parameter name="spring.datasource.username" value="powerauth"/>
+    <Parameter name="spring.datasource.password" value="********"/>
+    <Parameter name="spring.datasource.driver-class-name" value="oracle.jdbc.OracleDriver"/>
+    <Parameter name="spring.jpa.hibernate.ddl-auto" value="none"/>
+    <Parameter name="spring.jpa.properties.hibernate.default_schema" value="powerauth"/>
+
+    <!-- Application Configuration -->
+    <Parameter name="powerauth.service.applicationName" value="powerauth"/>
+    <Parameter name="powerauth.service.applicationDisplayName" value="PowerAuth 2.0 Server"/>
+    <Parameter name="powerauth.service.applicationEnvironment" value=""/>
+
+    <!-- Security Configuration -->
+    <Parameter name="powerauth.service.restrictAccess" value="false"/>
+
+</Context>
+```
+
+#### powerauth-admin.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- PowerAuth 2.0 Server Service URL -->
+    <Parameter name="powerauth.service.url" value="http://10.x.x.x:8080/powerauth-java-server/soap"/>
+
+</Context>
+```
+
+#### powerauth-nextstep.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- Database Configuration - JDBC -->
+    <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
+    <Parameter name="spring.datasource.username" value="powerauth"/>
+    <Parameter name="spring.datasource.password" value="********"/>
+    <Parameter name="spring.datasource.driver-class-name" value="oracle.jdbc.OracleDriver"/>
+    <Parameter name="spring.jpa.hibernate.ddl-auto" value="none"/>
+    <Parameter name="spring.jpa.properties.hibernate.default_schema" value="powerauth"/>
+
+</Context>
+```
+
+#### powerauth-push-server.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- PowerAuth 2.0 Server Service URL -->
+    <Parameter name="powerauth.service.url" value="http://10.x.x.x:8080/powerauth-java-server/soap"/>
+
+    <!-- PowerAuth 2.0 Server Service Security Settings -->
+    <Parameter name="powerauth.service.security.clientToken" value=""/>
+    <Parameter name="powerauth.service.security.clientSecret" value=""/>
+    <Parameter name="powerauth.service.ssl.acceptInvalidSslCertificate" value="false"/>
+
+    <!-- Database Configuration - JDBC -->
+    <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
+    <Parameter name="spring.datasource.username" value="powerauth"/>
+    <Parameter name="spring.datasource.password" value="********"/>
+    <Parameter name="spring.datasource.driver-class-name" value="oracle.jdbc.OracleDriver"/>
+    <Parameter name="spring.jpa.hibernate.ddl-auto" value="none"/>
+    <Parameter name="spring.jpa.properties.hibernate.default_schema" value="powerauth"/>
+
+    <!-- APNS Configuration -->
+    <Parameter name="powerauth.push.service.apns.useDevelopment" value="true"/>
+
+</Context>
+```
+
+#### powerauth-webauth-client.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+
+    <!-- PowerAuth 2.0 OAuth 2.0 API Config -->
+    <Parameter name="powerauth.webauth.service.url" value="http://10.x.x.x:8080/powerauth-webauth"/>
+    <Parameter name="powerauth.webauth.service.oauth.authorizeUrl" value="http://10.x.x.x:8080/powerauth-webauth/oauth/authorize"/>
+    <Parameter name="powerauth.webauth.service.oauth.tokenUrl" value="http://10.x.x.x:8080/powerauth-webauth/oauth/token"/>
+    <Parameter name="powerauth.webauth.service.oauth.clientId" value="foo"/>
+    <Parameter name="powerauth.webauth.service.oauth.clientSecret" value="bar"/>
+
+    <!-- PowerAuth 2.0 Next Step Config -->
+    <Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>
 
     <!-- Database Configuration - JDBC -->
     <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
