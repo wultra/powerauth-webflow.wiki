@@ -17,9 +17,9 @@ Other dependencies are resolved automatically by Maven by downloading packages f
 
 ## Building Web Flow
 
-Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artifacts.
+Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artifacts. The war files will be built in target subfolders of project folders. In case the compilation fails, check for missing PowerAuth dependencies to be installed.
 
-## Database setup
+## Database Setup
 
 Web Flow requires an SQL database to store data. It has been tested extensively with MySQL, however it should work with any JDBC-compliant database.
 
