@@ -65,7 +65,7 @@ https://mvnrepository.com/artifact/oracle/ojdbc6/11.2.0.3
 
 Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct address:
 
-`<Connector port="8080" protocol="HTTP/1.1" address="10.60.5.19" connectionTimeout="20000" redirectPort="8443" />`
+`<Connector port="8080" protocol="HTTP/1.1" address="10.x.x.x" connectionTimeout="20000" redirectPort="8443" />`
 
 ### Create database schema
 Use scripts in "sql-schema.zip" file to create the default database schema.
@@ -76,9 +76,9 @@ Copy XML files from "configurations.zip" file to "/opt/tomcat/conf/Catalina/loca
 
 For example, modify addresses in XML files, so that the addresses and database properties are correct. Make sure to use absolute URL, not reference to `localhost`, for example:
 
-`<Parameter name="powerauth.credentials.service.url" value="http://127.0.0.1:8080/powerauth-credential-server-sample"/>`
+`<Parameter name="powerauth.credentials.service.url" value="http://10.x.x.x:8080/powerauth-credential-server-sample"/>`
 
-`<Parameter name="powerauth.nextstep.service.url" value="http://127.0.0.1:8080/powerauth-nextstep"/>`
+`<Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>`
 
 ### Copy applications
 
