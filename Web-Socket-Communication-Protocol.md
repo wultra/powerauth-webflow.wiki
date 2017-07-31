@@ -10,6 +10,8 @@ All messages use the JSON format. Web Socket communication leverages user topics
 
 Each web socket client needs to register to initiate communication with the Web Flow server using Web Sockets. During registration a webSocketId value is used. The webSocketId value is unique for each Web Socket communication and is derived from the operationId value used in Web Flow. The Web Socket sessionId is saved during registration and the mapping from webSocketId -> sessionId is kept in memory, so that later during authorization of the step an asynchronous message can be sent to a previously registered client. 
 
+The registration is initiated by the client:
+
 CLIENT => SERVER, topic: /user/topic/registration
 ```json
 {
@@ -28,7 +30,7 @@ SERVER => CLIENT, topic: /user/topic/registration
 
 ## Authorization messages
 
-Each Web Flow operation has a unique operationId which is mapped to a webSocketId from which the sessionId value is derived and the right client receives a Web Socket message to get notified about completed authorization step. 
+Each Web Flow operation has a unique operationId which is mapped to a webSocketId from which the sessionId value is derived (the value is unique for each Web Socket session). The sessionId is used to communicate with a previously registered client who can receive a Web Socket message to get notified about completed authorization step:
 
 SERVER => CLIENT, topic: /user/topic/authorization
 ```json
