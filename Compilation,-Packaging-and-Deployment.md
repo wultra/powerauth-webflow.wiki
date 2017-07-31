@@ -1,8 +1,39 @@
-Web Auth uses Maven for compilation and packaging.
+Web Flow uses Maven for compilation and packaging. Java 8 or higher should be used to compile Web Flow.
+
+Web Flow can be deployed to any Java web container (such as Tomcat) using war artefacts produced during compilation.
+
+## Dependencies
+
+In order to build Web Flow using Maven, following PowerAuth dependencies need to be satisfied:
+
+* [powerauth-restful-security-spring](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-security-spring)
+* [rest-model-base](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-model)
+* [powerauth-push-client](https://github.com/lime-company/powerauth-push-server/tree/master/powerauth-push-client)
+* [lime-java-core](https://github.com/lime-company/lime-java-core)
+
+These projects should be installed into local Maven repository using the "install" goal before building Web Flow.
+
+Other dependencies are resolved automatically by Maven by downloading packages from public Maven repositories.
+
+## Building Web Flow
+
+Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package goal" to generate the war artefacts.
+
+## Deployment
+
+Once you create a war package using steps above, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.1-SNAPSHOT.war to powerauth-webauth.war). After deployment, the application frontend should be available at http[s]://host:port/powerauth-webauth.
+
+The following war files need to be deployed for a fully functional demo of Web Flow:
+* powerauth-webauth.war - the main Web Flow application
+* powerauth-nextstep.war - the Next Step service
+* powerauth-credential-server-sample.war - a simple Credential Service for user authentication
+* powerauth-webauth-client.war - demo client application
+
+## Maven Profiles (advanced topic related to development of Web Flow)
 
 There are following Maven profiles defined:
 * **dev** - used for development in the IDE
-* **prod** - used for deployment to a production environment
+* **prod** - used for deployment to a production environment (default profile)
 
 Path to the pom.xml file: 
 
@@ -25,18 +56,6 @@ To start the frontend part in the IDE, use the **deploy** phase with the "dev" M
 `mvn deploy -P dev`
 
 Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see [webpack.config.js](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth/webpack.config.js) and [webpack-deploy.js](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth/src/main/js/webpack-deploy.js)). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
-
-## Production
-
-To build the application for deployment to the production or any separate test environment, run the **package** phase of Maven with the "prod" Maven profile (this is the default profile so you can also omit it):
-
-`mvn package -P prod`
-
-The output of mvn package command is a war package located in the target folder. The package contains both backend and frontend binaries. The frontend binary size is optimized for production use. Compiled frontend code is again located in target/classes/static/built/bundle.js.
-
-## Deployment
-
-Once you create a war package using steps above, you can deploy the war file to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.1-SNAPSHOT.war to powerauth-webauth.war). After deployment, the application frontend should be available at http[s]://host:port/powerauth-webauth.
 
 
 
