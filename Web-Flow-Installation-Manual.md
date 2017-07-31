@@ -89,7 +89,7 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct ad
 
 ### Update application configurations
 
-Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, update configurations in the files to reflect expected values. Make sure to use absolute URL, not reference to `localhost`, for example:
+Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, update configurations in the files to reflect expected values. Make sure to use absolute URLs, not references to `localhost`, for example:
 
 `<Parameter name="powerauth.credentials.service.url" value="http://10.x.x.x:8080/powerauth-credential-server-sample"/>`
 
