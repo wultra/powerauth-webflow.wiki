@@ -4,11 +4,11 @@ This manual describes the installation of Web Flow including setting up the envi
 
 ### Create required user and group
 Create group "tomcat" and user "tomcat".
-$ groupadd tomcat
-$ useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat
-$ chmod 775 tomcat
+`$ groupadd tomcat`
+`$ useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat`
+`$ chmod 775 tomcat`
 Optionally, add your user to the "tomcat" group:
-$ usermod -a -G tomcat ext_johndoe
+`$ usermod -a -G tomcat ext_johndoe`
 
 
 ### Install Bouncy Castle
