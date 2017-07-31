@@ -1,210 +1,41 @@
-PowerAuth 2.0 WebAuth Server uses Web Sockets for communication between the user interface and the WebAuth backend. This chapter describes the communication protocol.
+Web Flow uses Web Sockets to deliver a better user experience with instant reaction to authorization events. This chapter describes the communication protocol.
 
 ## Introduction
 
-WebAuth server uses Web Sockets for two-way communication between UI frontend and backend. The UI usually sends user input and the backend sends back responses or asynchronous requests to the UI to do actions such as showing different messages, forms, and performing redirects. Web Sockets are used to provide better responsiveness over polling, when available. All messages use the JSON format.
+Web Flow server uses Web Sockets to notify web frontend about complete authorization events. The Web Socket communication is initiated by a registration handshake. The client listens after registration to authorization messages delivered from the server. Web Sockets are used to provide better responsiveness over polling in authorization steps where authorization is done asynchronously. 
+
+All messages use the JSON format. Web Socket communication leverages user topics to avoid broadcasting messages to multiple different clients.
 
 ## Registration of new Web Socket client
 
-Each web socket client needs to register to initiate communication with the WebAuth server using Web Sockets. The server responds with a sessionId which is used in all future communication with this client until communication is terminated. In case the sessionId is not recognized by either the client or the server, or the state of this session is not active, the message is discarded.
+Each web socket client needs to register to initiate communication with the Web Flow server using Web Sockets. During registration a webSocketId value is used. The webSocketId value is unique for each Web Socket communication and is derived from the operationId value used in Web Flow. The Web Socket sessionId is saved during registration and the mapping from webSocketId -> sessionId is kept in memory, so that later during authorization of the step an asynchronous message can be sent to a previously registered client. 
 
-CLIENT => SERVER, topic: /topic/registration
+CLIENT => SERVER, topic: /user/topic/registration
 ```json
 {
-    "action": "REGISTER"
+    "webSocketId": "12345678"
 }
 ```
 
-Direct response to client request:
+Synchronous response to client request is is received:
 
-SERVER => CLIENT, topic: /topic/registration
+SERVER => CLIENT, topic: /user/topic/registration
 ```json
 {
-    "action": "REGISTRATION_CONFIRM",
-    "sessionId": "12345678"
+   "webSocketId": "12345678"
 }
 ```
 
-## Messages for user authentication
+## Authorization messages
 
-### Server asks the client to display the login form
+Each Web Flow operation has a unique operationId which is mapped to a webSocketId from which the sessionId value is derived and the right client receives a Web Socket message to get notified about completed authorization step. 
 
-This action is called when the authentication is required.
-
-SERVER => CLIENT, topic: /topic/authentication
+SERVER => CLIENT, topic: /user/topic/authorization
 ```json
 {
-    "action": "DISPLAY_LOGIN_FORM",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-    "showCaptcha: "false"
-}
-```
-The client displays the login form and waits for user input. Captcha is optional.
-
-### User fills in the login form and clicks "Log In"
-
-CLIENT => SERVER, topic: /topic/authentication
-```json
-{
-    "action": "LOGIN_CONFIRM",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-    "method": "BASIC_BASE64",
-    "credentials": "dXNlcm5hbWU6cGFzc3dvcmQ="
+    "webSocketId": "12345678",
+    "authResult": "CONFIRMED"
 }
 ```
 
-The credentials value is a string - a username and password separated by colon (same format as in HTTP Basic authentication). This value is base64encoded to ensure special characters are transferred properly via web sockets. 
-
-### User cancels the login form
-
-CLIENT => SERVER, topic: /topic/authentication
-```json
-{
-    "action": "LOGIN_CANCEL",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
-}
-```
-
-The server handles the canceled login state.
-
-## Messages for payments
-
-### Server asks the client to display the payment information form
-
-This action is called when the payment is initialized.
-
-SERVER => CLIENT, topic: /topic/authorization
-```json
-{
-    "action": "DISPLAY_PAYMENT_INFO",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-    "amount": "100",
-    "currency": "CZK"
-}
-```
-The client displays the payment details and waits for user to confirm the payment.
-
-### User confirms the payment
-
-CLIENT => SERVER, topic: /topic/authorization
-```json
-{
-    "action": "PAYMENT_CONFIRM",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-}
-```
-
-The server processes the payment confirmation.
-
-### User cancels the payment
-
-CLIENT => SERVER, topic: /topic/authorization
-```json
-{
-    "action": "PAYMENT_CANCEL",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
-}
-```
-
-The server processes the payment cancelation.
-
-### Server asks the client to display the payment authorization form
-
-This action is called when the payment authorization is required.
-
-SERVER => CLIENT, topic: /topic/authorization
-```json
-{
-    "action": "DISPLAY_PAYMENT_AUTHORIZATION_FROM",
-    "sessionid": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
-}
-```
-The client displays the payment authorization form and waits for user input.
-
-### User fills in the payment authorization form and clicks "Authorize"
-
-CLIENT => SERVER, topic: /topic/authorization
-```json
-{
-    "action": "PAYMENT_AUTHORIZATION_CONFIRM",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239",
-    "authorizationCode": "54873215"
-}
-```
-
-The server processes the authorization message from the client.
-
-### User cancels the payment authorization
-
-CLIENT => SERVER, topic: /topic/authorization
-```json
-{
-    "action": "PAYMENT_AUTHORIZATION_CANCEL",
-    "sessionId": "12345678",
-    "operationId": "40269145-d91f-4579-badd-c57fa1133239"
-}
-```
-
-The server processes the cancel authorization message from the client.
-
-## General communication - messages and redirects
-
-### Server asks the client to show a message
-
-This action is called when a message needs to be displayed to the user. This message is used to display both information and error messages to the client.
-
-SERVER => CLIENT, topic: /topic/messages
-```json
-{
-    "action": "DISPLAY_MESSAGE",
-    "sessionId": "12345678",
-    "messageType": "information",
-    "text": "Payment was authorized, redirecting..."
-}
-```
-
-Similarly for error messages the server would send following message:
-
-SERVER => CLIENT, topic: /topic/messages
-```json
-{
-    "action": "DISPLAY_MESSAGE",
-    "sessionId": "12345678",
-    "messageType": "error",
-    "text": "Transaction was rejected."
-}
-```
-
-### Server asks the client to close the communication channel
-
-This message is sent to terminate the communication without a redirect (the last message remains displayed, usually an error in this case).
-
-SERVER => CLIENT, topic: /topic/registration
-```json
-{
-    "action": "TERMINATE",
-    "sessionId": "12345678"
-}
-```
-
-### Server asks the client to close the communication channel and proceed with a redirect
-This message is sent to terminate the communication with a redirect to an external URL.
-
-SERVER => CLIENT, topic: /topic/registration
-```json
-{
-    "action": "TERMINATE_REDIRECT",
-    "sessionId": "12345678",
-    "redirectUrl": "https://...",
-    "delay": 5
-}
-```
-The delay parameter specifies how many seconds to wait before performing the redirect (unless user clicks the redirect link).
+This message is not used for the actual authorization, it is used just as a notification of the client that authorization is complete. The client can immediately call the REST API to complete authorization of the step.
