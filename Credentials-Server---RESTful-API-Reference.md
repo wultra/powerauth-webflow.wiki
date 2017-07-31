@@ -20,7 +20,7 @@ All error responses that are produced by the Credentials Server should have foll
     "status": "ERROR",
     "responseObject": {
         "code": "ERROR_CODE",
-        "message": "ERROR_MESSAGE_IN_ENGLISH"
+        "message": "ERROR_MESSAGE_I18N_KEY"
     }
 }
 ```
