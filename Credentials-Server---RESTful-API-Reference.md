@@ -10,7 +10,7 @@ The list of expected status codes during authentication:
 |------|-------------|
 | 200  | OK response - user was successfully authenticated |
 | 400  | Invalid input - username and/or password has invalid format, unsupported authentication type |
-| 401  | Authentication failed - you can provide reason in the message in case it is available |
+| 401  | Authentication failed - provide reason in the message in case it is available |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 All error responses that are produced by the Credentials Server should have following body:
