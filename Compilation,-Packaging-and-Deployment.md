@@ -1,6 +1,6 @@
 Web Flow uses Maven for compilation and packaging. Java 8 or higher should be used to compile Web Flow.
 
-Web Flow can be deployed to any Java web container (such as Tomcat) using war artefacts produced during compilation.
+Web Flow can be deployed to any Java web container (such as Tomcat) using war artifacts produced during compilation.
 
 ## Dependencies
 
@@ -17,7 +17,7 @@ Other dependencies are resolved automatically by Maven by downloading packages f
 
 ## Building Web Flow
 
-Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artefacts.
+Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artifacts.
 
 ## Database setup
 
