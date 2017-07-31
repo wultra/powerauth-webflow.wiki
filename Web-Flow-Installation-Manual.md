@@ -77,7 +77,7 @@ Find the JDBC client driver for the database and install it using similar steps 
 
 ### Fix address configurations on Tomcat
 
-Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct address:
+Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct IP address:
 
 `<Connector port="8080" protocol="HTTP/1.1" address="10.x.x.x" connectionTimeout="20000" redirectPort="8443" />`
 
