@@ -4,7 +4,7 @@ Web Flow uses Web Sockets to deliver a better user experience with instant react
 
 Web Flow server uses Web Sockets to notify web frontend about complete authorization events. The Web Socket communication is initiated by a registration handshake. The client listens after registration to authorization messages delivered from the server. Web Sockets are used to provide better responsiveness over polling in authorization steps where authorization is done asynchronously. 
 
-All messages use the JSON format. Web Socket communication leverages user topics to avoid broadcasting messages to multiple different clients.
+All messages use the JSON format. Web Socket communication leverages user topics to avoid broadcasting messages to multiple clients.
 
 ## Registration of new Web Socket client
 
