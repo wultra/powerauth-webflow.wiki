@@ -312,3 +312,21 @@ Disables an authentication method for given user and lists all authentication me
   }
 }
 ```
+
+## Operations
+
+### Create an operation
+
+TODO
+
+### Update an operation
+
+TODO
+
+### Operation detail
+
+TODO
+
+### List pending operations
+
+TODO
