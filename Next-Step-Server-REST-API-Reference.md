@@ -98,3 +98,71 @@ Lists all authentication methods supported by the server.
   }
 }
 ```
+
+### List authentication methods enabled for given user
+
+Lists all authentication methods enabled for given user.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/user/auth-method/list</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {	  
+        "userId": "12345678"
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "OK",
+    "responseObject": {
+    "authMethods": [
+    {
+        "authMethod": "INIT",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USER_ID_ASSIGN",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "hasUserInterface": true,
+        "displayNameKey": "method.username_password"
+    },
+    {
+        "authMethod": "SHOW_OPERATION_DETAIL",
+        "hasUserInterface": true,
+        "displayNameKey": "method.show_operation_detail"
+    },
+    {
+        "authMethod": "SMS_KEY",
+        "hasUserInterface": true,
+        "displayNameKey": "method.sms_key"
+    }
+    ],
+  }
+}
+```
