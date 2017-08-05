@@ -99,6 +99,7 @@ Lists all authentication methods supported by the server.
 }
 ```
 
+
 ### List authentication methods enabled for given user
 
 Lists all authentication methods enabled for given user.
@@ -123,6 +124,151 @@ Lists all authentication methods enabled for given user.
 {
     "requestObject" : {	  
         "userId": "12345678"
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "OK",
+    "responseObject": {
+    "authMethods": [
+    {
+        "authMethod": "INIT",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USER_ID_ASSIGN",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "hasUserInterface": true,
+        "displayNameKey": "method.username_password"
+    },
+    {
+        "authMethod": "SHOW_OPERATION_DETAIL",
+        "hasUserInterface": true,
+        "displayNameKey": "method.show_operation_detail"
+    },
+    {
+        "authMethod": "SMS_KEY",
+        "hasUserInterface": true,
+        "displayNameKey": "method.sms_key"
+    }
+    ],
+  }
+}
+```
+
+
+### Enable an authentication method for given user
+
+Enables an authentication method for given user and lists all authentication methods enabled for given user after the authentication method has been enabled.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/user/auth-method</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {	  
+        "userId": "12345678"
+        "authMethod": "POWERAUTH_TOKEN"
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "OK",
+    "responseObject": {
+    "authMethods": [
+    {
+        "authMethod": "INIT",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USER_ID_ASSIGN",
+        "hasUserInterface": false,
+        "displayNameKey": null
+    },
+    {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "hasUserInterface": true,
+        "displayNameKey": "method.username_password"
+    },
+    {
+        "authMethod": "POWERAUTH_TOKEN",
+        "hasUserInterface": true,
+        "displayNameKey": "method.powerauth_token"
+    },
+    {
+        "authMethod": "SHOW_OPERATION_DETAIL",
+        "hasUserInterface": true,
+        "displayNameKey": "method.show_operation_detail"
+    },
+    {
+        "authMethod": "SMS_KEY",
+        "hasUserInterface": true,
+        "displayNameKey": "method.sms_key"
+    }
+    ],
+  }
+}
+```
+
+
+### Disable an authentication method for given user
+
+Disables an authentication method for given user and lists all authentication methods enabled for given user after the authentication method has been disabled.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>DELETE</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/user/auth-method</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {	  
+        "userId": "12345678"
+        "authMethod": "POWERAUTH_TOKEN"
     }
 }
 ```
