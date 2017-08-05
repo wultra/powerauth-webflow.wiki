@@ -192,7 +192,7 @@ Enables an authentication method for given user and lists all authentication met
 ```json
 {
     "requestObject" : {	  
-        "userId": "12345678"
+        "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN"
     }
 }
@@ -267,7 +267,7 @@ Disables an authentication method for given user and lists all authentication me
 ```json
 {
     "requestObject" : {	  
-        "userId": "12345678"
+        "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN"
     }
 }
