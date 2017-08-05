@@ -1,4 +1,4 @@
-PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a RESTful API to handle authentication. This chapter defines the RESTful API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
+PowerAuth 2.0 Web Auth Server communicates with the Credentials Server via a REST API to handle authentication. This chapter defines the REST API implemented by Credentials Server and consumed by the Web Auth Server during authentication.
 
 ## Status codes and error handling
 
