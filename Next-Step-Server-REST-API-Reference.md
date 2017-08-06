@@ -375,7 +375,37 @@ Creates an operation in Next Step server.
 				]
 			}
 		],
-		"displayDetails": null,
+		"displayDetails": {
+			"title": "Confirm Payment",
+			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+			"parameters": [
+				{
+					"type": "AMOUNT",
+					"type": "AMOUNT",
+					"label": "Amount",
+					"amount": 100,
+					"currency": "CZK"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "To Account",
+					"value": "238400856/0300"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "Due Date",
+					"value": "06/29/2017"
+				},
+				{
+					"type": "MESSAGE",
+					"type": "MESSAGE",
+					"label": "Note",
+					"message": "Utility Bill Payment - 05/2017"
+				}
+			]
+		},
 		"expired": false
 	}
 }
@@ -430,7 +460,7 @@ Updates an operation in Next Step server.
 		"resultDescription": null,
 		"timestampCreated": "2017-07-17T19:43:19Z",
 		"timestampExpires": "2017-07-17T19:48:19Z",
-		"operationData": null,
+		"operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
 		"steps": [
 			{
 				"authMethod": "SHOW_OPERATION_DETAIL",
@@ -438,7 +468,37 @@ Updates an operation in Next Step server.
 				]
 			}
 		],
-		"displayDetails": null,
+		"displayDetails": {
+			"title": "Confirm Payment",
+			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+			"parameters": [
+				{
+					"type": "AMOUNT",
+					"type": "AMOUNT",
+					"label": "Amount",
+					"amount": 100,
+					"currency": "CZK"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "To Account",
+					"value": "238400856/0300"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "Due Date",
+					"value": "06/29/2017"
+				},
+				{
+					"type": "MESSAGE",
+					"type": "MESSAGE",
+					"label": "Note",
+					"message": "Utility Bill Payment - 05/2017"
+				}
+			]
+		},
 		"expired": false
 	}
 }
