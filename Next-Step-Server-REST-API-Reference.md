@@ -317,7 +317,69 @@ Disables an authentication method for given user and lists all authentication me
 
 ### Create an operation
 
-TODO
+Creates an operation in Next Step server.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/operation</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"requestObject" : {
+	  "operationName" : "authorize_payment",
+	  "operationData" : "{}",
+	  "params": [],
+		"displayDetails": null
+	}
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"status": "OK",
+	"responseObject": {
+		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+		"operationName": "authorize_payment",
+		"result": "CONTINUE",
+		"resultDescription": null,
+		"timestampCreated": "2017-07-17T19:43:19Z",
+		"timestampExpires": "2017-07-17T19:48:19Z",
+		"operationData": null,
+		"steps": [
+			{
+				"authMethod": "USER_ID_ASSIGN",
+				"params": [
+				]
+			},
+			{
+				"authMethod": "USERNAME_PASSWORD_AUTH",
+				"params": [
+				]
+			}
+		],
+		"displayDetails": null,
+		"expired": false
+	}
+}
+```
+
 
 ### Update an operation
 
