@@ -446,7 +446,102 @@ Updates an operation in Next Step server.
 
 ### Operation detail
 
-TODO
+Retrieves detail of an operation in Next Step server.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/operation/detail</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {
+        "operationId": "460cfc04-e088-4769-8489-0a768f534f85"
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"status": "OK",
+	"responseObject": {
+		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+		"operationName": "authorize_payment",
+		"userId": null,
+		"result": "CONTINUE",
+		"timestampCreated": "2017-08-06T10:43:28Z",
+		"timestampExpires": "2017-08-06T10:48:28Z",
+		"operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+		"steps": [
+			{
+				"authMethod": "USER_ID_ASSIGN",
+				"params": [
+				]
+			},
+			{
+				"authMethod": "USERNAME_PASSWORD_AUTH",
+				"params": [
+				]
+			}
+		],
+		"history": [
+			{
+				"authMethod": null,
+				"authResult": "CONTINUE"
+			}
+		],
+		"displayDetails": {
+			"title": "Confirm Payment",
+			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+			"parameters": [
+				{
+					"type": "AMOUNT",
+					"type": "AMOUNT",
+					"label": "Amount",
+					"amount": 100,
+					"currency": "CZK"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "To Account",
+					"value": "238400856/0300"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "Due Date",
+					"value": "06/29/2017"
+				},
+				{
+					"type": "MESSAGE",
+					"type": "MESSAGE",
+					"label": "Note",
+					"message": "Utility Bill Payment - 05/2017"
+				}
+			]
+		},
+		"expired": false
+	}
+}
+```
+
 
 ### List pending operations
 
