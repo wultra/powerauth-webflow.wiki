@@ -337,12 +337,13 @@ Creates an operation in Next Step server.
 
 ```json
 {
-	"requestObject" : {
-	  "operationName" : "authorize_payment",
-	  "operationData" : "{}",
-	  "params": [],
-		"displayDetails": null
-	}
+    "requestObject" : {
+        "operationName" : "authorize_payment",
+        "operationId" : null,
+        "operationData" : {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+        "params": [],
+        "displayDetails": null
+    }
 }
 ```
 
@@ -361,7 +362,7 @@ Creates an operation in Next Step server.
 		"resultDescription": null,
 		"timestampCreated": "2017-07-17T19:43:19Z",
 		"timestampExpires": "2017-07-17T19:48:19Z",
-		"operationData": null,
+		"operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
 		"steps": [
 			{
 				"authMethod": "USER_ID_ASSIGN",
@@ -383,7 +384,65 @@ Creates an operation in Next Step server.
 
 ### Update an operation
 
-TODO
+Updates an operation in Next Step server.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>PUT</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/operation</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {
+        "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+        "userId": "12345678",
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "authStepResult": "CONFIRMED",
+        "params": []
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"status": "OK",
+	"responseObject": {
+		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+                "userId": "12345678",
+		"authMethod": "authorize_payment",
+		"result": "CONTINUE",
+		"resultDescription": null,
+		"timestampCreated": "2017-07-17T19:43:19Z",
+		"timestampExpires": "2017-07-17T19:48:19Z",
+		"operationData": null,
+		"steps": [
+			{
+				"authMethod": "SHOW_OPERATION_DETAIL",
+				"params": [
+				]
+			}
+		],
+		"displayDetails": null,
+		"expired": false
+	}
+}
+```
 
 ### Operation detail
 
