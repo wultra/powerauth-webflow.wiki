@@ -342,7 +342,37 @@ Creates an operation in Next Step server.
         "operationId" : null,
         "operationData" : {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
         "params": [],
-        "displayDetails": null
+        "displayDetails": {
+			"title": "Confirm Payment",
+			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+			"parameters": [
+				{
+					"type": "AMOUNT",
+					"type": "AMOUNT",
+					"label": "Amount",
+					"amount": 100,
+					"currency": "CZK"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "To Account",
+					"value": "238400856/0300"
+				},
+				{
+					"type": "KEY_VALUE",
+					"type": "KEY_VALUE",
+					"label": "Due Date",
+					"value": "06/29/2017"
+				},
+				{
+					"type": "MESSAGE",
+					"type": "MESSAGE",
+					"label": "Note",
+					"message": "Utility Bill Payment - 05/2017"
+				}
+			]
+		}
     }
 }
 ```
