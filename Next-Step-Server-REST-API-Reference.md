@@ -605,4 +605,88 @@ Retrieves detail of an operation in Next Step server.
 
 ### List pending operations
 
-TODO
+Lists pending operation for given user and authentication method.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/operation/list</code></td>
+	</tr>
+</table>
+
+#### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject" : {
+        "userId" : "12345678",
+        "authMethod" : "POWERAUTH_TOKEN"
+    }
+}
+```
+
+#### Response 
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+	"status": "OK",
+	"responseObject": [
+		{
+			"operationId": "0f339ebd-0831-4a88-bdfb-65fba7a96b00",
+			"operationName": "authorize_payment",
+			"userId": "12345678",
+			"result": "CONTINUE",
+			"timestampCreated": "2017-08-06T10:48:43Z",
+			"timestampExpires": "2017-08-06T10:53:49Z",
+			"operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+			"steps": [
+			],
+			"history": [
+			],
+			"displayDetails": {
+				"title": "Confirm Payment",
+				"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+				"parameters": [
+					{
+						"type": "AMOUNT",
+						"type": "AMOUNT",
+						"label": "Amount",
+						"amount": 100,
+						"currency": "CZK"
+					},
+					{
+						"type": "KEY_VALUE",
+						"type": "KEY_VALUE",
+						"label": "To Account",
+						"value": "238400856/0300"
+					},
+					{
+						"type": "KEY_VALUE",
+						"type": "KEY_VALUE",
+						"label": "Due Date",
+						"value": "06/29/2017"
+					},
+					{
+						"type": "MESSAGE",
+						"type": "MESSAGE",
+						"label": "Note",
+						"message": "Utility Bill Payment - 05/2017"
+					}
+				]
+			},
+			"expired": false
+		}
+	]
+}
+```
+
