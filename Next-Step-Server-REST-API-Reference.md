@@ -32,20 +32,20 @@ All error responses that are produced by the Next Step Server have following bod
 Lists all authentication methods supported by the server.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/auth-method/list</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/auth-method/list</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -57,7 +57,7 @@ Lists all authentication methods supported by the server.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -105,24 +105,24 @@ Lists all authentication methods supported by the server.
 Lists all authentication methods enabled for given user.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/user/auth-method/list</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+    <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/user/auth-method/list</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-    "requestObject" : {	  
+    "requestObject" : {  
         "userId": "12345678"
     }
 }
@@ -131,7 +131,7 @@ Lists all authentication methods enabled for given user.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -174,24 +174,24 @@ Lists all authentication methods enabled for given user.
 Enables an authentication method for given user and lists all authentication methods enabled for given user after the authentication method has been enabled.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/user/auth-method</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/user/auth-method</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-    "requestObject" : {	  
+    "requestObject" : {
         "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN"
     }
@@ -201,7 +201,7 @@ Enables an authentication method for given user and lists all authentication met
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -249,24 +249,24 @@ Enables an authentication method for given user and lists all authentication met
 Disables an authentication method for given user and lists all authentication methods enabled for given user after the authentication method has been disabled.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>DELETE</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/user/auth-method</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>DELETE</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/user/auth-method</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-    "requestObject" : {	  
+    "requestObject" : {
         "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN"
     }
@@ -276,7 +276,7 @@ Disables an authentication method for given user and lists all authentication me
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -320,20 +320,20 @@ Disables an authentication method for given user and lists all authentication me
 Creates an operation in Next Step server.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/operation</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/operation</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -343,36 +343,32 @@ Creates an operation in Next Step server.
         "operationData" : {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
         "params": [],
         "displayDetails": {
-			"title": "Confirm Payment",
-			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-			"parameters": [
-				{
-					"type": "AMOUNT",
-					"type": "AMOUNT",
-					"label": "Amount",
-					"amount": 100,
-					"currency": "CZK"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "To Account",
-					"value": "238400856/0300"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "Due Date",
-					"value": "06/29/2017"
-				},
-				{
-					"type": "MESSAGE",
-					"type": "MESSAGE",
-					"label": "Note",
-					"message": "Utility Bill Payment - 05/2017"
-				}
-			]
-		}
+            "title": "Confirm Payment",
+            "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+            "parameters": [
+                {
+                    "type": "AMOUNT",
+                    "label": "Amount",
+                    "amount": 100,
+                    "currency": "CZK"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "label": "To Account",
+                    "value": "238400856/0300"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "label": "Due Date",
+                    "value": "06/29/2017"
+                },
+                {
+                    "type": "MESSAGE",
+                    "label": "Note",
+                    "message": "Utility Bill Payment - 05/2017"
+                }
+            ]
+        }
     }
 }
 ```
@@ -380,64 +376,61 @@ Creates an operation in Next Step server.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
-		"operationName": "authorize_payment",
-		"result": "CONTINUE",
-		"resultDescription": null,
-		"timestampCreated": "2017-07-17T19:43:19Z",
-		"timestampExpires": "2017-07-17T19:48:19Z",
-		"operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
-		"steps": [
-			{
-				"authMethod": "USER_ID_ASSIGN",
-				"params": [
-				]
-			},
-			{
-				"authMethod": "USERNAME_PASSWORD_AUTH",
-				"params": [
-				]
-			}
-		],
-		"displayDetails": {
-			"title": "Confirm Payment",
-			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-			"parameters": [
-				{
-					"type": "AMOUNT",
-					"type": "AMOUNT",
-					"label": "Amount",
-					"amount": 100,
-					"currency": "CZK"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "To Account",
-					"value": "238400856/0300"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "Due Date",
-					"value": "06/29/2017"
-				},
-				{
-					"type": "MESSAGE",
-					"type": "MESSAGE",
-					"label": "Note",
-					"message": "Utility Bill Payment - 05/2017"
-				}
-			]
-		},
-		"expired": false
-	}
+    "status": "OK",
+    "responseObject": {
+        "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+        "operationName": "authorize_payment",
+        "result": "CONTINUE",
+        "resultDescription": null,
+        "timestampCreated": "2017-07-17T19:43:19Z",
+        "timestampExpires": "2017-07-17T19:48:19Z",
+        "operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+        "steps": [
+            {
+                "authMethod": "USER_ID_ASSIGN",
+                "params": []
+            },
+            {
+                "authMethod": "USERNAME_PASSWORD_AUTH",
+                "params": []
+            }
+        ],
+        "displayDetails": {
+            "title": "Confirm Payment",
+            "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+            "parameters": [
+                {
+                    "type": "AMOUNT",
+                    "label": "Amount",
+                    "amount": 100,
+                    "currency": "CZK"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "To Account",
+                    "value": "238400856/0300"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "Due Date",
+                    "value": "06/29/2017"
+                },
+                {
+                    "type": "MESSAGE",
+                    "type": "MESSAGE",
+                    "label": "Note",
+                    "message": "Utility Bill Payment - 05/2017"
+                }
+            ]
+        },
+        "expired": false
+    }
 }
 ```
 
@@ -447,20 +440,20 @@ Creates an operation in Next Step server.
 Updates an operation in Next Step server.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>PUT</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/operation</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>PUT</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/operation</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -477,60 +470,60 @@ Updates an operation in Next Step server.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+    "status": "OK",
+    "responseObject": {
+        "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
                 "userId": "12345678",
-		"authMethod": "authorize_payment",
-		"result": "CONTINUE",
-		"resultDescription": null,
-		"timestampCreated": "2017-07-17T19:43:19Z",
-		"timestampExpires": "2017-07-17T19:48:19Z",
-		"operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
-		"steps": [
-			{
-				"authMethod": "SHOW_OPERATION_DETAIL",
-				"params": [
-				]
-			}
-		],
-		"displayDetails": {
-			"title": "Confirm Payment",
-			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-			"parameters": [
-				{
-					"type": "AMOUNT",
-					"type": "AMOUNT",
-					"label": "Amount",
-					"amount": 100,
-					"currency": "CZK"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "To Account",
-					"value": "238400856/0300"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "Due Date",
-					"value": "06/29/2017"
-				},
-				{
-					"type": "MESSAGE",
-					"type": "MESSAGE",
-					"label": "Note",
-					"message": "Utility Bill Payment - 05/2017"
-				}
-			]
-		},
-		"expired": false
-	}
+        "authMethod": "authorize_payment",
+        "result": "CONTINUE",
+        "resultDescription": null,
+        "timestampCreated": "2017-07-17T19:43:19Z",
+        "timestampExpires": "2017-07-17T19:48:19Z",
+        "operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+        "steps": [
+            {
+                "authMethod": "SHOW_OPERATION_DETAIL",
+                "params": [
+                ]
+            }
+        ],
+        "displayDetails": {
+            "title": "Confirm Payment",
+            "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+            "parameters": [
+                {
+                    "type": "AMOUNT",
+                    "type": "AMOUNT",
+                    "label": "Amount",
+                    "amount": 100,
+                    "currency": "CZK"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "To Account",
+                    "value": "238400856/0300"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "Due Date",
+                    "value": "06/29/2017"
+                },
+                {
+                    "type": "MESSAGE",
+                    "type": "MESSAGE",
+                    "label": "Note",
+                    "message": "Utility Bill Payment - 05/2017"
+                }
+            ]
+        },
+        "expired": false
+    }
 }
 ```
 
@@ -539,20 +532,20 @@ Updates an operation in Next Step server.
 Retrieves detail of an operation in Next Step server.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/operation/detail</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/operation/detail</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -565,70 +558,70 @@ Retrieves detail of an operation in Next Step server.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-	"status": "OK",
-	"responseObject": {
-		"operationId": "460cfc04-e088-4769-8489-0a768f534f85",
-		"operationName": "authorize_payment",
-		"userId": null,
-		"result": "CONTINUE",
-		"timestampCreated": "2017-08-06T10:43:28Z",
-		"timestampExpires": "2017-08-06T10:48:28Z",
-		"operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-		"steps": [
-			{
-				"authMethod": "USER_ID_ASSIGN",
-				"params": [
-				]
-			},
-			{
-				"authMethod": "USERNAME_PASSWORD_AUTH",
-				"params": [
-				]
-			}
-		],
-		"history": [
-			{
-				"authMethod": null,
-				"authResult": "CONTINUE"
-			}
-		],
-		"displayDetails": {
-			"title": "Confirm Payment",
-			"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-			"parameters": [
-				{
-					"type": "AMOUNT",
-					"type": "AMOUNT",
-					"label": "Amount",
-					"amount": 100,
-					"currency": "CZK"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "To Account",
-					"value": "238400856/0300"
-				},
-				{
-					"type": "KEY_VALUE",
-					"type": "KEY_VALUE",
-					"label": "Due Date",
-					"value": "06/29/2017"
-				},
-				{
-					"type": "MESSAGE",
-					"type": "MESSAGE",
-					"label": "Note",
-					"message": "Utility Bill Payment - 05/2017"
-				}
-			]
-		},
-		"expired": false
-	}
+    "status": "OK",
+    "responseObject": {
+        "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
+        "operationName": "authorize_payment",
+        "userId": null,
+        "result": "CONTINUE",
+        "timestampCreated": "2017-08-06T10:43:28Z",
+        "timestampExpires": "2017-08-06T10:48:28Z",
+        "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+        "steps": [
+            {
+                "authMethod": "USER_ID_ASSIGN",
+                "params": [
+                ]
+            },
+            {
+                "authMethod": "USERNAME_PASSWORD_AUTH",
+                "params": [
+                ]
+            }
+        ],
+        "history": [
+            {
+                "authMethod": null,
+                "authResult": "CONTINUE"
+            }
+        ],
+        "displayDetails": {
+            "title": "Confirm Payment",
+            "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+            "parameters": [
+                {
+                    "type": "AMOUNT",
+                    "type": "AMOUNT",
+                    "label": "Amount",
+                    "amount": 100,
+                    "currency": "CZK"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "To Account",
+                    "value": "238400856/0300"
+                },
+                {
+                    "type": "KEY_VALUE",
+                    "type": "KEY_VALUE",
+                    "label": "Due Date",
+                    "value": "06/29/2017"
+                },
+                {
+                    "type": "MESSAGE",
+                    "type": "MESSAGE",
+                    "label": "Note",
+                    "message": "Utility Bill Payment - 05/2017"
+                }
+            ]
+        },
+        "expired": false
+    }
 }
 ```
 
@@ -638,20 +631,20 @@ Retrieves detail of an operation in Next Step server.
 Lists pending operation for given user and authentication method.
 
 <table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/operation/list</code></td>
-	</tr>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/operation/list</code></td>
+    </tr>
 </table>
 
 #### Request
 
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
@@ -665,58 +658,58 @@ Lists pending operation for given user and authentication method.
 #### Response 
 - Status Code: `200`
 - Headers:
-	- `Content-Type: application/json`
+    - `Content-Type: application/json`
 
 ```json
 {
-	"status": "OK",
-	"responseObject": [
-		{
-			"operationId": "0f339ebd-0831-4a88-bdfb-65fba7a96b00",
-			"operationName": "authorize_payment",
-			"userId": "12345678",
-			"result": "CONTINUE",
-			"timestampCreated": "2017-08-06T10:48:43Z",
-			"timestampExpires": "2017-08-06T10:53:49Z",
-			"operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-			"steps": [
-			],
-			"history": [
-			],
-			"displayDetails": {
-				"title": "Confirm Payment",
-				"message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-				"parameters": [
-					{
-						"type": "AMOUNT",
-						"type": "AMOUNT",
-						"label": "Amount",
-						"amount": 100,
-						"currency": "CZK"
-					},
-					{
-						"type": "KEY_VALUE",
-						"type": "KEY_VALUE",
-						"label": "To Account",
-						"value": "238400856/0300"
-					},
-					{
-						"type": "KEY_VALUE",
-						"type": "KEY_VALUE",
-						"label": "Due Date",
-						"value": "06/29/2017"
-					},
-					{
-						"type": "MESSAGE",
-						"type": "MESSAGE",
-						"label": "Note",
-						"message": "Utility Bill Payment - 05/2017"
-					}
-				]
-			},
-			"expired": false
-		}
-	]
+    "status": "OK",
+    "responseObject": [
+        {
+            "operationId": "0f339ebd-0831-4a88-bdfb-65fba7a96b00",
+            "operationName": "authorize_payment",
+            "userId": "12345678",
+            "result": "CONTINUE",
+            "timestampCreated": "2017-08-06T10:48:43Z",
+            "timestampExpires": "2017-08-06T10:53:49Z",
+            "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+            "steps": [
+            ],
+            "history": [
+            ],
+            "displayDetails": {
+                "title": "Confirm Payment",
+                "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+                "parameters": [
+                    {
+                        "type": "AMOUNT",
+                        "type": "AMOUNT",
+                        "label": "Amount",
+                        "amount": 100,
+                        "currency": "CZK"
+                    },
+                    {
+                        "type": "KEY_VALUE",
+                        "type": "KEY_VALUE",
+                        "label": "To Account",
+                        "value": "238400856/0300"
+                    },
+                    {
+                        "type": "KEY_VALUE",
+                        "type": "KEY_VALUE",
+                        "label": "Due Date",
+                        "value": "06/29/2017"
+                    },
+                    {
+                        "type": "MESSAGE",
+                        "type": "MESSAGE",
+                        "label": "Note",
+                        "message": "Utility Bill Payment - 05/2017"
+                    }
+                ]
+            },
+            "expired": false
+        }
+    ]
 }
 ```
 
