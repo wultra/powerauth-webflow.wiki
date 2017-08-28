@@ -411,18 +411,15 @@ Creates an operation in Next Step server.
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "To Account",
                     "value": "238400856/0300"
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "Due Date",
                     "value": "06/29/2017"
                 },
                 {
-                    "type": "MESSAGE",
                     "type": "MESSAGE",
                     "label": "Note",
                     "message": "Utility Bill Payment - 05/2017"
@@ -497,25 +494,21 @@ Updates an operation in Next Step server.
             "parameters": [
                 {
                     "type": "AMOUNT",
-                    "type": "AMOUNT",
                     "label": "Amount",
                     "amount": 100,
                     "currency": "CZK"
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "To Account",
                     "value": "238400856/0300"
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "Due Date",
                     "value": "06/29/2017"
                 },
                 {
-                    "type": "MESSAGE",
                     "type": "MESSAGE",
                     "label": "Note",
                     "message": "Utility Bill Payment - 05/2017"
@@ -595,25 +588,21 @@ Retrieves detail of an operation in Next Step server.
             "parameters": [
                 {
                     "type": "AMOUNT",
-                    "type": "AMOUNT",
                     "label": "Amount",
                     "amount": 100,
                     "currency": "CZK"
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "To Account",
                     "value": "238400856/0300"
                 },
                 {
                     "type": "KEY_VALUE",
-                    "type": "KEY_VALUE",
                     "label": "Due Date",
                     "value": "06/29/2017"
                 },
                 {
-                    "type": "MESSAGE",
                     "type": "MESSAGE",
                     "label": "Note",
                     "message": "Utility Bill Payment - 05/2017"
@@ -682,25 +671,21 @@ Lists pending operation for given user and authentication method.
                 "parameters": [
                     {
                         "type": "AMOUNT",
-                        "type": "AMOUNT",
                         "label": "Amount",
                         "amount": 100,
                         "currency": "CZK"
                     },
                     {
                         "type": "KEY_VALUE",
-                        "type": "KEY_VALUE",
                         "label": "To Account",
                         "value": "238400856/0300"
                     },
                     {
                         "type": "KEY_VALUE",
-                        "type": "KEY_VALUE",
                         "label": "Due Date",
                         "value": "06/29/2017"
                     },
                     {
-                        "type": "MESSAGE",
                         "type": "MESSAGE",
                         "label": "Note",
                         "message": "Utility Bill Payment - 05/2017"
