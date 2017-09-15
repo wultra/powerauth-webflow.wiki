@@ -1,4 +1,4 @@
-PowerAuth 2.0 Web Auth Server communicates with the Bank Adapter via a REST API to handle authentication. This chapter defines the REST API implemented by Bank Adapter and consumed by the Web Auth Server during authentication.
+PowerAuth 2.0 Web Auth Server communicates with the Bank Adapter via a REST API. This chapter defines the REST API implemented by Bank Adapter and consumed by the Web Auth Server.
 
 ## Status codes and error handling
 
@@ -16,7 +16,7 @@ All error responses that are produced by the Bank Adapter should have following 
 }
 ```
 
-Expected error messages are explained in details in the following text below.
+Expected error messages are explained in details in individual sections.
 
 ## Authentication
 
