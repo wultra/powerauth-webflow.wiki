@@ -159,3 +159,32 @@ The list of expected status codes:
 | 404  | User not found - user with given userId does not exit |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "requestObject": {
+        "id": "12345678"
+    }
+}
+```
+
+### Response - user info successfully retrieved
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+    "status": "OK",
+    "responseObject": {
+         "id":"12345678",
+         "givenName":"John",
+         "familyName":"Doe"
+    }
+}
+```
