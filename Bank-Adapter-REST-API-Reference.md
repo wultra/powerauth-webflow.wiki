@@ -109,8 +109,7 @@ This error should be returned when username or password format is invalid - eith
     "responseObject": {
         "code": "INPUT_INVALID",
         "message": "login.password.empty",
-        "validationErrors": [login.password.empty.authenticationRequest.password, login.password.empty.password, login.password.empty.java.lang.String, login.password.empty]
-        }
+        "validationErrors":["login.password.empty.authenticationRequest.password","login.password.empty.password","login.password.empty.java.lang.String","login.password.empty"]
     }
 }
 ```
