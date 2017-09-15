@@ -20,7 +20,7 @@ Expected error messages are explained in details in individual sections.
 
 ## Authentication
 
-Performs an authentication operation.
+Performs an authentication operation with username and password.
 
 <table>
 	<tr>
@@ -109,7 +109,7 @@ This error should be returned when username or password format is invalid - eith
     "responseObject": {
         "code": "INPUT_INVALID",
         "message": "login.password.empty",
-        "validationErrors":["login.password.empty.authenticationRequest.password","login.password.empty.password","login.password.empty.java.lang.String","login.password.empty"]
+        "validationErrors": ["login.password.empty.authenticationRequest.password", "login.password.empty.password", "login.password.empty.java.lang.String", "login.password.empty"]
     }
 }
 ```
@@ -134,3 +134,28 @@ This error should be used for all unexpected errors.
     }
 }
 ```
+
+## User Information
+
+Fetches user details based on user ID.
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/auth/user/info</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - user details have been successfully retrieved |
+| 401  | Invalid request - userId is missing or invalid |
+| 404  | User not found - user with given userId does not exit |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
