@@ -4,15 +4,6 @@ PowerAuth 2.0 Web Auth Server communicates with the Bank Adapter via a REST API 
 
 PowerAuth 2.0 compliant Bank Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
 
-The list of expected status codes during authentication:
-
-| Code | Description |
-|------|-------------|
-| 200  | OK response - user was successfully authenticated |
-| 400  | Invalid input - username and/or password has invalid format, unsupported authentication type |
-| 401  | Authentication failed - provide reason in the message in case it is available |
-| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
-
 All error responses that are produced by the Bank Adapter should have following body:
 
 ```json
@@ -38,9 +29,18 @@ Performs an authentication operation.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/authenticate</code></td>
+		<td><code>/api/auth/user/authenticate</code></td>
 	</tr>
 </table>
+
+The list of expected status codes during authentication:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - user was successfully authenticated |
+| 400  | Invalid input - username and/or password has invalid format, unsupported authentication type |
+| 401  | Authentication failed - provide reason in the message in case it is available |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Request
 
