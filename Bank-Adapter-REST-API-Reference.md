@@ -89,23 +89,11 @@ This message should be sent when the Bank Adapter receives a correct message, ho
     "status": "ERROR",
     "responseObject": {
         "code": "AUTHENTICATION_FAILED",
-        "message": "User authentication failed"
+        "message": "login.authenticationFailed"
+        "validationErrors": null
     }
 }
 ```
-
-When the authentication fails because of another reason, such as too many attempts to authenticate for given username, return:
-
-```json
-{
-    "status": "ERROR",
-    "responseObject": {
-        "code": "AUTHENTICATION_FAILED",
-        "message": "User authentication failed, reason: maximum number of attempts exceeded for given username"
-    }
-}
-```
-
 
 ### Response - input validation errors
 
@@ -120,7 +108,9 @@ This error should be returned when username or password format is invalid - eith
     "status": "ERROR",
     "responseObject": {
         "code": "INPUT_INVALID",
-        "message": "Input validation failed: username is empty"
+        "message": "login.password.empty"
+        "validationErrors": [login.password.empty.authenticationRequest.password, login.password.empty.password, login.password.empty.java.lang.String, login.password.empty]
+        }
     }
 }
 ```
@@ -140,7 +130,8 @@ This error should be used for all unexpected errors.
     "status": "ERROR",
     "responseObject": {
         "code": "ERROR_GENERIC",
-        "message": "Exception occurred at ..."
+        "message": "Exception occurred at ...",
+        "validationErrors": null
     }
 }
 ```
