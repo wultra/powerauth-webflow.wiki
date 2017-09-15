@@ -89,7 +89,7 @@ This message should be sent when the Bank Adapter receives a correct message, ho
     "status": "ERROR",
     "responseObject": {
         "code": "AUTHENTICATION_FAILED",
-        "message": "login.authenticationFailed"
+        "message": "login.authenticationFailed",
         "validationErrors": null
     }
 }
@@ -108,7 +108,7 @@ This error should be returned when username or password format is invalid - eith
     "status": "ERROR",
     "responseObject": {
         "code": "INPUT_INVALID",
-        "message": "login.password.empty"
+        "message": "login.password.empty",
         "validationErrors": [login.password.empty.authenticationRequest.password, login.password.empty.password, login.password.empty.java.lang.String, login.password.empty]
         }
     }
