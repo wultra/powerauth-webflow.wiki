@@ -1,10 +1,10 @@
-PowerAuth 2.0 Web Auth Server communicates with the Bank Adapter via a REST API. This chapter defines the REST API implemented by Bank Adapter and consumed by the Web Auth Server.
+PowerAuth 2.0 Web Auth Server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
 
 ## Status codes and error handling
 
-PowerAuth 2.0 compliant Bank Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
+PowerAuth 2.0 compliant Data Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
 
-All error responses that are produced by the Bank Adapter should have following body:
+All error responses that are produced by the Data Adapter should have following body:
 
 ```json
 {
@@ -78,7 +78,7 @@ The userId value is a system-wide unique identifier identifying the user who was
 
 ### Response - authentication failed
 
-This message should be sent when the Bank Adapter receives a correct message, however the username and password combination is invalid.
+This message should be sent when the Data Adapter receives a correct message, however the username and password combination is invalid.
 
 - Status Code: `401`
 - Headers:
