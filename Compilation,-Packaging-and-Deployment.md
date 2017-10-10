@@ -26,7 +26,7 @@ Once you create a war package using steps above and set up database for Web Flow
 The following war files need to be deployed for a fully functional demo of Web Flow:
 * powerauth-webauth.war - the main Web Flow application
 * powerauth-nextstep.war - the Next Step service
-* powerauth-credential-server-sample.war - a simple Credential Service for user authentication
+* powerauth-data-adapter.war - a Data Adapter for communication with client backends
 * powerauth-webauth-client.war - demo client application
 
 The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/lime-security-powerauth-webauth/wiki/Web-Flow-Installation-Manual).
