@@ -84,14 +84,14 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct IP
 ### Create database schema - MySQL
 
 * Create a new database or reuse an existing PowerAuth 2.0 database.
-* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/create_schema.sql) script to create tables.
-* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/initial_data.sql) script to load initial data.
+* Run the [create_schema.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/create_schema.sql) script to create tables.
+* Run the [initial_data.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/initial_data.sql) script to load initial data.
 
 ### Create database schema - Oracle
 
 * Create a new database or reuse an existing PowerAuth 2.0 database.
-* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/create_schema.sql) script to create tables.
-* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/initial_data.sql) script to load initial data.
+* Run the [create_schema.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/create_schema.sql) script to create tables.
+* Run the [initial_data.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/initial_data.sql) script to load initial data.
 
 ### Update application configurations
 
@@ -252,7 +252,7 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
 
 ### Copy applications
 
-Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/lime-security-powerauth-webauth/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
+Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/powerauth-webauth/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
 
 ### Starting Tomcat
 
