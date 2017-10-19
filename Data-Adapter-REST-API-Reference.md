@@ -193,7 +193,7 @@ The list of expected status codes:
 
 Create SMS OTP messages and verify authorization code.
 
-### Create SMS - request
+### Create SMS - request parameters
 
 <table>
 	<tr>
@@ -214,7 +214,7 @@ The list of expected status codes:
 | 400  | Invalid request - the request failed validation |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
-### Request
+### Create SMS - request
 
 - Headers:
 	- `Content-Type: application/json`
@@ -309,7 +309,7 @@ The list of expected status codes:
 }
 ```
 
-### Verify SMS - request
+### Verify SMS - request parameters
 
 <table>
 	<tr>
@@ -330,7 +330,7 @@ The list of expected status codes:
 | 400  | Invalid request - the request failed validation |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
-### Request
+### Verify SMS - request
 
 - Headers:
 	- `Content-Type: application/json`
@@ -344,7 +344,7 @@ The list of expected status codes:
 }
 ```
 
-### Response - SMS has been successfully created
+### Response - SMS has been successfully verified
 
 - Status Code: `200`
 - Headers:
