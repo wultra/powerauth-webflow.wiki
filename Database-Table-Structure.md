@@ -2,7 +2,7 @@
 
 Web Flow requires a database to store data. It is tested with MySQL and Oracle, but should be easily adapted to any other SQL database which supports JDBC.
 
-Web Flow can coexist with PowerAuth in the same database or it can use a different database.
+Web Flow can coexist with PowerAuth in the same database schema or it can use a different database schema.
 
 ## Database Scripts
 
