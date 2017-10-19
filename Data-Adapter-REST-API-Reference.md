@@ -411,3 +411,7 @@ The list of expected status codes:
   "responseObject": null
 }
 ```
+
+## Bank Account List
+
+TODO - this method is not generic enough. We should provide a formData details service instead. See https://github.com/lime-company/powerauth-webflow/issues/106
