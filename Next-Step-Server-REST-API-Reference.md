@@ -317,6 +317,15 @@ Disables an authentication method for given user and lists all authentication me
 
 ## Operations
 
+Operations contain following data:
+* **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name
+* **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated
+* **operationData** - arbitrary string which contains data related for this operation, this data is not used during authorization and authentication
+* **params** - key-value pairs for additional parameters related to this operation
+* **formData** - data displayed by the UI as well as data gathered from the user responses (discussed in details below)
+
+### Operation formData
+
 Operations contain formData which is a generic structure for storing input and output data for the operation.
 
 The formData contains following sections:
@@ -736,7 +745,6 @@ Retrieves detail of an operation in the Next Step server.
   }
 }
 ```
-
 
 ### List pending operations
 
