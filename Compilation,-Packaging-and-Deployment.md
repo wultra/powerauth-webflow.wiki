@@ -11,7 +11,7 @@ In order to build Web Flow using Maven, following PowerAuth dependencies need to
 * [rest-model-base](https://github.com/lime-company/powerauth-restful-integration/tree/master/powerauth-restful-model)
 * [lime-java-core](https://github.com/lime-company/lime-java-core)
 
-These projects should be installed into local Maven repository using the "install" goal before building Web Flow. This step may not be necessary in case these packages are already published in the public repository.
+These projects should be installed into local Maven repository using the "install" goal before building Web Flow. This step may not be necessary in case these packages are already published in the public repository in their required versions.
 
 Other dependencies are resolved automatically by Maven by downloading packages from public Maven repositories.
 
