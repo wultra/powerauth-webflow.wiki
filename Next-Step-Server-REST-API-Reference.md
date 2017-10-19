@@ -361,7 +361,6 @@ The dynamic part of formData contains additional data which is loaded once the u
 
 ```json
 "parameters": [
-   ... static part of formData
    {
       "type": "BANK_ACCOUNT_CHOICE",
       "label": "bankAccountChoice",
@@ -396,8 +395,6 @@ The dynamic part of formData contains additional data which is loaded once the u
 The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
 ```json
 "formData": {
-  ... static part of formData
-  ... dynamic part of formData
   "userInput": {
       "chosenBankAccountNumber": "12345678/1234",
       "chosenAuthMethod": "POWERAUTH_TOKEN",
