@@ -27,7 +27,7 @@ Web Flow can coexist with PowerAuth in the same database or it can use a differe
 
 * **oauth_access_token** - the table stores OAuth2 access tokens. See [JdbcTokenStore.java]( https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java).
 
-* **oauth_access_token** - the table stores OAuth2 refresh tokens. See [JdbcTokenStore.java]( https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java).
+* **oauth_refresh_token** - the table stores OAuth2 refresh tokens. See [JdbcTokenStore.java]( https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java).
 
 * **oauth_code** - the table oauth_code stores data for the OAuth2 authorization code grant. See [JdbcAuthorizationCodeServices.java](https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/code/JdbcAuthorizationCodeServices.java)
 
