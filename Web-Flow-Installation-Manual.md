@@ -56,7 +56,7 @@ Change owner of the "/opt/ext-resources" to "tomcat:tomcat":
 
 `$ sudo chmod -R -x+X /opt/ext-resources/`
 
-Copy all resources which you want to modify into this folder. See resources in projects powerauth-webauth and powerauth-webauth-i18n which contain original resources which can be modified for the concrete installation.
+Copy all resources which you want to modify into this folder. See resources in projects powerauth-webflow and powerauth-webflow-i18n which contain original resources which can be modified for the concrete installation.
 
 ### Add required libraries
 
@@ -101,7 +101,7 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
 
 `<Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>`
 
-#### powerauth-webauth.xml
+#### powerauth-webflow.xml
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -126,9 +126,9 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
     <Parameter name="powerauth.push.service.appId" value="2"/>
 
     <!-- PowerAuth 2.0 WebFlow Page Customization -->
-    <Parameter name="powerauth.webauth.page.title" value="XYZ Bank - Web Authentication"/>
-    <Parameter name="powerauth.webauth.page.ext-resources.location" value="file:/opt/ext-resources/"/>
-    <Parameter name="powerauth.webauth.page.custom-css.url" value=""/>
+    <Parameter name="powerauth.webflow.page.title" value="XYZ Bank - Web Authentication"/>
+    <Parameter name="powerauth.webflow.page.ext-resources.location" value="file:/opt/ext-resources/"/>
+    <Parameter name="powerauth.webflow.page.custom-css.url" value=""/>
 
     <!-- Database Configuration - JDBC -->
     <Parameter name="spring.datasource.url" value="jdbc:oracle:thin:@//hostname:1523/SID"/>
@@ -223,18 +223,18 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
 </Context>
 ```
 
-#### powerauth-webauth-client.xml
+#### powerauth-webflow-client.xml
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
 
     <!-- PowerAuth 2.0 OAuth 2.0 API Config -->
-    <Parameter name="powerauth.webauth.service.url" value="http://10.x.x.x:8080/powerauth-webauth"/>
-    <Parameter name="powerauth.webauth.service.oauth.authorizeUrl" value="http://10.x.x.x:8080/powerauth-webauth/oauth/authorize"/>
-    <Parameter name="powerauth.webauth.service.oauth.tokenUrl" value="http://10.x.x.x:8080/powerauth-webauth/oauth/token"/>
-    <Parameter name="powerauth.webauth.service.oauth.clientId" value="foo"/>
-    <Parameter name="powerauth.webauth.service.oauth.clientSecret" value="bar"/>
+    <Parameter name="powerauth.webflow.service.url" value="http://10.x.x.x:8080/powerauth-webflow"/>
+    <Parameter name="powerauth.webflow.service.oauth.authorizeUrl" value="http://10.x.x.x:8080/powerauth-webflow/oauth/authorize"/>
+    <Parameter name="powerauth.webflow.service.oauth.tokenUrl" value="http://10.x.x.x:8080/powerauth-webflow/oauth/token"/>
+    <Parameter name="powerauth.webflow.service.oauth.clientId" value="foo"/>
+    <Parameter name="powerauth.webflow.service.oauth.clientSecret" value="bar"/>
 
     <!-- PowerAuth 2.0 Next Step Config -->
     <Parameter name="powerauth.nextstep.service.url" value="http://10.x.x.x:8080/powerauth-nextstep"/>
@@ -252,7 +252,7 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
 
 ### Copy applications
 
-Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/powerauth-webauth/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
+Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/powerauth-webflow/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
 
 ### Starting Tomcat
 
