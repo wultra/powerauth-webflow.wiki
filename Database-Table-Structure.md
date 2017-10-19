@@ -21,10 +21,10 @@ Web Flow can coexist with PowerAuth in the same database or it can use a differe
 
 ### Database Tables Related to OAuth 2.0
 
-* **oauth_client_details** - the table stores details about OAuth2 client applications. Every Web Flow client application should have a record in this table. See: https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/client/JdbcClientDetailsService.java
+* **oauth_client_details** - the table stores details about OAuth2 client applications. Every Web Flow client application should have a record in this table. See [JdbcClientDetailsService.java](https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/client/JdbcClientDetailsService.java).
 
-* **oauth_client_token** - the table stores OAuth2 tokens for retrieval by client applications. See: https://docs.spring.io/spring-security/oauth/apidocs/org/springframework/security/oauth2/client/token/JdbcClientTokenServices.html
+* **oauth_client_token** - the table stores OAuth2 tokens for retrieval by client applications. See [JdbcClientTokenServices.java](https://docs.spring.io/spring-security/oauth/apidocs/org/springframework/security/oauth2/client/token/JdbcClientTokenServices.html).
 
-* **oauth_access_token** - the table stores OAuth2 access tokens. See: https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java
+* **oauth_access_token** - the table stores OAuth2 access tokens. See [JdbcTokenStore.java]( https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java)
 
 
