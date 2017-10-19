@@ -19,7 +19,7 @@ Web Flow can coexist with PowerAuth in the same database or it can use a differe
 
 ## Database Tables
 
-### Database Tables Related to OAuth 2.0
+### Database Tables for the OAuth 2.0 protocol
 
 * **oauth_client_details** - the table stores details about OAuth2 client applications. Every Web Flow client application should have a record in this table. See [JdbcClientDetailsService.java](https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/client/JdbcClientDetailsService.java).
 
@@ -29,7 +29,19 @@ Web Flow can coexist with PowerAuth in the same database or it can use a differe
 
 * **oauth_refresh_token** - the table stores OAuth2 refresh tokens. See [JdbcTokenStore.java]( https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/token/store/JdbcTokenStore.java).
 
-* **oauth_code** - the table oauth_code stores data for the OAuth2 authorization code grant. See [JdbcAuthorizationCodeServices.java](https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/code/JdbcAuthorizationCodeServices.java)
+* **oauth_code** - the table oauth_code stores data for the OAuth2 authorization code grant. See [JdbcAuthorizationCodeServices.java](https://github.com/spring-projects/spring-security-oauth/blob/master/spring-security-oauth2/src/main/java/org/springframework/security/oauth2/provider/code/JdbcAuthorizationCodeServices.java).
+
+### Database Tables for the Next Step Server
+
+* **ns_auth_method** - the table stores configuration of authentication methods. Data in this table needs to be loaded before Web Flow is started.
+
+* **ns_user_prefs** - the table stores user preferences. Status of authentication methods is stored in this table per user (methods can be enabled or disabled).
+
+* **ns_operation** - the table stores details of Web Flow operations. Only the last status is stored in this table, changes of operations are stored in table ns_operation_history.
+
+* **ns_operation_history** - the table stores all changes of operations.
+
+* **ns_step_definition** - the table stores definitions of authentication/authorization steps. Data in this table needs to be loaded before Web Flow is started.
 
 
 
