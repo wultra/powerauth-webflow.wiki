@@ -322,10 +322,11 @@ Operations contain formData which is a generic structure for storing input and o
 The formData contains following sections:
 * **static data** - this data is set when the operation is created
 * **dynamic data** - this data is added as the operation progresses
-* ** user input** - this data contains gathered inputs from the user as the authentication and authorization progresses
+* **user input** - this data contains gathered inputs from the user as the authentication and authorization progresses
 
 The **static part of formData** contains data related to the operation known when operation is initiated. For instance in case of a payment, the static data contains information about the payment such as title, amount, currency, target account and message to display to the user in the following structure:
 
+```json
 "formData": {
    "title": "Confirm Payment",
    "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
@@ -354,9 +355,11 @@ The **static part of formData** contains data related to the operation known whe
       ... dynamic part of formData
    ]
 }
+```
 
 The dynamic part of formData contains additional data which is loaded once the user is authenticated. For instance in case of a payment, the dynamic data can contain choice of bank accounts available for the user with their balances:
 
+```json
 "parameters": [
    ... static part of formData
    {
@@ -388,8 +391,10 @@ The dynamic part of formData contains additional data which is loaded once the u
              "unusableForPaymentReason": "operationReview.balanceTooLow"
    }
 ]
+```
 
 The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
+```json
 "formData": {
   ... static part of formData
   ... dynamic part of formData
@@ -399,6 +404,7 @@ The formData uses userInput JSON structure while **gathering input from the user
       "offlineModeEnabled": "true"
    }
 }
+```
 
 ### Create an operation
 
