@@ -81,11 +81,17 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct IP
 
 `<Connector port="8080" protocol="HTTP/1.1" address="10.x.x.x" connectionTimeout="20000" redirectPort="8443" />`
 
-### Create database schema
+### Create database schema - MySQL
 
 * Create a new database or reuse an existing PowerAuth 2.0 database.
-* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
-* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth-docs/sql/mysql/initial_data.sql) script to load initial data.
+* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webauth-docs/sql/mysql/create_schema.sql) script to create tables.
+* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webauth-docs/sql/mysql/initial_data.sql) script to load initial data.
+
+### Create database schema - Oracle
+
+* Create a new database or reuse an existing PowerAuth 2.0 database.
+* Run the [create_schema.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webauth-docs/sql/oracle/create_schema.sql) script to create tables.
+* Run the [initial_data.sql](https://github.com/lime-company/lime-security-powerauth-webflow/blob/master/powerauth-webauth-docs/sql/oracle/initial_data.sql) script to load initial data.
 
 ### Update application configurations
 
