@@ -87,11 +87,15 @@ Edit "/opt/tomcat/conf/server.xml" so that the HTTP connector has the correct IP
 * Run the [create_schema.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/create_schema.sql) script to create tables.
 * Run the [initial_data.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/mysql/initial_data.sql) script to load initial data.
 
+For more details see document [Database Table Structure](https://github.com/lime-company/powerauth-webflow/wiki/Database-Table-Structure).
+
 ### Create database schema - Oracle
 
 * Create a new database or reuse an existing PowerAuth 2.0 database.
 * Run the [create_schema.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/create_schema.sql) script to create tables.
 * Run the [initial_data.sql](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow-docs/sql/oracle/initial_data.sql) script to load initial data.
+
+For more details see document [Database Table Structure](https://github.com/lime-company/powerauth-webflow/wiki/Database-Table-Structure).
 
 ### Update application configurations
 
