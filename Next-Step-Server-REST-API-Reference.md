@@ -342,7 +342,7 @@ Creates an operation in Next Step server.
         "operationId" : null,
         "operationData" : {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
         "params": [],
-        "displayDetails": {
+        "formData": {
             "title": "Confirm Payment",
             "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
             "parameters": [
@@ -399,7 +399,7 @@ Creates an operation in Next Step server.
                 "params": []
             }
         ],
-        "displayDetails": {
+        "formData": {
             "title": "Confirm Payment",
             "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
             "parameters": [
@@ -488,7 +488,7 @@ Updates an operation in Next Step server.
                 ]
             }
         ],
-        "displayDetails": {
+        "formData": {
             "title": "Confirm Payment",
             "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
             "parameters": [
@@ -582,7 +582,7 @@ Retrieves detail of an operation in Next Step server.
                 "authResult": "CONTINUE"
             }
         ],
-        "displayDetails": {
+        "formData": {
             "title": "Confirm Payment",
             "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
             "parameters": [
@@ -665,7 +665,7 @@ Lists pending operation for given user and authentication method.
             ],
             "history": [
             ],
-            "displayDetails": {
+            "formData": {
                 "title": "Confirm Payment",
                 "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
                 "parameters": [
