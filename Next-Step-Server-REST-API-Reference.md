@@ -1,6 +1,8 @@
-PowerAuth 2.0 Web Auth Server communicates with the Next Step Server via a REST API to resolve the next step in the authentication process. This chapter defines the REST API implemented by Next Step Server and consumed by the Web Auth Server during authentication.
+PowerAuth 2.0 Web Flow Server communicates with the Next Step Server via a REST API to resolve the next step in the authentication process. This chapter defines the REST API implemented by Next Step Server and consumed by the Web Flow Server during authentication.
 
-The Next Step Server API is also used by other services involved in the authentication process (e.g. Mobile Token).
+The Next Step API can list available authentication methods and enable/disable authentication methods per user.
+
+The Next Step Server API is also used by other services involved in the authentication process (e.g. Mobile Token or a party initiating a new operation). The API can be used to query operation details, update an operation (progress it to the next step) as well as update operation formData as the user progresses in the authentication and authorization process.
 
 ## Status codes and error handling
 
@@ -315,6 +317,89 @@ Disables an authentication method for given user and lists all authentication me
 
 ## Operations
 
+Operations contain formData which is a generic structure for storing input and output data for the operation.
+
+The formData contains following sections:
+* **static data** - this data is set when the operation is created
+* **dynamic data** - this data is added as the operation progresses
+* ** user input** - this data contains gathered inputs from the user as the authentication and authorization progresses
+
+The **static part of formData** contains data related to the operation known when operation is initiated. For instance in case of a payment, the static data contains information about the payment such as title, amount, currency, target account and message to display to the user in the following structure:
+
+"formData": {
+   "title": "Confirm Payment",
+   "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+   "parameters": [
+      {
+         "type": "AMOUNT",
+         "label": "Amount",
+         "amount": 100,
+         "currency": "CZK"
+      },
+      {
+         "type": "KEY_VALUE",
+         "label": "To Account",
+         "value": "238400856/0300"
+      },
+      {
+         "type": "KEY_VALUE",
+         "label": "Due Date",
+         "value": "06/29/2017"
+      },
+      {
+         "type": "MESSAGE",
+         "label": "Note",
+         "message": "Utility Bill Payment - 05/2017"
+      }
+      ... dynamic part of formData
+   ]
+}
+
+The dynamic part of formData contains additional data which is loaded once the user is authenticated. For instance in case of a payment, the dynamic data can contain choice of bank accounts available for the user with their balances:
+
+"parameters": [
+   ... static part of formData
+   {
+      "type": "BANK_ACCOUNT_CHOICE",
+      "label": "bankAccountChoice",
+      "bankAccounts": [
+          {
+             "number": "12345678/1234",
+             "name": "Běžný účet v CZK",
+             "balance": 24394.52,
+             "currency": "CZK",
+             "usableForPayment": true,
+             "unusableForPaymentReason": null
+   },
+   {
+             "number": "87654321/4321",
+             "name": "Spořící účet v CZK",
+             "balance": 158121.1,
+             "currency": "CZK",
+             "usableForPayment": true,
+             "unusableForPaymentReason": null
+   },
+   {
+             "number": "44444444/1111",
+             "name": "Spořící účet v EUR",
+             "balance": 1.9,
+             "currency": "EUR",
+             "usableForPayment": false,
+             "unusableForPaymentReason": "operationReview.balanceTooLow"
+   }
+]
+
+The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
+"formData": {
+  ... static part of formData
+  ... dynamic part of formData
+  "userInput": {
+      "chosenBankAccountNumber": "12345678/1234",
+      "chosenAuthMethod": "POWERAUTH_TOKEN",
+      "offlineModeEnabled": "true"
+   }
+}
+
 ### Create an operation
 
 Creates an operation in Next Step server.
@@ -474,7 +559,7 @@ Updates an operation in Next Step server.
     "status": "OK",
     "responseObject": {
         "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
-                "userId": "12345678",
+        "userId": "12345678",
         "authMethod": "authorize_payment",
         "result": "CONTINUE",
         "resultDescription": null,
@@ -522,7 +607,7 @@ Updates an operation in Next Step server.
 
 ### Operation detail
 
-Retrieves detail of an operation in Next Step server.
+Retrieves detail of an operation in the Next Step server.
 
 <table>
     <tr>
@@ -555,62 +640,88 @@ Retrieves detail of an operation in Next Step server.
 
 ```json
 {
-    "status": "OK",
-    "responseObject": {
-        "operationId": "460cfc04-e088-4769-8489-0a768f534f85",
-        "operationName": "authorize_payment",
-        "userId": null,
-        "result": "CONTINUE",
-        "timestampCreated": "2017-08-06T10:43:28Z",
-        "timestampExpires": "2017-08-06T10:48:28Z",
-        "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-        "steps": [
-            {
-                "authMethod": "USER_ID_ASSIGN",
-                "params": [
-                ]
-            },
-            {
-                "authMethod": "USERNAME_PASSWORD_AUTH",
-                "params": [
-                ]
-            }
-        ],
-        "history": [
-            {
-                "authMethod": null,
-                "authResult": "CONTINUE"
-            }
-        ],
-        "formData": {
-            "title": "Confirm Payment",
-            "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-            "parameters": [
-                {
-                    "type": "AMOUNT",
-                    "label": "Amount",
-                    "amount": 100,
-                    "currency": "CZK"
-                },
-                {
-                    "type": "KEY_VALUE",
-                    "label": "To Account",
-                    "value": "238400856/0300"
-                },
-                {
-                    "type": "KEY_VALUE",
-                    "label": "Due Date",
-                    "value": "06/29/2017"
-                },
-                {
-                    "type": "MESSAGE",
-                    "label": "Note",
-                    "message": "Utility Bill Payment - 05/2017"
-                }
-            ]
-        },
-        "expired": false
-    }
+  "status" : "OK",
+  "responseObject" : {
+    "operationId" : "5acaa49a-a804-468c-a606-7832219c720e",
+    "operationName" : "authorize_payment",
+    "userId" : "roman",
+    "result" : "CONTINUE",
+    "timestampCreated" : "2017-10-19T11:26:47Z",
+    "timestampExpires" : "2017-10-19T11:31:57Z",
+    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+    "steps" : [ {
+      "authMethod" : "POWERAUTH_TOKEN",
+      "params" : [ ]
+    }, {
+      "authMethod" : "SMS_KEY",
+      "params" : [ ]
+    } ],
+    "history" : [ {
+      "authMethod" : null,
+      "authResult" : "CONTINUE",
+      "requestAuthStepResult" : null
+    }, {
+      "authMethod" : "USERNAME_PASSWORD_AUTH",
+      "authResult" : "CONTINUE",
+      "requestAuthStepResult" : "CONFIRMED"
+    } ],
+    "formData" : {
+      "title" : "Confirm Payment",
+      "message" : "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+      "parameters" : [ {
+        "type" : "AMOUNT",
+        "label" : "Amount",
+        "amount" : 100,
+        "currency" : "CZK"
+      }, {
+        "type" : "KEY_VALUE",
+        "label" : "To Account",
+        "value" : "238400856/0300"
+      }, {
+        "type" : "KEY_VALUE",
+        "label" : "Due Date",
+        "value" : "06/29/2017"
+      }, {
+        "type" : "MESSAGE",
+        "label" : "Note",
+        "message" : "Utility Bill Payment - 05/2017"
+      }, {
+        "type" : "BANK_ACCOUNT_CHOICE",
+        "label" : "bankAccountChoice",
+        "bankAccounts" : [ {
+          "number" : "12345678/1234",
+          "name" : "Běžný účet v CZK",
+          "balance" : 24394.52,
+          "currency" : "CZK",
+          "usableForPayment" : true,
+          "unusableForPaymentReason" : null
+        }, {
+          "number" : "87654321/4321",
+          "name" : "Spořící účet v CZK",
+          "balance" : 158121.1,
+          "currency" : "CZK",
+          "usableForPayment" : true,
+          "unusableForPaymentReason" : null
+        }, {
+          "number" : "44444444/1111",
+          "name" : "Spořící účet v EUR",
+          "balance" : 1.9,
+          "currency" : "EUR",
+          "usableForPayment" : false,
+          "unusableForPaymentReason" : "operationReview.balanceTooLow"
+        } ],
+        "chosenBankAccountNumber" : "12345678/1234",
+        "choiceDisabled" : true
+      } ],
+      "dynamicDataLoaded" : true,
+      "userInput" : {
+        "chosenBankAccountNumber" : "12345678/1234",
+        "chosenAuthMethod" : "POWERAUTH_TOKEN",
+        "offlineModeEnabled" : "false"
+      }
+    },
+    "expired" : false
+  }
 }
 ```
 
@@ -651,50 +762,101 @@ Lists pending operation for given user and authentication method.
 
 ```json
 {
-    "status": "OK",
-    "responseObject": [
+  "status": "OK",
+  "responseObject": [
+    {
+       "operationId": "5acaa49a-a804-468c-a606-7832219c720e",
+       "operationName": "authorize_payment",
+       "userId": "12345678",
+       "result": "CONTINUE",
+       "timestampCreated": "2017-10-19T11:26:47Z",
+       "timestampExpires": "2017-10-19T11:31:57Z",
+       "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+       "steps": [
+       ],
+       "history": [
+       ],
+       "formData": {
+         "title": "Confirm Payment",
+         "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+         "parameters": [
+         {
+           "type": "AMOUNT",
+           "label": "Amount",
+           "amount": 100,
+           "currency": "CZK"
+         },
+         {
+           "type": "KEY_VALUE",
+           "label": "To Account",
+           "value": "238400856/0300"
+        },
         {
-            "operationId": "0f339ebd-0831-4a88-bdfb-65fba7a96b00",
-            "operationName": "authorize_payment",
-            "userId": "12345678",
-            "result": "CONTINUE",
-            "timestampCreated": "2017-08-06T10:48:43Z",
-            "timestampExpires": "2017-08-06T10:53:49Z",
-            "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-            "steps": [
-            ],
-            "history": [
-            ],
-            "formData": {
-                "title": "Confirm Payment",
-                "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-                "parameters": [
-                    {
-                        "type": "AMOUNT",
-                        "label": "Amount",
-                        "amount": 100,
-                        "currency": "CZK"
-                    },
-                    {
-                        "type": "KEY_VALUE",
-                        "label": "To Account",
-                        "value": "238400856/0300"
-                    },
-                    {
-                        "type": "KEY_VALUE",
-                        "label": "Due Date",
-                        "value": "06/29/2017"
-                    },
-                    {
-                        "type": "MESSAGE",
-                        "label": "Note",
-                        "message": "Utility Bill Payment - 05/2017"
-                    }
-                ]
-            },
-            "expired": false
+           "type": "KEY_VALUE",
+           "label": "Due Date",
+           "value": "06/29/2017"
+        },
+        {
+           "type": "MESSAGE",
+           "label": "Note",
+           "message": "Utility Bill Payment - 05/2017"
+        },
+        {
+           "type": "BANK_ACCOUNT_CHOICE",
+           "label": "bankAccountChoice",
+           "bankAccounts": [
+             {
+               "number": "12345678/1234",
+               "name": "Běžný účet v CZK",
+               "balance": 24394.52,
+               "currency": "CZK",
+               "usableForPayment": true,
+               "unusableForPaymentReason": null
+             },
+             {
+               "number": "87654321/4321",
+               "name": "Spořící účet v CZK",
+               "balance": 158121.1,
+               "currency": "CZK",
+               "usableForPayment": true,
+               "unusableForPaymentReason": null
+             },
+             {
+               "number": "44444444/1111",
+               "name": "Spořící účet v EUR",
+               "balance": 1.9,
+               "currency": "EUR",
+               "usableForPayment": false,
+               "unusableForPaymentReason": "operationReview.balanceTooLow"
+             }
+           ],
+           "chosenBankAccountNumber": "12345678/1234",
+           "choiceDisabled": true
+         }
+       ],
+       "dynamicDataLoaded": true,
+       "userInput": {
+          "chosenBankAccountNumber": "12345678/1234",
+          "chosenAuthMethod": "POWERAUTH_TOKEN",
+          "offlineModeEnabled": "false"
         }
-    ]
+     },
+    "expired": false
+  }]
 }
 ```
 
+### Update operation formData
+
+Updates operation formData for given operation.
+
+<table>
+    <tr>
+        <td>Method</td>
+        <td><code>PUT</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/operation/formData</code></td>
+    </tr>
+</table>
