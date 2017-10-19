@@ -188,3 +188,171 @@ The list of expected status codes:
     }
 }
 ```
+
+## SMS Authorization
+
+Create SMS OTP messages and verify authorization code.
+
+### Create SMS - request
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/auth/sms/create</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - SMS message has been successfully created |
+| 400  | Invalid request - the request failed validation |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "requestObject": {
+    "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
+    "userId": "12345678",
+    "operationName": "authorize_payment",
+    "operationFormData": {
+      "title": "Confirm Payment",
+      "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "label": "Amount",
+          "amount": 100,
+          "currency": "CZK"
+        },
+        {
+          "type": "KEY_VALUE",
+          "label": "To Account",
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "label": "Due Date",
+          "value": "06/29/2017"
+        },
+        {
+          "type": "MESSAGE",
+          "label": "Note",
+          "message": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "BANK_ACCOUNT_CHOICE",
+          "label": "bankAccountChoice",
+          "bankAccounts": [
+            {
+              "number": "12345678/1234",
+              "name": "Běžný účet v CZK",
+              "balance": 24394.52,
+              "currency": "CZK",
+              "usableForPayment": true,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "87654321/4321",
+              "name": "Spořící účet v CZK",
+              "balance": 158121.1,
+              "currency": "CZK",
+              "usableForPayment": true,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "44444444/1111",
+              "name": "Spořící účet v EUR",
+              "balance": 1.9,
+              "currency": "EUR",
+              "usableForPayment": false,
+              "unusableForPaymentReason": "operationReview.balanceTooLow"
+            }
+          ],
+          "chosenBankAccountNumber": "12345678/1234",
+          "choiceDisabled": true
+        }
+      ],
+      "dynamicDataLoaded": true,
+      "userInput": {
+        "chosenBankAccountNumber": "12345678/1234",
+        "chosenAuthMethod": "SMS_KEY"
+      }
+    },
+    "lang": "en"
+  }
+}
+```
+
+### Response - SMS has been successfully created
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "status": "OK",
+  "responseObject": {
+    "messageId": "b750f8ae-5bca-48aa-ba8b-92c00e99ba29"
+  }
+}
+```
+
+### Verify SMS - request
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/auth/sms/verify</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - SMS message has been successfully verified |
+| 400  | Invalid request - the request failed validation |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "requestObject": {
+    "messageId": "5f9f5c01-8f0b-40c5-8ecc-40528a10460e",
+    "authorizationCode": "23339372"
+  }
+}
+```
+
+### Response - SMS has been successfully created
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "status": "OK",
+  "responseObject": null
+}
+```
