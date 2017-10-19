@@ -43,6 +43,9 @@ Web Flow can coexist with PowerAuth in the same database or it can use a differe
 
 * **ns_step_definition** - the table stores definitions of authentication/authorization steps. Data in this table needs to be loaded before Web Flow is started.
 
+### Database Tables for the Data Adapter
+
+* **da_sms_authorization** - the table stores data for SMS OTP authorization.
 
 
 
