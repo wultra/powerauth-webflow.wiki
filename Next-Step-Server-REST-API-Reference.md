@@ -446,7 +446,7 @@ Creates an operation in Next Step server.
   "requestObject" : {
     "operationName" : "authorize_payment",
     "operationId" : null,
-    "operationData" : {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
     "params": [],
     "formData": {
       "title": "Confirm Payment",
