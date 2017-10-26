@@ -443,11 +443,11 @@ Creates an operation in Next Step server.
 
 ```json
 {
-  "requestObject" : {
-    "operationName" : "authorize_payment",
-    "operationId" : null,
-    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-    "params": [],
+  "requestObject": {
+    "operationName": "authorize_payment",
+    "operationId": null,
+    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+    "params":[],
     "formData": {
       "title": "Confirm Payment",
       "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
@@ -494,7 +494,7 @@ Creates an operation in Next Step server.
     "resultDescription": null,
     "timestampCreated": "2017-07-17T19:43:19Z",
     "timestampExpires": "2017-07-17T19:48:19Z",
-    "operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
     "steps": [
       {
         "authMethod": "USER_ID_ASSIGN",
@@ -586,7 +586,7 @@ Updates an operation in Next Step server.
     "resultDescription": null,
     "timestampCreated": "2017-07-17T19:43:19Z",
     "timestampExpires": "2017-07-17T19:48:19Z",
-    "operationData": {"amount":100,"currency":"CZK","account":"238400856/0300","note":"Utility Bill Payment - 05/2017"},
+    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
     "steps": [
       {
         "authMethod": "SHOW_OPERATION_DETAIL",
