@@ -661,87 +661,103 @@ Retrieves detail of an operation in the Next Step server.
 
 ```json
 {
-  "status" : "OK",
-  "responseObject" : {
-    "operationId" : "5acaa49a-a804-468c-a606-7832219c720e",
-    "operationName" : "authorize_payment",
-    "userId" : "roman",
-    "result" : "CONTINUE",
-    "timestampCreated" : "2017-10-19T11:26:47Z",
-    "timestampExpires" : "2017-10-19T11:31:57Z",
-    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
-    "steps" : [ {
-      "authMethod" : "POWERAUTH_TOKEN",
-      "params" : [ ]
-    }, {
-      "authMethod" : "SMS_KEY",
-      "params" : [ ]
-    } ],
-    "history" : [ {
-      "authMethod" : null,
-      "authResult" : "CONTINUE",
-      "requestAuthStepResult" : null
-    }, {
-      "authMethod" : "USERNAME_PASSWORD_AUTH",
-      "authResult" : "CONTINUE",
-      "requestAuthStepResult" : "CONFIRMED"
-    } ],
-    "formData" : {
-      "title" : "Confirm Payment",
-      "message" : "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-      "parameters" : [ {
-        "type" : "AMOUNT",
-        "label" : "Amount",
-        "amount" : 100,
-        "currency" : "CZK"
-      }, {
-        "type" : "KEY_VALUE",
-        "label" : "To Account",
-        "value" : "238400856/0300"
-      }, {
-        "type" : "KEY_VALUE",
-        "label" : "Due Date",
-        "value" : "06/29/2017"
-      }, {
-        "type" : "MESSAGE",
-        "label" : "Note",
-        "message" : "Utility Bill Payment - 05/2017"
-      }, {
-        "type" : "BANK_ACCOUNT_CHOICE",
-        "label" : "bankAccountChoice",
-        "bankAccounts" : [ {
-          "number" : "12345678/1234",
-          "name" : "Běžný účet v CZK",
-          "balance" : 24394.52,
-          "currency" : "CZK",
-          "usableForPayment" : true,
-          "unusableForPaymentReason" : null
-        }, {
-          "number" : "87654321/4321",
-          "name" : "Spořící účet v CZK",
-          "balance" : 158121.1,
-          "currency" : "CZK",
-          "usableForPayment" : true,
-          "unusableForPaymentReason" : null
-        }, {
-          "number" : "44444444/1111",
-          "name" : "Spořící účet v EUR",
-          "balance" : 1.9,
-          "currency" : "EUR",
-          "usableForPayment" : false,
-          "unusableForPaymentReason" : "operationReview.balanceTooLow"
-        } ],
-        "chosenBankAccountNumber" : "12345678/1234",
-        "choiceDisabled" : true
-      } ],
-      "dynamicDataLoaded" : true,
-      "userInput" : {
-        "chosenBankAccountNumber" : "12345678/1234",
-        "chosenAuthMethod" : "POWERAUTH_TOKEN",
-        "offlineModeEnabled" : "false"
+  "status": "OK",
+  "responseObject": {
+    "operationId": "5acaa49a-a804-468c-a606-7832219c720e",
+    "operationName": "authorize_payment",
+    "userId": "roman",
+    "result": "CONTINUE",
+    "timestampCreated": "2017-10-19T11:26:47Z",
+    "timestampExpires": "2017-10-19T11:31:57Z",
+    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\"}",
+    "steps": [
+      {
+        "authMethod": "POWERAUTH_TOKEN",
+        "params": []
+      },
+      {
+        "authMethod": "SMS_KEY",
+        "params": []
+      }
+    ],
+    "history": [
+      {
+        "authMethod": null,
+        "authResult": "CONTINUE",
+        "requestAuthStepResult": null
+      },
+      {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "authResult": "CONTINUE",
+        "requestAuthStepResult": "CONFIRMED"
+      }
+    ],
+    "formData": {
+      "title": "Confirm Payment",
+      "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "label": "Amount",
+          "amount": 100,
+          "currency": "CZK"
+        },
+        {
+          "type": "KEY_VALUE",
+          "label": "To Account",
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "label": "Due Date",
+          "value": "06/29/2017"
+        },
+        {
+          "type": "MESSAGE",
+          "label": "Note",
+          "message": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "BANK_ACCOUNT_CHOICE",
+          "label": "bankAccountChoice",
+          "bankAccounts": [
+            {
+              "number": "12345678/1234",
+              "name": "Běžný účet v CZK",
+              "balance": 24394.52,
+              "currency": "CZK",
+              "usableForPayment": true,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "87654321/4321",
+              "name": "Spořící účet v CZK",
+              "balance": 158121.1,
+              "currency": "CZK",
+              "usableForPayment": true,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "44444444/1111",
+              "name": "Spořící účet v EUR",
+              "balance": 1.9,
+              "currency": "EUR",
+              "usableForPayment": false,
+              "unusableForPaymentReason": "operationReview.balanceTooLow"
+            }
+          ],
+          "chosenBankAccountNumber": "12345678/1234",
+          "choiceDisabled": true
+        }
+      ],
+      "dynamicDataLoaded": true,
+      "userInput": {
+        "chosenBankAccountNumber": "12345678/1234",
+        "chosenAuthMethod": "POWERAUTH_TOKEN",
+        "offlineModeEnabled": "false"
       }
     },
-    "expired" : false
+    "expired": false
   }
 }
 ```
