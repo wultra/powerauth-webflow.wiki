@@ -378,7 +378,7 @@ The list of expected status codes:
 
 | Code | Description |
 |------|-------------|
-| 200  | OK response - SMS message has been successfully created |
+| 200  | OK response - notification was successfully received |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Request
@@ -389,12 +389,66 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
-    "userId": "roman",
+    "userId": "12345678",
     "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
     "formDataChange": {
       "type": "AUTH_METHOD_CHOICE",
       "chosenAuthMethod": "SMS_KEY"
     }
+  }
+}
+```
+
+### Response
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "status": "OK",
+  "responseObject": null
+}
+```
+
+## Operation Change Notification
+
+Notification of Data Adapter about operation change.
+
+### Request parameters
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/operation/change</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - notification was successfully received |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
+### Request
+
+Possible operation changes are: DONE, CANCELED and FAILED.
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "requestObject": {
+    "userId": "12345678",
+    "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
+    "operationChange": "DONE"
   }
 }
 ```
