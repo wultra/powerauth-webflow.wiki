@@ -139,31 +139,48 @@ Lists all authentication methods enabled for given user.
 {
   "status": "OK",
   "responseObject": {
-    "authMethods": [
+    "userAuthMethods": [
       {
+        "userId": "roman",
         "authMethod": "INIT",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "roman",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "roman",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
-        "displayNameKey": "method.username_password"
+        "displayNameKey": "method.usernamePassword",
+        "config": null
       },
       {
+        "userId": "roman",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
-        "displayNameKey": "method.show_operation_detail"
+        "displayNameKey": "method.showOperationDetail",
+        "config": null
       },
       {
+        "userId": "roman",
+        "authMethod": "POWERAUTH_TOKEN",
+        "hasUserInterface": true,
+        "displayNameKey": "method.powerauthToken",
+        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
+      },
+      {
+        "userId": "roman",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
-        "displayNameKey": "method.sms_key"
+        "displayNameKey": "method.smsKey",
+        "config": null
       }
     ]
   }
