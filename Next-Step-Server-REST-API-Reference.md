@@ -205,6 +205,13 @@ Enables an authentication method for given user and lists all authentication met
 
 #### Request
 
+The request contains three parameters:
+* userId - identification of the user
+* authMethod - name of the authentication method
+* config - configuration of the authentication method
+
+Currently the only supported configuration is in the POWERAUTH_TOKEN method and it contains activationId, as seen on the sample request below.
+
 - Headers:
     - `Content-Type: application/json`
 
@@ -212,9 +219,15 @@ Enables an authentication method for given user and lists all authentication met
 {
     "requestObject" : {
         "userId": "12345678",
-        "authMethod": "POWERAUTH_TOKEN"
+        "authMethod": "POWERAUTH_TOKEN",
+        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
     }
 }
+```
+
+For other authentication methods use the following configuration:
+```
+        "config": null
 ```
 
 #### Response 
@@ -226,36 +239,48 @@ Enables an authentication method for given user and lists all authentication met
 {
   "status": "OK",
   "responseObject": {
-    "authMethods": [
+    "userAuthMethods": [
       {
+        "userId": "12345678",
         "authMethod": "INIT",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
-        "displayNameKey": "method.username_password"
+        "displayNameKey": "method.usernamePassword",
+        "config": null
       },
       {
-        "authMethod": "POWERAUTH_TOKEN",
-        "hasUserInterface": true,
-        "displayNameKey": "method.powerauth_token"
-      },
-      {
+        "userId": "12345678",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
-        "displayNameKey": "method.show_operation_detail"
+        "displayNameKey": "method.showOperationDetail",
+        "config": null
       },
       {
+        "userId": "12345678",
+        "authMethod": "POWERAUTH_TOKEN",
+        "hasUserInterface": true,
+        "displayNameKey": "method.powerauthToken",
+        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
+      },
+      {
+        "userId": "12345678",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
-        "displayNameKey": "method.sms_key"
+        "displayNameKey": "method.smsKey",
+        "config": null
       }
     ]
   }
@@ -287,7 +312,8 @@ Disables an authentication method for given user and lists all authentication me
 {
     "requestObject" : {
         "userId": "12345678",
-        "authMethod": "POWERAUTH_TOKEN"
+        "authMethod": "POWERAUTH_TOKEN",
+        "config": null
     }
 }
 ```
@@ -301,31 +327,41 @@ Disables an authentication method for given user and lists all authentication me
 {
   "status": "OK",
   "responseObject": {
-    "authMethods": [
+    "userAuthMethods": [
       {
+        "userId": "12345678",
         "authMethod": "INIT",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
-        "displayNameKey": null
+        "displayNameKey": null,
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
-        "displayNameKey": "method.username_password"
+        "displayNameKey": "method.usernamePassword",
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
-        "displayNameKey": "method.show_operation_detail"
+        "displayNameKey": "method.showOperationDetail",
+        "config": null
       },
       {
+        "userId": "12345678",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
-        "displayNameKey": "method.sms_key"
+        "displayNameKey": "method.smsKey",
+        "config": null
       }
     ]
   }
