@@ -21,7 +21,7 @@ Web Flow can be built using [the parent pom.xml file](https://github.com/lime-co
 
 ## Deployment
 
-Once you create a war package using steps above and set up database for Web Flow, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.15-SNAPSHOT.war to powerauth-webauth.war). After deployment, the client application frontend should be available at http[s]://host:port/powerauth-webauth-client.
+Once you create a war package using steps above and set up database for Web Flow, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.xx-SNAPSHOT.war to powerauth-webauth.war). After deployment, the client application frontend should be available at http[s]://host:port/powerauth-webauth-client.
 
 The following war files need to be deployed for a fully functional demo of Web Flow:
 * powerauth-webauth.war - the main Web Flow application
