@@ -393,30 +393,41 @@ The **static part of formData** contains data related to the operation known whe
 ```json
 {
   "formData": {
-    "title": "Confirm Payment",
-    "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+    "title": {
+      "id": "operation.title",
+      "value": "Confirm Payment"
+    },
+    "message": {
+      "id": "operation.message",
+      "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+    },
     "parameters": [
       {
         "type": "AMOUNT",
+        "id": "operation.amount",
         "label": "Amount",
         "amount": 100,
-        "currency": "CZK"
+        "currency": "CZK",
+        "currencyId": "operation.currency"
       },
       {
         "type": "KEY_VALUE",
+        "id": "operation.account",
         "label": "To Account",
         "value": "238400856/0300"
       },
       {
         "type": "KEY_VALUE",
+        "id": "operation.dueDate",
         "label": "Due Date",
         "value": "06/29/2017"
       },
       {
-        "type": "MESSAGE",
+        "type": "NOTE",
+        "id": "operation.note",
         "label": "Note",
-        "message": "Utility Bill Payment - 05/2017"
-      }
+        "note": "Utility Bill Payment - 05/2017"
+      },      
     ]
   }
 }
@@ -430,7 +441,8 @@ The **dynamic part of formData** contains additional data which is loaded once t
     "parameters": [
       {
         "type": "BANK_ACCOUNT_CHOICE",
-        "label": "bankAccountChoice",
+        "id": "operation.bankAccountChoice",
+        "label": "From Account",
         "bankAccounts": [
           {
             "number": "12345678/1234",
@@ -443,7 +455,7 @@ The **dynamic part of formData** contains additional data which is loaded once t
           {
             "number": "87654321/4321",
             "name": "Spořící účet v CZK",
-            "balance": 158121.1,
+            "balance": 158121.10,
             "currency": "CZK",
             "usableForPayment": true,
             "unusableForPaymentReason": null
@@ -451,10 +463,10 @@ The **dynamic part of formData** contains additional data which is loaded once t
           {
             "number": "44444444/1111",
             "name": "Spořící účet v EUR",
-            "balance": 1.9,
+            "balance": 1.90,
             "currency": "EUR",
             "usableForPayment": false,
-            "unusableForPaymentReason": "operationReview.balanceTooLow"
+            "unusableForPaymentReason": "Low account balance"
           }
         ]
       }
@@ -468,12 +480,17 @@ The formData uses userInput JSON structure while **gathering input from the user
 {
   "formData": {
     "userInput": {
-      "chosenBankAccountNumber": "12345678/1234",
-      "chosenAuthMethod": "POWERAUTH_TOKEN",
-      "offlineModeEnabled": "true"
+      "operation.bankAccountChoice": "87654321/4321",
+      "operation.bankAccountChoice.disabled": "true",
+      "offlineMode.enabled": "true"
     }
   }
 }
+```
+
+Chosen authentication method for current step is stored in formData, too.
+```json
+ "chosenAuthMethod": "POWERAUTH_TOKEN"
 ```
 
 ### Create an operation
