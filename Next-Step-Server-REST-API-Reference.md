@@ -141,35 +141,35 @@ Lists all authentication methods enabled for given user.
   "responseObject": {
     "userAuthMethods": [
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "INIT",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
         "displayNameKey": "method.usernamePassword",
         "config": null
       },
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
         "displayNameKey": "method.showOperationDetail",
         "config": null
       },
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN",
         "hasUserInterface": true,
         "displayNameKey": "method.powerauthToken",
@@ -178,7 +178,7 @@ Lists all authentication methods enabled for given user.
         }
       },
       {
-        "userId": "roman",
+        "userId": "12345678",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
         "displayNameKey": "method.smsKey",
@@ -652,7 +652,7 @@ Updates an operation in Next Step server.
 {
   "requestObject": {
     "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
-    "userId": "roman",
+    "userId": "12345678",
     "authMethod": "USERNAME_PASSWORD_AUTH",
     "authStepResult": "CONFIRMED",
     "authStepResultDescription": null,
@@ -672,7 +672,7 @@ Updates an operation in Next Step server.
   "responseObject": {
     "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
     "operationName": "authorize_payment",
-    "userId": "roman",
+    "userId": "12345678",
     "result": "CONTINUE",
     "resultDescription": null,
     "timestampCreated": "2017-11-19T19:18:11Z",
@@ -731,7 +731,7 @@ Retrieves detail of an operation in the Next Step server.
   "responseObject": {
     "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
     "operationName": "authorize_payment",
-    "userId": "roman",
+    "userId": "12345678",
     "result": "CONTINUE",
     "timestampCreated": "2017-11-19T19:15:34Z",
     "timestampExpires": "2017-11-19T19:23:11Z",
@@ -849,7 +849,7 @@ Lists pending operation for given user and authentication method.
     {
       "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
       "operationName": "authorize_payment",
-      "userId": "roman",
+      "userId": "12345678",
       "result": "CONTINUE",
       "timestampCreated": "2017-11-19T19:15:34Z",
       "timestampExpires": "2017-11-19T19:23:11Z",
