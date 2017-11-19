@@ -222,7 +222,7 @@ Currently the only supported configuration is in the POWERAUTH_TOKEN method and 
     "requestObject" : {
         "userId": "12345678",
         "authMethod": "POWERAUTH_TOKEN",
-        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
+        "config": {"activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"}
     }
 }
 ```
@@ -275,7 +275,7 @@ For other authentication methods use the following configuration:
         "authMethod": "POWERAUTH_TOKEN",
         "hasUserInterface": true,
         "displayNameKey": "method.powerauthToken",
-        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
+        "config": {"activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"}
       },
       {
         "userId": "12345678",
