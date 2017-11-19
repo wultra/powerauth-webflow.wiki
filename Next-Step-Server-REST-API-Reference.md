@@ -910,7 +910,7 @@ Lists pending operation for given user and authentication method.
 
 ### Update operation formData
 
-Updates operation formData for given operation.
+Updates operation formData for given operation. Only the userInput part of formData can be currently updated by the clients.
 
 <table>
     <tr>
