@@ -2,7 +2,7 @@ PowerAuth 2.0 Web Flow Server communicates with the Next Step Server via a REST 
 
 The Next Step API can list available authentication methods and enable/disable authentication methods per user. Authentication method configuration can be updated - for instance the activation ID of registered user device is set for the Mobile Token authentication method.
 
-The Next Step API is also used by other components involved in the authentication process (e.g. Mobile Token or a party initiating a new operation). The API can be used to query operation details, create an operation, update an operation (move it to the next step) as well as update operation formData as the user progresses in the authentication and authorization process.
+The Next Step API is also used by other components involved in the authentication process (e.g. Mobile Token or a party initiating a new operation). The API can be used to query operation details, create an operation, update an operation (move it to the next step) as well as update operation formData and set chosen authentication method as the user progresses in the authentication and authorization process.
 
 ## Status codes and error handling
 
