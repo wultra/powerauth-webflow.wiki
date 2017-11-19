@@ -819,7 +819,7 @@ Lists pending operation for given user and authentication method.
     </tr>
     <tr>
         <td>Resource URI</td>
-        <td><code>/operation/list</code></td>
+        <td><code>/user/operation/list</code></td>
     </tr>
 </table>
 
