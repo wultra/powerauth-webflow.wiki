@@ -173,7 +173,9 @@ Lists all authentication methods enabled for given user.
         "authMethod": "POWERAUTH_TOKEN",
         "hasUserInterface": true,
         "displayNameKey": "method.powerauthToken",
-        "config": "{\"activationId\": \"5799ce6d-0eaf-48eb-aea7-ca24df7337db\"}"
+        "config": {
+          "activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"
+        }
       },
       {
         "userId": "roman",
