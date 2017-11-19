@@ -1020,6 +1020,7 @@ Updates operation formData for given operation. Only the userInput part of formD
   "status" : "OK",
   "responseObject" : null
 }
+```
 
 ### Set chosen authentication method
 
