@@ -18,6 +18,40 @@ All error responses that are produced by the Data Adapter should have following 
 
 Expected error messages are explained in details in individual sections.
 
+### Service Status
+
+Get a system status response, with basic information about the running application.
+
+<table>
+<tr>
+<td>Method</td>
+<td><code>GET</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/api/service/status</td>
+</tr>
+</table>
+
+#### **Response**
+
+```json
+{
+    "status" : "OK",
+    "responseObject": {
+        "applicationName" : "powerauth-data-adapter",
+        "applicationDisplayName" : "PowerAuth 2.0 Data Adapter",
+        "applicationEnvironment" : "",
+        "timestamp" : "2017-03-14T14:54:14Z"
+    }  
+}
+```
+
+- `applicationName` - Application name.
+- `applicationDisplayName` - Application display name.
+- `applicationEnvironment` - Application environment.
+- `timestamp` - Response timestamp.
+
 ## Authentication
 
 Performs an authentication operation with username and password.
