@@ -27,6 +27,40 @@ All error responses that are produced by the Next Step Server have following bod
 }
 ```
 
+### Service Status
+
+Get a system status response, with basic information about the running application.
+
+<table>
+<tr>
+<td>Method</td>
+<td><code>GET</code></td>
+</tr>
+<tr>
+<td>Resource URI</td>
+<td>/api/service/status</td>
+</tr>
+</table>
+
+#### **Response**
+
+```json
+{
+    "status" : "OK",
+    "responseObject": {
+        "applicationName" : "powerauth-nextstep",
+        "applicationDisplayName" : "PowerAuth 2.0 Next Step Server",
+        "applicationEnvironment" : "",
+        "timestamp" : "2017-03-14T14:54:14Z"
+    }  
+}
+```
+
+- `applicationName` - Application name.
+- `applicationDisplayName` - Application display name.
+- `applicationEnvironment` - Application environment.
+- `timestamp` - Response timestamp.
+
 ## Authentication methods
 
 ### List authentication methods
