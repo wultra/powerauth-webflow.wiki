@@ -44,7 +44,7 @@ Description: operation is already failed
 Endpoints:
   * /operation/authorize
 
-* OPERATION_EXPIRED 
+### OPERATION_EXPIRED 
 HTTP status code: 400 - BAD_REQUEST
 Description: operation is expired
 Endpoints:
