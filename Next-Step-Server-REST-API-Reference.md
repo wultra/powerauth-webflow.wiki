@@ -547,12 +547,12 @@ Following parameter types are available:
   * bankAccounts list is required when BANK_ACCOUNT_CHOICE parameter is specified, however it can be empty
 
 Bank account details:
-  * number - required, account number in human readable format
-  * name - required, account name
-  * balance - required, account balance
-  * currency - required, account currency
-  * usableForPayment - required, whether account can be used for payment, in case value is false, unusableForPaymentReason is displayed
-  * unusableForPaymentReason - optional when usableForPayment = false, otherwise it is required, field explains reason why account is unusable for payment
+  * **number** - required, account number in human readable format
+  * **name** - required, account name
+  * **balance** - required, account balance
+  * **currency** - required, account currency
+  * **usableForPayment** - required, whether account can be used for payment, in case value is false, unusableForPaymentReason is displayed
+  * **unusableForPaymentReason** - optional when usableForPayment = false, otherwise it is required, field explains reason why account is unusable for payment
 
 When dynamic form data is loaded, the formData structure contains following data:
 
