@@ -407,20 +407,20 @@ Disables an authentication method for given user and lists all authentication me
 ## Operations
 
 Operations contain following data:
-* **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name
-* **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated
-* **operationData** - arbitrary string which contains data related for this operation, this data is not used during authorization and authentication
-* **params** - key-value pairs for additional parameters related to this operation
-* **formData** - data displayed by the UI as well as data gathered from the user responses (discussed in details below)
+* **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name (required)
+* **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated (optional)
+* **operationData** - arbitrary string which contains data related to this operation, this data is not used during authorization and authentication (required)
+* **params** - key-value pairs for additional parameters related to this operation (optional)
+* **formData** - data displayed by the UI as well as data gathered from the user responses (required, discussed in details below)
 
 ### Operation formData
 
 Operations contain formData which is a generic structure for storing input and output data for the operation.
 
 The formData contains following sections:
-* **static data** - this data is set when the operation is created
-* **dynamic data** - this data is added as the operation progresses
-* **user input** - this data contains gathered inputs from the user as the authentication and authorization progresses
+* **static data** - this data is set when the operation is created (required)
+* **dynamic data** - this data is added as the operation progresses (optional)
+* **user input** - this data contains gathered inputs from the user as the authentication and authorization progresses (optional)
 
 The **static part of formData** contains data related to the operation known when operation is initiated. For instance in case of a payment, the static data contains information about the payment such as title, amount, currency, target account and message to display to the user in the following structure:
 
@@ -467,6 +467,37 @@ The **static part of formData** contains data related to the operation known whe
 }
 ```
 
+The usage of static formData:
+* **title** - displayed as title on the page with operation details 
+  * field is required
+  * id is the localization key  
+  * value is the localized text displayed on the page
+* **message** - displayed as message on the page with operation details 
+  * field is required
+  * id is the localization key
+  * value is the localized text displayed on the page
+* **parameters** - operation parameters which are displayed on the page with operation details 
+  * field is required, however the parameter list can be empty
+
+Following parameter types are available:
+* **AMOUNT** - contains information about amount in this operation including currency 
+  * field is optional
+  * id is the localization key
+  * label is the displayed localized text
+  * amount is displayed next to the label
+  * currency is displayed next to the amount
+  * currencyId is used internally for localization
+* **NOTE** - contains text message related to the operation 
+  * field is optional
+  * id is the localization key
+  * label is the displayed localized text
+  * note is the text message displayed next to the label
+* **KEY_VALUE**
+  * field is optional
+  * id is the localization key
+  * label is the displayed localized text 
+  * value is the text displayed next to the label
+
 The **dynamic part of formData** contains additional data which is loaded once the user is authenticated. For instance in case of a payment, the dynamic data can contain choice of bank accounts available for the user with their balances:
 
 ```json
@@ -508,6 +539,37 @@ The **dynamic part of formData** contains additional data which is loaded once t
   }
 }
 ```
+Following parameter types are available:
+* **BANK_ACCOUNT_CHOICE**
+  * field is optional
+  * id is the localization key
+  * label is the displayed localized text
+  * bankAccounts list is required when BANK_ACCOUNT_CHOICE parameter is specified, however it can be empty
+
+Bank account details:
+  * number - required, account number in human readable format
+  * name - required, account name
+  * balance - required, account balance
+  * currency - required, account currency
+  * usableForPayment - required, whether account can be used for payment, in case value is false, unusableForPaymentReason is displayed
+  * unusableForPaymentReason - optional when usableForPayment = false, otherwise it is required, field explains reason why account is unusable for payment
+
+When dynamic form data is loaded, the formData structure contains following data:
+
+```json
+{
+  "formData": {
+    "dynamicDataLoaded": true
+  }
+}
+
+Dynamic formData may not be loaded because it is required only for specific steps such as operation review. In this case the value is:
+```json
+{
+  "formData": {
+    "dynamicDataLoaded": false
+  }
+}
 
 The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
 ```json
@@ -522,9 +584,32 @@ The formData uses userInput JSON structure while **gathering input from the user
 }
 ```
 
-Chosen authentication method for current step is stored in formData, too.
+The userInput part of formData is optional - empty value of userInput is:
 ```json
- "chosenAuthMethod": "POWERAUTH_TOKEN"
+{
+  "formData": {
+    "userInput": {
+    }
+  }
+}
+```
+
+Chosen authentication method for current step is stored in formData in case it is available:
+```json
+{
+  "formData": {
+    "chosenAuthMethod": "POWERAUTH_TOKEN"
+  }
+}
+```
+
+Null value is used when authentication method has not been chosen for current step:
+```json
+{
+  "formData": {
+    "chosenAuthMethod": null
+  }
+}
 ```
 
 ### Create an operation
