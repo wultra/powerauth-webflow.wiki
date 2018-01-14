@@ -562,6 +562,7 @@ When dynamic form data is loaded, the formData structure contains following data
     "dynamicDataLoaded": true
   }
 }
+```
 
 Dynamic formData may not be loaded because it is required only for specific steps such as operation review. In this case the value is:
 ```json
@@ -570,6 +571,7 @@ Dynamic formData may not be loaded because it is required only for specific step
     "dynamicDataLoaded": false
   }
 }
+```
 
 The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
 ```json
@@ -745,7 +747,6 @@ Creates an operation in Next Step server.
   }
 }
 ```
-
 
 ### Update an operation
 
