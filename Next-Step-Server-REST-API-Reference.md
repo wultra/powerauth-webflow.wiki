@@ -408,7 +408,7 @@ Disables an authentication method for given user and lists all authentication me
 
 Operations contain following data:
 * **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name (required)
-* **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated (optional)
+* **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated (field is required, value is optional, for generated operation use null as value)
 * **operationData** - arbitrary string which contains data related to this operation, this data is not used during authorization and authentication (required)
 * **params** - key-value pairs for additional parameters related to this operation (optional)
 * **formData** - data displayed by the UI as well as data gathered from the user responses (required, discussed in details below)
