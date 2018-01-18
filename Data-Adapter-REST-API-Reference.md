@@ -262,6 +262,7 @@ The list of expected status codes:
     "operationFormData": {
       "title": "Confirm Payment",
       "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
+      "config" : [ ],
       "parameters": [
         {
           "type": "AMOUNT",
