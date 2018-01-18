@@ -435,6 +435,7 @@ The **static part of formData** contains data related to the operation known whe
       "id": "operation.message",
       "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
     },
+    "config" : [ ],
     "parameters": [
       {
         "type": "AMOUNT",
@@ -470,31 +471,33 @@ The **static part of formData** contains data related to the operation known whe
 The usage of static formData:
 * **title** - displayed as title on the page with operation details 
   * field is required
-  * id is the localization key  
+  * id is the localization key
   * value is the localized text displayed on the page
 * **message** - displayed as message on the page with operation details 
   * field is required
   * id is the localization key
   * value is the localized text displayed on the page
+* **config** - configures individual form fields (e.g. default values, enabled/disabled state, etc.)
+  * field is required, however the config list can be empty
 * **parameters** - operation parameters which are displayed on the page with operation details 
   * field is required, however the parameter list can be empty
 
 Following parameter types are available:
 * **AMOUNT** - contains information about amount in this operation including currency 
   * field is optional
-  * id is the localization key
+  * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
   * amount is displayed next to the label
   * currency is displayed next to the amount
   * currencyId is used internally for localization
 * **NOTE** - contains text message related to the operation 
   * field is optional
-  * id is the localization key
+  * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
   * note is the text message displayed next to the label
 * **KEY_VALUE**
   * field is optional
-  * id is the localization key
+  * id is used both for field identification as well as the localization key  
   * label is the displayed localized text 
   * value is the text displayed next to the label
 
@@ -542,7 +545,7 @@ The **dynamic part of formData** contains additional data which is loaded once t
 Following parameter types are available:
 * **BANK_ACCOUNT_CHOICE**
   * field is optional
-  * id is the localization key
+  * id is used both for field identification as well as the localization key
   * label is the displayed localized text
   * bankAccounts list is required when BANK_ACCOUNT_CHOICE parameter is specified, however it can be empty
 
@@ -572,6 +575,24 @@ Dynamic formData may not be loaded because it is required only for specific step
   }
 }
 ```
+
+The form fields can be configured in the **config** section as follows:
+```json
+{
+  "formData": {
+    "config" : [ {
+      "id" : "operation.bankAccountChoice",
+      "enabled" : false,
+      "defaultValue" : "CZ4043210000000087654321"
+    } ]
+  }
+}
+```
+
+Each configuration item contains following fields:
+  * **id** - id is used for field identification, same as id used in parameters
+  * **enabled** - whether the field is enabled or disabled (default value = true)
+  * **defaultValue** - default value of the field (default value = null)
 
 The formData uses userInput JSON structure while **gathering input from the user** as the operation progresses:
 ```json
@@ -650,6 +671,7 @@ Creates an operation in Next Step server.
         "id": "operation.message",
         "value": null
       },
+      "config" : [ ],
       "parameters": [
         {
           "type": "AMOUNT",
@@ -717,6 +739,7 @@ Creates an operation in Next Step server.
         "id" : "operation.message",
         "value" : null
       },
+      "config" : [ ],
       "parameters" : [ {
         "type" : "AMOUNT",
         "id" : "operation.amount",
@@ -987,6 +1010,7 @@ Lists pending operation for given user and authentication method.
           "id": "operation.message",
           "value": null
         },
+        "config" : [ ],
         "parameters": [
           {
             "type": "AMOUNT",
@@ -1061,6 +1085,7 @@ Updates operation formData for given operation. Only the userInput part of formD
         "id": "operation.message",
         "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
       },
+      "config" : [ ],
       "parameters": [
         {
           "type": "AMOUNT",
