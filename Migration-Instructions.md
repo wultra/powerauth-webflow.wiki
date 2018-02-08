@@ -49,12 +49,15 @@ operation.summary=Hello, please confirm payment {operation.amount} {operation.cu
 
 The previously used messages 'login.message' and 'operation.message' are obsolete.
 
-For clients using the API, the change is also reflected in the client API:
+For clients using the API, the change is also reflected in the client API.
+
+Previously used 'message' attribute:
 ```java
         OperationFormData formData = new OperationFormData();
         formData.addMessage("operation.message");
 ```
 
+New 'greeting' and 'summary' attributes:
 ```java
         OperationFormData formData = new OperationFormData();
         formData.addGreeting("operation.greeting");
