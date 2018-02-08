@@ -15,8 +15,7 @@ Previous form data structure:
     "message" : {
       "id" : "operation.greeting",
       "value" : "Hello,\n please confirm following payment:"
-    },
-   ...
+    }
   }
 }
 ```
@@ -36,8 +35,7 @@ New form data structure:
     "summary" : {
       "id" : "operation.summary",
       "value" : "Hello, please confirm payment 100 CZK to account 238400856/0300."
-    },
-   ...
+    }
   }
 }
 ```
