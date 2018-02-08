@@ -5,6 +5,7 @@ Operation form data has changed to reflect the need to separate operation summar
 The 'greeting' is displayed in the web user interface above payment data. The 'summary' text is sent in the push messages and contains all operation data and it is also displayed in offline mode for Mobile Token.
 
 Previous form data structure:
+```json
 {
   "formData" : {
     "title" : {
