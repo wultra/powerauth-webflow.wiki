@@ -95,7 +95,7 @@ Web Flow now supports value formatting. Following formats can be specified when 
   - AMOUNT - value is formatted as amount with currency using current locale
   - ACCOUNT - value is not formatted (reserved for future use)
 
-Previous initialization of operation form data:
+Previous initialization of operation form data (still supported):
 ```java
 formData.addKeyValue("operation.dueDate", paymentForm.getDueDate());
 ```
