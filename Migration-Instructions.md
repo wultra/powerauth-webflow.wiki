@@ -84,3 +84,23 @@ The migration steps are following:
 * Place [[base.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/base.css]] in your ext-resources folder.
 * Move identified CSS differences into file [[customization.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/customization.css]] in your ext-resources folder.
 * Delete the original `main.css` file in your ext-resources folder.
+
+## Form data value formatting
+
+Web Flow now supports value formatting. Following formats can be specified when creating operation for individual fields:
+  - TEXT - value is not formatted
+  - LOCALIZED_TEXT - value is localized using localization key from message resources
+  - DATE - value is formatted as date using current locale
+  - NUMBER - value is formatted as number using current locale
+  - AMOUNT - value is formatted as amount with currency using current locale
+  - ACCOUNT - value is not formatted (reserved for future use)
+
+Previous initialization of operation form data:
+```java
+formData.addKeyValue("operation.dueDate", paymentForm.getDueDate());
+```
+
+New initialization of operation form data:
+```java
+formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), OperationFormFieldAttributeFormatted.ValueFormatType.DATE);
+```
