@@ -80,6 +80,7 @@ We split this file into two CSS files in order to make CSS customization easier:
 The CSS files are be updated using the [[ext-resources|https://github.com/lime-company/powerauth-webflow-customization/tree/master/ext-resources]] folder.
 
 The migration steps are following:
-* Identify CSS differences in `main.css` vs. [[default CSS|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/base.css]] in Web Flow.
-* Place [[base.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/base.css]] int your ext-resources folder.
+* Identify CSS differences in current `main.css` file vs. [[default CSS|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/base.css]] in Web Flow.
+* Place [[base.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/base.css]] in your ext-resources folder.
 * Move identified CSS differences into file [[customization.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/customization.css]] in your ext-resources folder.
+* Delete the original `main.css` file in your ext-resources folder.
