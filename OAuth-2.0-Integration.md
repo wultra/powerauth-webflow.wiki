@@ -5,14 +5,14 @@ The OAuth 2.0 standard defines following components:
 - `OAuth 2.0 Resource Server` - a server providing access to resources
 - `OAuth 2.0 Client` - a client using the authorization services
 
-## Authorization Server
+## OAuth 2.0 Authorization Server
 
 Web Flow implements the `authorization code grant` type from the OAuth 2.0 specification. No other grant types are  supported. The Authorization Server is provided by the [[powerauth-webflow project|https://github.com/lime-company/powerauth-webflow/tree/master/powerauth-webflow]].
 
 Web Flow provides following endpoints:
 - `/oauth/authorize` - main OAuth2.0 endpoint which triggers processing of a Web Flow operation
 
-## Resource Server
+## OAuth 2.0 Resource Server
 
 Web Flow implements a basis Resource Server which provides access to the OAuth 2.0 token. The Resource Server is provided by the [[powerauth-webflow-resources project|https://github.com/lime-company/powerauth-webflow/tree/master/powerauth-webflow-resources]].
 
