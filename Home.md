@@ -1,1 +1,1 @@
-PowerAuth Web Flow provides Federated Authentication and Authorization services for securing web applications. Web Flow is built using [[PowerAuth security protocol|https://github.com/lime-company/powerauth-crypto]].
+PowerAuth Web Flow provides Federated Authentication and Authorization services for securing web applications. Web Flow is built using [[PowerAuth security protocol|https://github.com/lime-company/powerauth-crypto/wiki]].
