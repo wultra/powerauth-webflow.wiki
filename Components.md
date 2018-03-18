@@ -32,8 +32,8 @@ Web Flow consists of following parts:
 Next Step Server stores information about operations and resolves the next step for each operation. Various operations with different authentication flows can be configured in Next Step Server.
 
 During the authentication process following communication occurs between Web Flow Server and Next Step Server:
-- **Operation is created** - Web Flow Server sends a request to Next Step Server to create an operation and decide its next step. Next Step Server decides the next step of the operation based on its configuration for current operation name.
-- **Operation is updated** - user interacts with Web Flow (e.g. submits the login form) and Web Flow Server sends a request to update the existing operation with result of the current step. Next Step server decides the next step based of the operation based on its configuration for current operation name and the result of the authentication step.
+- **Operation is created** - Web Flow Server sends a request to Next Step Server to create an operation and decide its next step. Next Step Server decides the next step of the operation based on its configuration for current operation.
+- **Operation is updated** - user interacts with Web Flow (e.g. submits the login form) and Web Flow Server sends a request to update the existing operation with result of the current step. Next Step server decides the next step based of the operation based on its configuration for current operation and the result of the authentication step.
 
 Based on Next Step response either of the following actions happens in Web Flow:
 - a new page is shown to user representing a new authentication step
