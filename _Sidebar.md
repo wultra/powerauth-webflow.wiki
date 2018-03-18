@@ -10,9 +10,9 @@
 - [[Next Step|Next-Step]]
 - [[Data Adapter|Data-Adapter]]
 - [[Mobile Token|Mobile-Token]]
-- [[PowerAuth Server|https://github.com/lime-company/powerauth-server]]
-- [[PowerAuth Admin|https://github.com/lime-company/powerauth-admin]]
-- [[PowerAuth Push Server|https://github.com/lime-company/powerauth-push-server]]
+- [[PowerAuth Server|https://github.com/lime-company/powerauth-server/wiki]]
+- [[PowerAuth Admin|https://github.com/lime-company/powerauth-admin/wiki]]
+- [[PowerAuth Push Server|https://github.com/lime-company/powerauth-push-server/wiki]]
 
 **REST APIs**
 
