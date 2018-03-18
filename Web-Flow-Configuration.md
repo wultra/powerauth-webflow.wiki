@@ -1,1 +1,154 @@
 This chapter describes configuration of Web Flow.
+
+See the [[installation guide|Web-Flow-Installation-Manual#update-application-configurations]] for instructions how to update the configuration properties.
+
+## Web Flow Server
+
+```properties
+# Credential Server Service URL
+powerauth.dataAdapter.service.url=http://localhost:8080/powerauth-data-adapter
+
+# Next Step Server Service URL
+powerauth.nextstep.service.url=http://localhost:8080/powerauth-nextstep
+
+# PowerAuth 2.0 Server URL
+powerauth.service.url=http://localhost:8080/powerauth-java-server/soap
+powerauth.service.security.clientToken=
+powerauth.service.security.clientSecret=
+# Whether invalid SSL certificates should be accepted
+powerauth.service.ssl.acceptInvalidSslCertificate=false
+
+# PowerAuth 2.0 Push Server URL
+powerauth.push.service.url=http://localhost:8080/powerauth-push-server
+
+# Dynamic CSS stylesheet URL
+powerauth.webflow.page.title=PowerAuth 2.0 Web Flow
+powerauth.webflow.page.ext-resources.location=classpath:/static/resources/
+powerauth.webflow.page.custom-css.url=
+
+# Database Keep-Alive
+spring.datasource.test-while-idle=true
+spring.datasource.test-on-borrow=true
+spring.datasource.validation-query=SELECT 1
+
+# Database Configuration - MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/powerauth
+spring.datasource.username=powerauth
+spring.datasource.password=
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+spring.jpa.properties.hibernate.connection.CharSet=utf8mb4
+spring.jpa.properties.hibernate.connection.characterEncoding=utf8
+spring.jpa.properties.hibernate.connection.useUnicode=true
+
+# Database Configuration - Oracle
+#spring.datasource.url=jdbc:oracle:thin:@//localhost:1521/powerauth
+#spring.datasource.username=powerauth
+#spring.datasource.password=
+#spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+# The following properties speed up Spring Boot startup
+#spring.jpa.database-platform=org.hibernate.dialect.Oracle12cDialect
+#spring.jpa.properties.hibernate.temp.use_jdbc_metadata_defaults=false
+
+# Application Service Configuration
+powerauth.webflow.service.applicationName=powerauth-webflow
+powerauth.webflow.service.applicationDisplayName=PowerAuth 2.0 Web Flow Server
+powerauth.webflow.service.applicationEnvironment=
+
+# Configuration of Offline mode
+powerauth.webflow.offlineMode.available=true
+```
+
+## Next Step Server
+```properties
+# Database Keep-Alive
+spring.datasource.test-while-idle=true
+spring.datasource.test-on-borrow=true
+spring.datasource.validation-query=SELECT 1
+
+# Database Configuration - MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/powerauth
+spring.datasource.username=powerauth
+spring.datasource.password=
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+spring.jpa.properties.hibernate.connection.CharSet=utf8mb4
+spring.jpa.properties.hibernate.connection.characterEncoding=utf8
+spring.jpa.properties.hibernate.connection.useUnicode=true
+
+# Database Configuration - Oracle
+#spring.datasource.url=jdbc:oracle:thin:@//localhost:1521/powerauth
+#spring.datasource.username=powerauth
+#spring.datasource.password=
+#spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+# The following properties speed up Spring Boot startup
+#spring.jpa.database-platform=org.hibernate.dialect.Oracle12cDialect
+#spring.jpa.properties.hibernate.temp.use_jdbc_metadata_defaults=false
+
+# Operation expiration time in seconds
+powerauth.nextstep.operation.expirationTimeInSeconds=300
+
+# Application Service Configuration
+powerauth.nextstep.service.applicationName=powerauth-nextstep
+powerauth.nextstep.service.applicationDisplayName=PowerAuth 2.0 Next Step Server
+powerauth.nextstep.service.applicationEnvironment=
+```
+
+## Data Adapter
+```properties
+# Database Keep-Alive
+spring.datasource.test-while-idle=true
+spring.datasource.test-on-borrow=true
+spring.datasource.validation-query=SELECT 1
+
+# Database Configuration - MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/powerauth
+spring.datasource.username=powerauth
+spring.datasource.password=
+spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+spring.jpa.properties.hibernate.connection.CharSet=utf8mb4
+spring.jpa.properties.hibernate.connection.characterEncoding=utf8
+spring.jpa.properties.hibernate.connection.useUnicode=true
+
+# Database Configuration - Oracle
+#spring.datasource.url=jdbc:oracle:thin:@//localhost:1521/powerauth
+#spring.datasource.username=powerauth
+#spring.datasource.password=
+#spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+# The following properties speed up Spring Boot startup
+#spring.jpa.database-platform=org.hibernate.dialect.Oracle12cDialect
+#spring.jpa.properties.hibernate.temp.use_jdbc_metadata_defaults=false
+
+# SMS OTP expiration time in seconds
+powerauth.authorization.sms-otp.expiration-time-in-seconds=300
+# Maximum number of tries to verify a SMS OTP authorization code
+powerauth.authorization.sms-otp.max-verify-tries-per-message=5
+
+# Application Service Configuration
+powerauth.dataAdapter.service.applicationName=powerauth-data-adapter
+powerauth.dataAdapter.service.applicationDisplayName=PowerAuth 2.0 Data Adapter
+powerauth.dataAdapter.service.applicationEnvironment=
+```
+
+## Web Flow Client
+
+```properties
+# Web Flow Base URL Configuration
+powerauth.webflow.service.url=http://localhost:8080/powerauth-webflow
+powerauth.webflow.service.oauth.authorizeUrl=http://localhost:8080/powerauth-webflow/oauth/authorize
+powerauth.webflow.service.oauth.tokenUrl=http://localhost:8080/powerauth-webflow/oauth/token
+powerauth.webflow.service.oauth.clientId=democlient
+powerauth.webflow.service.oauth.clientSecret=changeme
+
+# Next Step Server Service URL
+powerauth.nextstep.service.url=http://localhost:8080/powerauth-nextstep
+
+# Whether invalid SSL certificates should be accepted
+powerauth.service.ssl.acceptInvalidSslCertificate=false
+
+# Application Service Configuration
+powerauth.webflow.client.service.applicationName=powerauth-webflow-client
+powerauth.webflow.client.service.applicationDisplayName=PowerAuth 2.0 Web Flow Client
+powerauth.webflow.client.service.applicationEnvironment=
+```
+
+
+
