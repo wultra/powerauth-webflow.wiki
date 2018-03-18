@@ -68,9 +68,9 @@ Each operation is identified by a unique operation ID in [[UUID format|https://e
 
 When deploying Web Flow you can define various operation names, which identify the type of operation.
 
-Example
-- login
-- authorize_payment
+Examples:
+- `login`
+- `authorize_payment`
 
 There need to be different authentication/authorization steps defined for each operation name.
 
@@ -92,16 +92,16 @@ Operation consists of multiple authentication/authorization steps. These steps a
 ### Authentication step result
 
 Result of the authentication step is one of the following:
-- **CONFIRMED** - the authentication step has succeeded
-- **CANCELED** - user canceled the authentication step
-- **AUTH_FAILED** - the authentication step has failed, however the user can retry the step
-- **AUTH_METHOD_FAILED** - the authentication method has failed and this step cannot be retried
+- `CONFIRMED` - the authentication step has succeeded
+- `CANCELED` - user canceled the authentication step
+- `AUTH_FAILED` - the authentication step has failed, however the user can retry the step
+- `AUTH_METHOD_FAILED` - the authentication method has failed and this step cannot be retried
 
 ### Operation data
 
 Arbitrary data which is stored together with the operation. Web Flow does not try to interpret this data and only stores it in the database.
 
-`For example a payment operation contains following data (as string value):`
+_For example a payment operation contains following data (as string value):_
 
 ```pre
 "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}"
@@ -111,7 +111,7 @@ Arbitrary data which is stored together with the operation. Web Flow does not tr
 
 Structured data which is used when displaying operation details. The structure of form data is documented [[in Next Step documentation|Next-Step-Server-REST-API-Reference#operation-formdata]].
 
-`For example a payment operation contains following form data:`
+_For example a payment operation contains following form data:_
 
 - _title: Confirm Payment_
 - _greeting: Hello, please confirm following payment_
@@ -121,13 +121,13 @@ Structured data which is used when displaying operation details. The structure o
 - _due date: 2017-06-29_
 - _note: Utility Bill Payment - 05/2017_
 
-* Operation form field attribute
+### Operation form field attribute
 
 A structured type of form field in operation form data:
-- **AMOUNT**
-- **NOTE**
-- **BANK_ACCOUNT_CHOICE**
-- **KEY_VALUE**
+- `AMOUNT`
+- `NOTE`*
+- `BANK_ACCOUNT_CHOICE`
+- `KEY_VALUE`
 
 See [[Next Step documentation|Next-Step-Server-REST-API-Reference#operation-formdata]].
 
@@ -144,11 +144,11 @@ Operation review is a special authentication step which handles review of operat
 Each step has an associated authentication method which performs either authentication or authorization during the operation.
 
 Following authentication methods are available:
-- **INIT** - operation initialization, executed automatically when operation is started
-- **USER_ID_ASSIGN** - resolution of user identity without requiring the user to sign in
-- **USERNAME_PASSWORD_AUTH** - user signs in using form based authentication by supplying username and password credentials
-- **POWERAUTH_TOKEN** - user authorizes the operation using PowerAuth mobile token
-- **SMS_KEY** - user authorizes the operation using SMS message with OTP 
+- `INIT` - operation initialization, executed automatically when operation is started
+- `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
+- `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
+- `POWERAUTH_TOKEN`* - user authorizes the operation using PowerAuth mobile token
+- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
 
 ### Authentication method choice
 
@@ -167,20 +167,20 @@ Each operation consists of multiple steps. The next step of the operation is dec
 Before starting Next Step Server the next step definition has to be defined for all operation names. All steps are defined in database table `ns_step_definition`.
 
 The next step mapping has following inputs:
-- **operation_name** - name of the operation differenciating operations (`login`, `authorize_payment`, etc.)
-- **operation_type** - type of the operation
-  - **CREATE** - new operation 
-  - **UPDATE** - existing operation
-- **request_auth_method** - current authentication method
-- **request_auth_step_result** - result of current authentication step
+- `operation_name` - name of the operation differenciating operations (`login`, `authorize_payment`, etc.)
+- `operation_type` - type of the operation
+  - `CREATE` - new operation 
+  - `UPDATE` - existing operation
+- `request_auth_method` - current authentication method
+- `request_auth_step_result` - result of current authentication step
 
 The next step mapping has following outputs:
-- **response_priority** - priority of the step in case multiple next steps are returned
-- **response_auth_method** - next authentication method to execute
-- **response_result** - authentication result
-  - **CONTINUE** - next step should be performed
-  - **FAILED** - authentication has failed
-  - **DONE** - authentication is complete
+- `response_priority` - priority of the step in case multiple next steps are returned
+- `response_auth_method` - next authentication method to execute
+- `response_result` - authentication result
+  - `CONTINUE` - next step should be performed
+  - `FAILED` - authentication has failed
+  - `DONE` - authentication is complete
 
 ### Next step user preferences
 
