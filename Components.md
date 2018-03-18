@@ -19,7 +19,7 @@ We will refer to the "authentication and authorization process" as "authenticati
 
 Web Flow Server is the central point which handles the authentication process.
 
-Web Flow consists of following parts:
+Web Flow Server consists of following parts:
 - **Frontend application** - a web application the user interacts with during the authentication. 
   - This application is written in ReactJS and it communicates with the backend using [[REST API|https://github.com/lime-company/powerauth-webflow/wiki/Web-Flow-REST-API-Reference]] and [[Web Sockets|https://github.com/lime-company/powerauth-webflow/wiki/Web-Socket-Communication-Protocol]].
 - **Backend services** - REST services which respond to requests from the frontend application and communicate with other components. 
