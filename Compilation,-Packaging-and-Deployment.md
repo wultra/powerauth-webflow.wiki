@@ -29,7 +29,7 @@ The following war files need to be deployed for a fully functional demo of Web F
 * powerauth-data-adapter.war - a Data Adapter for communication with client backends
 * powerauth-webflow-client.war - demo client application
 
-The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/lime-security-powerauth-webflow/wiki/Web-Flow-Installation-Manual).
+The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/powerauth-webflow/wiki/Web-Flow-Installation-Manual).
 
 ## Testing Web Flow
 
