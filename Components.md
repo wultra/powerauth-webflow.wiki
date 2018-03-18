@@ -74,6 +74,6 @@ For more information see [[the PowerAuth Push Server project|https://github.com/
 
 ## PowerAuth Admin
 
-PowerAuth Admin is used to administer PowerAuth Server. It is mainly used when deploying PowerAuth server. PowerAuth Admin is used for configuration of applications such as Mobile Token and their versions, for managing activations and for logging of PowerAuth signatures.
+PowerAuth Admin is used to administer PowerAuth Server. It is used to configure applications and application versions for PowerAuth server during deployment of Web Flow. PowerAuth Admin is also used for managing activations and for review of PowerAuth signatures.
 
 For more information see [[the PowerAuth Admin project|https://github.com/lime-company/powerauth-admin/wiki]].
