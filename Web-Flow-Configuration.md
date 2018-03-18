@@ -9,7 +9,7 @@ At minimum the following configuration properties should be updated based on dep
 - `powerauth.nextstep.service.url` - Next Step service URL
 - `powerauth.service.url` - PowerAuth service URL
 - `powerauth.push.service.url` - PowerAuth Push service URL
-- `powerauth.webflow.page.ext-resources.location` - path to customized resources (use file:/ instead of classpath for location on disk)
+- `powerauth.webflow.page.ext-resources.location` - path to customized resources (use file:/path/to/your/ext-resources instead of classpath for location on disk)
 - database configuration - see examples below
 
 Complete configuration file:
