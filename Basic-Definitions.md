@@ -31,10 +31,10 @@ _Web Flow is used for authentication and authorization in order to secure anothe
 Authentication and authorization process in Web Flow is a process which includes one or more authentication steps. Given the security requirements of the operation different authentication and/or authorization steps are required.
 
 _Example of a single step process (login):_
-- _Authorization of user identity using a login form with username and password._
+- _User authentication using a login form with username and password._
 
 _Example of a process with multiple steps (payment authorization):_
-- _Authorization of user identity using a login form with username and password._
+- _User authentication using a login form with username and password._
 - _Review of payment details by the user with choice of next authorization step._
 - _(option 1) Authorization of payment using SMS message with one time password (OTP) rewritten to a web form._
 - _(option 2) Authorization of payment using fingerprint in application running on user mobile device (online mobile token authorization)._
