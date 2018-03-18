@@ -11,13 +11,13 @@ Web Flow implements the `authorization code grant` type from the OAuth 2.0 speci
 
 Web Flow provides following endpoints:
 - `/oauth/authorize` - main OAuth2.0 endpoint which triggers processing of a Web Flow operation
+- `/oauth/token` - provides access to the OAuth 2.0 token
 
 ## OAuth 2.0 Resource Server
 
 Web Flow implements a basis Resource Server which provides access to the OAuth 2.0 token. The Resource Server is provided by the [[powerauth-webflow-resources project|https://github.com/lime-company/powerauth-webflow/tree/master/powerauth-webflow-resources]].
 
-Web Flow Resources provides following endpoints:
-- `/oauth/token` - provides access to the OAuth 2.0 token
+Web Flow Resource Serverr provides following endpoints:
 - `/api/secure/profile/me` - provides information about authenticated user (user ID, firstName, familyName), connection (language, SCA) and service (application name, environment, timestamp)
 
 ## OAuth 2.0 Client
