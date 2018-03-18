@@ -2,6 +2,8 @@ When creating an operation, you can customize the operation form data. This cust
 
 The customization should be done by the client which initiates the operation before the authentication process is initiated.
 
+For more information about operation form data see the [[Next Step REST API|Next-Step-Server-REST-API-Reference#operation-formdata]].
+
 ```java
 
 // variable definition
