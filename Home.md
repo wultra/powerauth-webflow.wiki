@@ -10,5 +10,5 @@ Web Flow can handle various type of authentication and authorization steps durin
 * SMS OTP authorization (user receives a SMS with one time code which is used for authorization)
 * Mobile token authorization (user confirms operation on mobile device, PowerAuth signature is used for authorization)
 
-Other authentication and authorization types can be implemented by extending Web Flow. Each operation can be configured to require a different authentication/authorization flow based on security requirements.
+Other authentication and authorization types can be implemented by extending Web Flow. Each operation can be configured to require a different authentication/authorization flow based on security requirements of the operation.
 
