@@ -67,6 +67,10 @@ powerauth.webflow.offlineMode.available=true
 ```
 
 ## Next Step Server
+At minimum the following configuration properties should be updated based on deployment:
+- `powerauth.nextstep.operation.expirationTimeInSeconds` - operation expiration time in seconds
+- database configuration - see examples below
+
 ```properties
 # Database Keep-Alive
 spring.datasource.test-while-idle=true
@@ -101,6 +105,11 @@ powerauth.nextstep.service.applicationEnvironment=
 ```
 
 ## Data Adapter
+At minimum the following configuration properties should be updated based on deployment:
+- `powerauth.authorization.sms-otp.expiration-time-in-second` - SMS OTP operation expiration time in seconds
+- `powerauth.authorization.sms-otp.max-verify-tries-per-message` - maximum number of attempts for SMS OTP verification
+- database configuration - see examples below
+
 ```properties
 # Database Keep-Alive
 spring.datasource.test-while-idle=true
@@ -137,6 +146,13 @@ powerauth.dataAdapter.service.applicationEnvironment=
 ```
 
 ## Web Flow Client
+At minimum the following configuration properties should be updated based on deployment:
+- `powerauth.webflow.service.url` - Web Flow service URL
+- `powerauth.webflow.service.oauth.authorizeUrl` - OAuth 2.0 authorize endpoint
+- `powerauth.webflow.service.oauth.tokenUrl` - OAuth 2.0 token endpoint
+- `powerauth.webflow.service.oauth.clientId` - OAuth 2.0 client ID
+- `powerauth.webflow.service.oauth.clientSecret` OAuth 2.0 client secret
+- zpowerauth.nextstep.service.url` - Next Step service URL
 
 ```properties
 # Web Flow Base URL Configuration
