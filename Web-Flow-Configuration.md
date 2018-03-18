@@ -4,6 +4,14 @@ See the [[installation guide|Web-Flow-Installation-Manual#update-application-con
 
 ## Web Flow Server
 
+At minimum the following configuration properties should be updated based on deployment:
+- `powerauth.dataAdapter.service.url` - Data Adapter service URL
+- `powerauth.nextstep.service.url` - Next Step service URL
+- `powerauth.service.url` - PowerAuth service URL
+- `powerauth.push.service.url` - PowerAuth Push service URL
+- `powerauth.webflow.page.ext-resources.location` - path to customized resources (use file:/ instead of classpath for location on disk)
+- database configuration - see examples below
+
 ```properties
 # Credential Server Service URL
 powerauth.dataAdapter.service.url=http://localhost:8080/powerauth-data-adapter
