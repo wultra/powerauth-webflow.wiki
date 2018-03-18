@@ -17,23 +17,23 @@ Other dependencies are resolved automatically by Maven by downloading packages f
 
 ## Building Web Flow
 
-Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/pom.xml) of project [lime-security-powerauth-webauth](https://github.com/lime-company/lime-security-powerauth-webauth). Use the "package" goal to generate the war artifacts. The war files will be built in target subfolders of project folders. In case the compilation fails, check for missing PowerAuth dependencies to be installed.
+Web Flow can be built using [the parent pom.xml file](https://github.com/lime-company/powerauth-webflow/blob/master/pom.xml) of project [powerauth-webflow](https://github.com/lime-company/powerauth-webflow). Use the "package" goal to generate the war artifacts. The war files will be built in target subfolders of project folders. In case the compilation fails, check for missing PowerAuth dependencies to be installed.
 
 ## Deployment
 
-Once you create a war package using steps above and set up database for Web Flow, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webauth-0.0.xx-SNAPSHOT.war to powerauth-webauth.war). After deployment, the client application frontend should be available at http[s]://host:port/powerauth-webauth-client.
+Once you create a war package using steps above and set up database for Web Flow, you can deploy the war files to any Java web container, such as Tomcat or any Java EE server. You can remove the version from the war file for a nicer target URL in the container (e.g. rename powerauth-webflow-0.0.xx-SNAPSHOT.war to powerauth-webflow.war). After deployment, the client application frontend should be available at http[s]://host:port/powerauth-webflow-client.
 
 The following war files need to be deployed for a fully functional demo of Web Flow:
-* powerauth-webauth.war - the main Web Flow application
+* powerauth-webflow.war - the main Web Flow application
 * powerauth-nextstep.war - the Next Step service
 * powerauth-data-adapter.war - a Data Adapter for communication with client backends
-* powerauth-webauth-client.war - demo client application
+* powerauth-webflow-client.war - demo client application
 
-The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/lime-security-powerauth-webauth/wiki/Web-Flow-Installation-Manual).
+The whole installation process is described in the [Web Flow Installation Manual](https://github.com/lime-company/lime-security-powerauth-webflow/wiki/Web-Flow-Installation-Manual).
 
 ## Testing Web Flow
 
-You can test the web flow demo application by navigating to: http://localhost:8080/powerauth-webauth-client
+You can test the web flow demo application by navigating to: http://localhost:8080/powerauth-webflow-client
 
 * Use the "Login" action to test the user authentication. The Credential Server Sample project uses "test" as password for any username.
 * Use the "Payment (DEMO)" action to test payment authorization. You will need to enable POWERAUTH_TOKEN authentication method for the user who will authorize the payment (using [[Next Step REST API|https://github.com/lime-company/powerauth-webflow/wiki/Next-Step-Server-REST-API-Reference#user-content-enable-an-authentication-method-for-given-user]]).
@@ -48,7 +48,7 @@ There are following Maven profiles defined:
 
 Path to the pom.xml file: 
 
-`lime-security-powerauth-webauth/powerauth-webauth/pom.xml`
+`lime-security-powerauth-webflow/powerauth-webflow/pom.xml`
 
 ## Development
 
@@ -57,16 +57,16 @@ During development you can start the backend and the frontend separately for eas
 ### Backend
 To start the backend part in the IDE, simply point the IDE to run Main class:
 
-`io.getlime.security.powerauth.app.webauth.PowerAuthWebAuthApplication`
+`io.getlime.security.powerauth.app.webflow.PowerAuthWebFlowApplication`
 
-You should see a Spring boot console in IDE log and the last message should start with "Started PowerAuthWebAuthApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
+You should see a Spring boot console in IDE log and the last message should start with "Started PowerAuthWebFlowApplication". To redeploy, trigger a build in the IDE and Maven should redeploy changes automatically.
 
 ### Frontend
 To start the frontend part in the IDE, use the **package** phase with the "dev" Maven profile:
 
 `mvn package -P dev`
 
-Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see [webpack.config.js](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth/webpack.config.js) and [webpack-deploy.js](https://github.com/lime-company/lime-security-powerauth-webauth/blob/master/powerauth-webauth/src/main/js/webpack-deploy.js)). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
+Maven builds the application and stops the deployment in the moment when webpack starts watching for changes. When you make any change in JavaScript code, you should see a message from compiler and bundle.js in target folder should be redeployed automatically using the WebpackDeployPlugin (see [webpack.config.js](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow/webpack.config.js) and [webpack-deploy.js](https://github.com/lime-company/powerauth-webflow/blob/master/powerauth-webflow/src/main/js/webpack-deploy.js)). Note that bundle.js is built in full debug mode, hence the large size of the output of the compiler. Compiled frontend code is located in target/classes/static/built/bundle.js
 
 
 
