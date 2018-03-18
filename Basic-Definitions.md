@@ -120,7 +120,6 @@ Structured data which is used when displaying operation details. The structure o
 - _account: 238400856/0300_
 - _due date: 2017-06-29_
 - _note: Utility Bill Payment - 05/2017_
-```
 
 * Operation form field attribute
 
