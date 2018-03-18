@@ -12,6 +12,7 @@ At minimum the following configuration properties should be updated based on dep
 - `powerauth.webflow.page.ext-resources.location` - path to customized resources (use file:/ instead of classpath for location on disk)
 - database configuration - see examples below
 
+Complete configuration file:
 ```properties
 # Credential Server Service URL
 powerauth.dataAdapter.service.url=http://localhost:8080/powerauth-data-adapter
@@ -71,6 +72,7 @@ At minimum the following configuration properties should be updated based on dep
 - `powerauth.nextstep.operation.expirationTimeInSeconds` - operation expiration time in seconds
 - database configuration - see examples below
 
+Complete configuration file:
 ```properties
 # Database Keep-Alive
 spring.datasource.test-while-idle=true
@@ -110,6 +112,7 @@ At minimum the following configuration properties should be updated based on dep
 - `powerauth.authorization.sms-otp.max-verify-tries-per-message` - maximum number of attempts for SMS OTP verification
 - database configuration - see examples below
 
+Complete configuration file:
 ```properties
 # Database Keep-Alive
 spring.datasource.test-while-idle=true
@@ -152,8 +155,9 @@ At minimum the following configuration properties should be updated based on dep
 - `powerauth.webflow.service.oauth.tokenUrl` - OAuth 2.0 token endpoint
 - `powerauth.webflow.service.oauth.clientId` - OAuth 2.0 client ID
 - `powerauth.webflow.service.oauth.clientSecret` OAuth 2.0 client secret
-- zpowerauth.nextstep.service.url` - Next Step service URL
+- `powerauth.nextstep.service.url` - Next Step service URL
 
+Complete configuration file:
 ```properties
 # Web Flow Base URL Configuration
 powerauth.webflow.service.url=http://localhost:8080/powerauth-webflow
