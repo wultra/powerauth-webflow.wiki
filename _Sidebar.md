@@ -6,8 +6,8 @@
 - [[OAuth 2.0 Integration|OAuth-2.0-Integration]]
 
 **Applications**
-- [[Web Flow|Web-Flow]]
-- [[Next Step|Next-Step]]
+- [[Web Flow Server|Web-Flow-Server]]
+- [[Next Step Server|Next-Step-Server]]
 - [[Data Adapter|Data-Adapter]]
 - [[Mobile Token|Mobile-Token]]
 - [[PowerAuth Server|https://github.com/lime-company/powerauth-server/wiki]]
