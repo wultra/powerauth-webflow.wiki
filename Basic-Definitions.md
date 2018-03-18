@@ -125,7 +125,7 @@ _For example a payment operation contains following form data:_
 
 A structured type of form field in operation form data:
 - `AMOUNT`
-- `NOTE`*
+- `NOTE`
 - `BANK_ACCOUNT_CHOICE`
 - `KEY_VALUE`
 
@@ -147,7 +147,7 @@ Following authentication methods are available:
 - `INIT` - operation initialization, executed automatically when operation is started
 - `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
 - `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
-- `POWERAUTH_TOKEN`* - user authorizes the operation using PowerAuth mobile token
+- `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
 - `SMS_KEY` - user authorizes the operation using SMS message with OTP 
 
 ### Authentication method choice
@@ -224,31 +224,4 @@ Web Flow contains message resources which can be localized to different language
 
 ### Resource translation
 
-Web Flow supports translation of resources which contain references to values of operation form data. This process is called resource transalation.
-
-## Authentication steps
-* User ID assignment
-* Form based authentication
-* Operation review
-* SMS OTP authorization
-* Mobile token authorization
-
-## PowerAuth Terminology
-* Application
-* Application version
-* Activation
-* Push message registration
-* Push message delivery
-* Signature verification
-* Token verification
-* Online mobile token verification
-* Offline mobile token verification
-
-## OAuth 2.0 Terminology
-* OAuth 2.0 provider
-* OAuth 2.0 client
-* OAuth 2.0 access token
-* OAuth 2.0 refresh token
-* OAuth 2.0 code
-* OAuth 2.0 authentication server
-* OAuth 2.0 resource server
+Web Flow supports translation of resources which contain references to values of operation form data. This process is called resource translation.
