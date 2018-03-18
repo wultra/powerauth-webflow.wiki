@@ -131,11 +131,11 @@ A structured type of form field in operation form data:
 
 See [[Next Step documentation|Next-Step-Server-REST-API-Reference#operation-formdata]].
 
-* Operation history
+### Operation history
 
 Whenever operation progresses to the next step, previous status of operation is stored in operation history.
 
-## Operation review
+### Operation review
 
 Operation review is a special authentication step which handles review of operation form data and next authentication method choice. This step is executed after user is authenticated and the next step is an authorization step.
 
@@ -214,7 +214,7 @@ Each operation has a related HTTP session which is stored in database table `wf_
 
 The main impact of verifying presence of operations within HTTP session is that a new operation cancels previous operation started within same HTTP session.
 
-## Web socket session
+### Web socket session
 
 Each operation which includes a PowerAuth mobile token authorization step has a Web Socket session which is open during this step. The Web Socket communication is used for nearly immediate response in the web browser when an operation is confirmed or canceled in the Mobile Token application.
 
