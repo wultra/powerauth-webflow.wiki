@@ -1,7 +1,7 @@
 **Overview**
 
-- [[Introduction|Introduction]]
 - [[Basic Definitions|Basic-Definitions]]
+- [[Components|Components]]
 - [[Web Flow Architecture|Web-Flow-Architecture]]
 - [[OAuth 2.0 Integration|OAuth-2.0-Integration]]
 
@@ -18,7 +18,8 @@
 
 - [[Next Step Server REST API Reference|Next-Step-Server-REST-API-Reference]]
 - [[Data Adapter REST API Reference|Data-Adapter-REST-API-Reference]]
-- [[Mobile Token REST API|Mobile-Token-API]]
+- [[Web Flow REST API Reference|Web-Flow-REST-API-Reference]]
+- [[Mobile Token REST API Reference|Mobile-Token-API]]
 
 **Deployment**
 
