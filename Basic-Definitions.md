@@ -42,6 +42,8 @@ _Example of a process with multiple steps (payment authorization):_
 
 In the example above, the authentication and authorization process is completed once all required steps succeed.  In case any of the steps fails, the whole process fails and operation is not authorized.
 
+We also refer to this process as **authentication flow**, hence the name **Web Flow**.
+
 ## Web Flow Terminology
 
 ### Operation
