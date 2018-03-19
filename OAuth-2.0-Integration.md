@@ -15,7 +15,7 @@ Web Flow provides following endpoints:
 
 ## OAuth 2.0 Resource Server
 
-Web Flow implements a basis Resource Server which provides access to the OAuth 2.0 token. The Resource Server is provided by the [[powerauth-webflow-resources project|https://github.com/lime-company/powerauth-webflow/tree/master/powerauth-webflow-resources]].
+Web Flow implements a basis Resource Server which provides access to the user profile. The Resource Server is provided by the [[powerauth-webflow-resources project|https://github.com/lime-company/powerauth-webflow/tree/master/powerauth-webflow-resources]].
 
 Web Flow Resource Serverr provides following endpoints:
 - `/api/secure/profile/me` - provides information about authenticated user (user ID, firstName, familyName), connection (language, SCA) and service (application name, environment, timestamp)
