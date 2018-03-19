@@ -198,17 +198,17 @@ Maximum number of allowed failures during an authentication step.
 
 The maximum number of allowed failures is defined in two areas:
 - Configuration per authentication method, actual number of remaining attempts is decremented with each failure.
-- Each authentication method may provide number of remaining attempts based on information from remove backend.
+- Each authentication method may provide number of remaining attempts based on information from remote backend.
 
-THe effective number of remaining attempts is the lower of the two above mentioned values.
+The effective number of remaining attempts is the lower of the two above mentioned values.
 
 ### HTTP session
 
 The HTTP session is used in Web Flow in following ways:
 - A client may create an operation with operation data before the OAuth 2.0 authentication is started and store assigned operationId in HTTP session in the `operationId` attribute. This attribute is picked when authentication is started and Web Flow continues an already existing operation. In case the `operationId` attribute is not found, Web Flow creates a new login operation with default operation data.
-- During the authentication process, the `PENDING_AUTH_OBJECT` attribute is updated with OAuth 2.0 `UserOperationAuthentication` token which contains the most current state of authentication.
+- During the authentication process, the `PENDING_AUTH_OBJECT` attribute stored in HTTP session is updated with OAuth 2.0 `UserOperationAuthentication` token which contains the most current state of authentication.
 - When the authentication process is succcessfully completed, the HTTP session becomes authenticated with the OAuth 2.0 `UserOperationAuthentication` token.
-- When the authentication process fails, the `PENDING_AUTH_OBJECT` attribute is removed from HTTP session.
+- When the authentication process fails, the `PENDING_AUTH_OBJECT` attribute is removed from HTTP session. The HTTP session does not become authenticated.
 
 ### Web Flow operation to session mapping
 
