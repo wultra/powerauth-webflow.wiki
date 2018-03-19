@@ -34,3 +34,12 @@ formData.getConfig().add(bankAccountConfig);
 final ObjectResponse<CreateOperationResponse> payment = client.createOperation("authorize_payment", data, formData, null);
 session.setAttribute("operationId", payment.getResponseObject().getOperationId());
 ```
+
+Following formats can be specified for operation form data:
+
+- `TEXT` - value is not formatted
+- `LOCALIZED_TEXT` - value is localized using localization key from message resources
+- `DATE` - value is formatted as date using current locale, expected value format is YYYY-MM-DD
+- `NUMBER` - value is formatted as number using current locale
+- `AMOUNT` - value is formatted as amount with currency using current locale
+- `ACCOUNT` - value is not formatted (reserved for future use)
