@@ -2,7 +2,7 @@ PowerAuth 2.0 Web Flow Server communicates with the Next Step Server via a REST 
 
 The Next Step API can list available authentication methods and enable/disable authentication methods per user. Authentication method configuration can be updated - for instance the activation ID of registered user device is set for the Mobile Token authentication method.
 
-The Next Step API is also used by other components involved in the authentication process (e.g. Mobile Token or a party initiating a new operation). The API can be used to query operation details, create an operation, update an operation (move it to the next step) as well as update operation formData and set chosen authentication method as the user progresses in the authentication and authorization process.
+The Next Step API is also used by other components involved in the authentication process (e.g. Mobile Token which uses the API indirectly through Web Flow or a party initiating a new operation). The API can be used to query operation details, create an operation, update an operation (move it to the next step) as well as update operation form data and set chosen authentication method as the user progresses in the authentication and authorization process.
 
 ## Status codes and error handling
 
@@ -431,9 +431,13 @@ The **static part of formData** contains data related to the operation known whe
       "id": "operation.title",
       "value": "Confirm Payment"
     },
-    "message": {
-      "id": "operation.message",
-      "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+    "greeting" : {
+      "id" : "operation.greeting",
+      "value" : "Hello,\n please confirm following payment:"
+    },
+    "summary" : {
+      "id" : "operation.summary",
+      "value" : "Hello, please confirm payment 100 CZK to account 238400856/0300."
     },
     "config" : [ ],
     "parameters": [
@@ -441,6 +445,8 @@ The **static part of formData** contains data related to the operation known whe
         "type": "AMOUNT",
         "id": "operation.amount",
         "label": "Amount",
+        "valueFormatType": "AMOUNT",
+        "formattedValue": "100.00 CZK",
         "amount": 100,
         "currency": "CZK",
         "currencyId": "operation.currency"
@@ -449,18 +455,24 @@ The **static part of formData** contains data related to the operation known whe
         "type": "KEY_VALUE",
         "id": "operation.account",
         "label": "To Account",
+        "valueFormatType": "ACCOUNT",
+        "formattedValue": "238400856/0300",
         "value": "238400856/0300"
       },
       {
         "type": "KEY_VALUE",
         "id": "operation.dueDate",
         "label": "Due Date",
-        "value": "06/29/2017"
+        "valueFormatType": "DATE",
+        "formattedValue": "Jun 29, 2017",
+        "value": "2019-06-29"
       },
       {
         "type": "NOTE",
         "id": "operation.note",
         "label": "Note",
+        "valueFormatType": "TEXT",
+        "formattedValue": "Utility Bill Payment - 05/2017",
         "note": "Utility Bill Payment - 05/2017"
       },      
     ]
@@ -487,6 +499,8 @@ Following parameter types are available:
   * field is optional
   * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
+  * valueFormatType specifies the format type
+  * formattedValue is the formatted value based on format type
   * amount is displayed next to the label
   * currency is displayed next to the amount
   * currencyId is used internally for localization
@@ -494,11 +508,15 @@ Following parameter types are available:
   * field is optional
   * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
+  * valueFormatType specifies the format type
+  * formattedValue is the formatted value based on format type
   * note is the text message displayed next to the label
 * **KEY_VALUE**
   * field is optional
   * id is used both for field identification as well as the localization key  
   * label is the displayed localized text 
+  * valueFormatType specifies the format type
+  * formattedValue is the formatted value based on format type
   * value is the text displayed next to the label
 
 The **dynamic part of formData** contains additional data which is loaded once the user is authenticated. For instance in case of a payment, the dynamic data can contain choice of bank accounts available for the user with their balances:
@@ -660,23 +678,29 @@ Creates an operation in Next Step server.
   "requestObject": {
     "operationName": "authorize_payment",
     "operationId": null,
-    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"06/29/2017\"}",
+    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
     "params": [],
     "formData": {
       "title": {
         "id": "operation.title",
         "value": null
       },
-      "message": {
-        "id": "operation.message",
+      "greeting": {
+        "id": "operation.greeting",
         "value": null
       },
-      "config" : [ ],
+      "summary": {
+        "id": "operation.summary",
+        "value": null
+      },
+      "config": [],
       "parameters": [
         {
           "type": "AMOUNT",
           "id": "operation.amount",
           "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
           "amount": 100,
           "currency": "CZK",
           "currencyId": "operation.currency"
@@ -685,18 +709,24 @@ Creates an operation in Next Step server.
           "type": "KEY_VALUE",
           "id": "operation.account",
           "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
           "value": "238400856/0300"
         },
         {
           "type": "KEY_VALUE",
           "id": "operation.dueDate",
           "label": null,
-          "value": "06/29/2017"
+          "valueFormatType": "DATE",
+          "formattedValue": null,
+          "value": "2017-06-29"
         },
         {
           "type": "NOTE",
           "id": "operation.note",
           "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
           "note": "Utility Bill Payment - 05/2017"
         }
       ],
@@ -716,12 +746,12 @@ Creates an operation in Next Step server.
 {
   "status" : "OK",
   "responseObject" : {
-    "operationId" : "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
+    "operationId" : "daf813db-5f98-4338-b62d-518ab64c4757",
     "operationName" : "authorize_payment",
     "result" : "CONTINUE",
     "resultDescription" : null,
-    "timestampCreated" : "2017-11-19T19:15:33Z",
-    "timestampExpires" : "2017-11-19T19:20:33Z",
+    "timestampCreated" : "2018-03-19T09:45:14Z",
+    "timestampExpires" : "2018-03-19T09:50:14Z",
     "operationData" : null,
     "steps" : [ {
       "authMethod" : "USER_ID_ASSIGN",
@@ -735,8 +765,12 @@ Creates an operation in Next Step server.
         "id" : "operation.title",
         "value" : null
       },
-      "message" : {
-        "id" : "operation.message",
+      "greeting" : {
+        "id" : "operation.greeting",
+        "value" : null
+      },
+      "summary" : {
+        "id" : "operation.summary",
         "value" : null
       },
       "config" : [ ],
@@ -744,6 +778,8 @@ Creates an operation in Next Step server.
         "type" : "AMOUNT",
         "id" : "operation.amount",
         "label" : null,
+        "valueFormatType" : "AMOUNT",
+        "formattedValue" : null,
         "amount" : 100,
         "currency" : "CZK",
         "currencyId" : "operation.currency"
@@ -751,16 +787,22 @@ Creates an operation in Next Step server.
         "type" : "KEY_VALUE",
         "id" : "operation.account",
         "label" : null,
+        "valueFormatType" : "ACCOUNT",
+        "formattedValue" : null,
         "value" : "238400856/0300"
       }, {
         "type" : "KEY_VALUE",
         "id" : "operation.dueDate",
         "label" : null,
-        "value" : "06/29/2017"
+        "valueFormatType" : "DATE",
+        "formattedValue" : null,
+        "value" : "2017-06-29"
       }, {
         "type" : "NOTE",
         "id" : "operation.note",
         "label" : null,
+        "valueFormatType" : "TEXT",
+        "formattedValue" : null,
         "note" : "Utility Bill Payment - 05/2017"
       } ],
       "dynamicDataLoaded" : false,
@@ -870,83 +912,78 @@ Retrieves detail of an operation in the Next Step server.
 
 ```json
 {
-  "status": "OK",
-  "responseObject": {
-    "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
-    "operationName": "authorize_payment",
-    "userId": "12345678",
-    "result": "CONTINUE",
-    "timestampCreated": "2017-11-19T19:15:34Z",
-    "timestampExpires": "2017-11-19T19:23:11Z",
-    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"06/29/2017\"}",
-    "steps": [
-      {
-        "authMethod": "POWERAUTH_TOKEN",
-        "params": [
-        ]
+  "status" : "OK",
+  "responseObject" : {
+    "operationId" : "daf813db-5f98-4338-b62d-518ab64c4757",
+    "operationName" : "authorize_payment",
+    "userId" : null,
+    "result" : "CONTINUE",
+    "timestampCreated" : "2018-03-19T09:45:15Z",
+    "timestampExpires" : "2018-03-19T09:50:15Z",
+    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
+    "steps" : [ {
+      "authMethod" : "USER_ID_ASSIGN",
+      "params" : [ ]
+    }, {
+      "authMethod" : "USERNAME_PASSWORD_AUTH",
+      "params" : [ ]
+    } ],
+    "history" : [ {
+      "authMethod" : "INIT",
+      "authResult" : "CONTINUE",
+      "requestAuthStepResult" : "CONFIRMED"
+    } ],
+    "formData" : {
+      "title" : {
+        "id" : "operation.title",
+        "value" : null
       },
-      {
-        "authMethod": "SMS_KEY",
-        "params": [
-        ]
-      }
-    ],
-    "history": [
-      {
-        "authMethod": null,
-        "authResult": "CONTINUE",
-        "requestAuthStepResult": null
+      "greeting" : {
+        "id" : "operation.greeting",
+        "value" : null
       },
-      {
-        "authMethod": "USERNAME_PASSWORD_AUTH",
-        "authResult": "CONTINUE",
-        "requestAuthStepResult": "CONFIRMED"
-      }
-    ],
-    "formData": {
-      "title": {
-        "id": "operation.title",
-        "value": null
+      "summary" : {
+        "id" : "operation.summary",
+        "value" : null
       },
-      "message": {
-        "id": "operation.message",
-        "value": null
-      },
-      "parameters": [
-        {
-          "type": "AMOUNT",
-          "id": "operation.amount",
-          "label": null,
-          "amount": 100,
-          "currency": "CZK",
-          "currencyId": "operation.currency"
-        },
-        {
-          "type": "KEY_VALUE",
-          "id": "operation.account",
-          "label": null,
-          "value": "238400856/0300"
-        },
-        {
-          "type": "KEY_VALUE",
-          "id": "operation.dueDate",
-          "label": null,
-          "value": "06/29/2017"
-        },
-        {
-          "type": "NOTE",
-          "id": "operation.note",
-          "label": null,
-          "note": "Utility Bill Payment - 05/2017"
-        }
-      ],
-      "dynamicDataLoaded": false,
-      "userInput": {
-        "operation.bankAccountChoice": "12345678/1234"
-      }
+      "config" : [ ],
+      "parameters" : [ {
+        "type" : "AMOUNT",
+        "id" : "operation.amount",
+        "label" : null,
+        "valueFormatType" : "AMOUNT",
+        "formattedValue" : null,
+        "amount" : 100,
+        "currency" : "CZK",
+        "currencyId" : "operation.currency"
+      }, {
+        "type" : "KEY_VALUE",
+        "id" : "operation.account",
+        "label" : null,
+        "valueFormatType" : "ACCOUNT",
+        "formattedValue" : null,
+        "value" : "238400856/0300"
+      }, {
+        "type" : "KEY_VALUE",
+        "id" : "operation.dueDate",
+        "label" : null,
+        "valueFormatType" : "DATE",
+        "formattedValue" : null,
+        "value" : "2017-06-29"
+      }, {
+        "type" : "NOTE",
+        "id" : "operation.note",
+        "label" : null,
+        "valueFormatType" : "TEXT",
+        "formattedValue" : null,
+        "note" : "Utility Bill Payment - 05/2017"
+      } ],
+      "dynamicDataLoaded" : false,
+      "userInput" : { }
     },
-    "chosenAuthMethod": null,
-    "expired": false
+    "chosenAuthMethod" : null,
+    "remainingAttempts" : null,
+    "expired" : false
   }
 }
 ```
@@ -987,68 +1024,72 @@ Lists pending operation for given user and authentication method.
 
 ```json
 {
-  "status": "OK",
-  "responseObject": [
-    {
-      "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
-      "operationName": "authorize_payment",
-      "userId": "12345678",
-      "result": "CONTINUE",
-      "timestampCreated": "2017-11-19T19:15:34Z",
-      "timestampExpires": "2017-11-19T19:23:11Z",
-      "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"06/29/2017\"}",
-      "steps": [
-      ],
-      "history": [
-      ],
-      "formData": {
-        "title": {
-          "id": "operation.title",
-          "value": null
-        },
-        "message": {
-          "id": "operation.message",
-          "value": null
-        },
-        "config" : [ ],
-        "parameters": [
-          {
-            "type": "AMOUNT",
-            "id": "operation.amount",
-            "label": null,
-            "amount": 100,
-            "currency": "CZK",
-            "currencyId": "operation.currency"
-          },
-          {
-            "type": "KEY_VALUE",
-            "id": "operation.account",
-            "label": null,
-            "value": "238400856/0300"
-          },
-          {
-            "type": "KEY_VALUE",
-            "id": "operation.dueDate",
-            "label": null,
-            "value": "06/29/2017"
-          },
-          {
-            "type": "NOTE",
-            "id": "operation.note",
-            "label": null,
-            "note": "Utility Bill Payment - 05/2017"
-          }
-        ],
-        "dynamicDataLoaded": false,
-        "userInput": {
-          "operation.bankAccountChoice": "12345678/1234",
-          "operation.bankAccountChoice.disabled": "true"
-        }
+  "status" : "OK",
+  "responseObject" : [ {
+    "operationId" : "07fc3e10-24ed-4938-b172-9c88fb47d6ec",
+    "operationName" : "authorize_payment",
+    "userId" : "roman",
+    "result" : "CONTINUE",
+    "timestampCreated" : "2018-03-19T10:10:38Z",
+    "timestampExpires" : "2018-03-19T10:15:40Z",
+    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
+    "steps" : [ ],
+    "history" : [ ],
+    "formData" : {
+      "title" : {
+        "id" : "operation.title",
+        "value" : null
       },
-      "chosenAuthMethod": null,
-      "expired": false
-    }
-  ]
+      "greeting" : {
+        "id" : "operation.greeting",
+        "value" : null
+      },
+      "summary" : {
+        "id" : "operation.summary",
+        "value" : null
+      },
+      "config" : [ ],
+      "parameters" : [ {
+        "type" : "AMOUNT",
+        "id" : "operation.amount",
+        "label" : null,
+        "valueFormatType" : "AMOUNT",
+        "formattedValue" : null,
+        "amount" : 100,
+        "currency" : "CZK",
+        "currencyId" : "operation.currency"
+      }, {
+        "type" : "KEY_VALUE",
+        "id" : "operation.account",
+        "label" : null,
+        "valueFormatType" : "ACCOUNT",
+        "formattedValue" : null,
+        "value" : "238400856/0300"
+      }, {
+        "type" : "KEY_VALUE",
+        "id" : "operation.dueDate",
+        "label" : null,
+        "valueFormatType" : "DATE",
+        "formattedValue" : null,
+        "value" : "2017-06-29"
+      }, {
+        "type" : "NOTE",
+        "id" : "operation.note",
+        "label" : null,
+        "valueFormatType" : "TEXT",
+        "formattedValue" : null,
+        "note" : "Utility Bill Payment - 05/2017"
+      } ],
+      "dynamicDataLoaded" : false,
+      "userInput" : {
+        "operation.bankAccountChoice" : "CZ4012340000000012345678",
+        "operation.bankAccountChoice.disabled" : "true"
+      }
+    },
+    "chosenAuthMethod" : null,
+    "remainingAttempts" : null,
+    "expired" : false
+  } ]
 }
 ```
 
@@ -1075,22 +1116,28 @@ Updates operation formData for given operation. Only the userInput part of formD
 ```json
 {
   "requestObject": {
-    "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
+    "operationId": "61bb3287-70ee-4159-9e62-d085b663c9cd",
     "formData": {
       "title": {
         "id": "operation.title",
         "value": "Confirm Payment"
       },
-      "message": {
-        "id": "operation.message",
+      "greeting": {
+        "id": "operation.greeting",
+        "value": "Hello,\n please confirm following payment:"
+      },
+      "summary": {
+        "id": "operation.summary",
         "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
       },
-      "config" : [ ],
+      "config": [],
       "parameters": [
         {
           "type": "AMOUNT",
           "id": "operation.amount",
           "label": "Amount",
+          "valueFormatType": "AMOUNT",
+          "formattedValue": "100.00 CZK",
           "amount": 100,
           "currency": "CZK",
           "currencyId": "operation.currency"
@@ -1099,27 +1146,34 @@ Updates operation formData for given operation. Only the userInput part of formD
           "type": "KEY_VALUE",
           "id": "operation.account",
           "label": "To Account",
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": "238400856/0300",
           "value": "238400856/0300"
         },
         {
           "type": "KEY_VALUE",
           "id": "operation.dueDate",
           "label": "Due Date",
-          "value": "06/29/2017"
+          "valueFormatType": "DATE",
+          "formattedValue": "Jun 29, 2017",
+          "value": "2017-06-29"
         },
         {
           "type": "NOTE",
           "id": "operation.note",
           "label": "Note",
+          "valueFormatType": "TEXT",
+          "formattedValue": "Utility Bill Payment - 05/2017",
           "note": "Utility Bill Payment - 05/2017"
         },
         {
           "type": "BANK_ACCOUNT_CHOICE",
           "id": "operation.bankAccountChoice",
-          "label": "From Account",
+          "label": "From Your Account",
           "bankAccounts": [
             {
               "number": "12345678/1234",
+              "accountId": "CZ4012340000000012345678",
               "name": "Běžný účet v CZK",
               "balance": 24394.52,
               "currency": "CZK",
@@ -1128,6 +1182,7 @@ Updates operation formData for given operation. Only the userInput part of formD
             },
             {
               "number": "87654321/4321",
+              "accountId": "CZ4043210000000087654321",
               "name": "Spořící účet v CZK",
               "balance": 158121.1,
               "currency": "CZK",
@@ -1136,18 +1191,21 @@ Updates operation formData for given operation. Only the userInput part of formD
             },
             {
               "number": "44444444/1111",
+              "accountId": "CZ4011110000000044444444",
               "name": "Spořící účet v EUR",
               "balance": 1.9,
               "currency": "EUR",
               "usableForPayment": false,
               "unusableForPaymentReason": "Low account balance"
             }
-          ]
+          ],
+          "enabled": true,
+          "defaultValue": null
         }
       ],
       "dynamicDataLoaded": true,
       "userInput": {
-        "operation.bankAccountChoice": "12345678/1234",
+        "operation.bankAccountChoice": "CZ4012340000000012345678",
         "operation.bankAccountChoice.disabled": "true"
       }
     }
