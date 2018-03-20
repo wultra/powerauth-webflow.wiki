@@ -1,3 +1,12 @@
+This chapter will describe Mobile Token REST API.
+
+In meanwhile you can access the generated REST API documentation in deployed Web Flow:
+
+```
+http[s]://[host]:[port]/powerauth-webflow/swagger-ui.html
+```
+
+
 List of error codes in Mobile Token API:
 
 ### PUSH_REGISTRATION_FAILED 
