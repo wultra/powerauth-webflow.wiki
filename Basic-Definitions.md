@@ -168,21 +168,7 @@ Each operation consists of multiple steps. The next step of the operation is dec
 
 Before starting Next Step Server the next step definition has to be defined for all operation names. All steps are defined in database table `ns_step_definition`.
 
-The next step mapping has following inputs:
-- `operation_name` - name of the operation differenciating operations (`login`, `authorize_payment`, etc.)
-- `operation_type` - type of the operation
-  - `CREATE` - new operation 
-  - `UPDATE` - existing operation
-- `request_auth_method` - current authentication method
-- `request_auth_step_result` - result of current authentication step
-
-The next step mapping has following outputs:
-- `response_priority` - priority of the step in case multiple next steps are returned
-- `response_auth_method` - next authentication method to execute
-- `response_result` - authentication result
-  - `CONTINUE` - next step should be performed
-  - `FAILED` - authentication has failed
-  - `DONE` - authentication is complete
+See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for more details.
 
 ### Next step user preferences
 
