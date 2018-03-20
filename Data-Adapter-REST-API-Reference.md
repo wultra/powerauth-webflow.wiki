@@ -269,7 +269,7 @@ The list of expected status codes:
     "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
     "userId": "12345678",
     "operationName": "authorize_payment",
-    "operationFormData": ...,
+    "operationFormData": * { "omitted, see Next Step API reference" },
     "lang": "en"
   }
 }
@@ -482,7 +482,7 @@ The list of expected status codes:
     "userId": "12345678",
     "operationName": "authorize_payment",
     "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
-    "formData": ...
+    "formData": { "omitted, see Next Step API reference" }
   }
 }
 ```
