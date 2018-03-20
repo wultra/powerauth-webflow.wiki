@@ -10,14 +10,14 @@ Following authentication methods are available:
 - `SMS_KEY` - user authorizes the operation using SMS message with OTP 
 
 The following parameters can be configured:
-- auth_method - authentication method key
-- order_number - unique order number
-- check_user_prefs - should authentication method check its availability using user preferences
-- user_prefs_column - column number in which the user preferences are stored
-- user_prefs_default - `TRUE` if authentication method is enabled by default, otherwise `FALSE`
-- check_auth_fails - should authentication method check number of failed authentication attempts
-- has_user_interface - `TRUE` if authentication method has user interface, otherwise `FALSE`
-- display_name_key - localization key with authentication method name
+- `auth_method` - authentication method name
+- `order_number` - unique order number
+- `check_user_prefs` - should authentication method check its availability using user preferences
+- `user_prefs_column` - column number in which the user preferences are stored
+- `user_prefs_default` - `TRUE` if authentication method is enabled by default, otherwise `FALSE`
+- `check_auth_fails` - should authentication method check number of failed authentication attempts
+- `has_user_interface` - `TRUE` if authentication method has user interface, otherwise `FALSE`
+- `display_name_key` - localization key with authentication method name
 
 The SQL example below shows how to configure authentication methods.
 
