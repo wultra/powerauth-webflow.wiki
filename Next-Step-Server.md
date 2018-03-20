@@ -3,3 +3,23 @@ Next Step Server resolves the Next Step of the authentication process.
 You can obtain the war file which can be deployed to a Java EE container in [[releases|https://github.com/lime-company/powerauth-webflow/releases]].
 
 The configuration of Next Step Server is described in [[Web Flow Configuration|Web-Flow-Configuration]].
+
+## Next Step Server functionality
+
+Next Step Server implements following functionality:
+- REST services are available for all Next Step Server functionality
+- management of Next Steps
+  - step definitions are loaded from database when Next Step Server starts
+  - making decision about the next step of operation given loaded definitions, operation name, operation type, operation status and step authentication result 
+- management of authentication methods
+  - listing available authentication methods both general and user-specific
+  - enabling/disabling authentication methods per user including their configuration (configuration is required for the [[Mobile Token|Mobile-Token-Configuration]])
+- management of operations
+  - create a new operation
+  - update an operation based on next step decision
+  - retrie operation detail
+  - list pending operations for user
+  - update operation form data
+  - set chosen authentication method
+
+The Next Step Server functionality is described in details in [[Next Step Server REST API Reference|Next-Step-Server-REST-API-Reference]].
