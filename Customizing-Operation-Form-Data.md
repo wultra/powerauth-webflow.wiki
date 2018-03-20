@@ -58,7 +58,7 @@ Summary is translated into:
 operation.summary=Hello, please confirm payment 100 CZK to account 12345678/0123.
 ```
 
-Resource translation is performed on following attributes:
+Resource translation is performed on following attribute values:
 - `title`
 - `greeting`
 - `summary`
