@@ -180,7 +180,7 @@ powerauth.webflow.client.service.applicationEnvironment=
 
 ## OAuth 2.0 Client Configuration
 
-During Web Flow deployment the OAuth 2.0 client needs to be configured in database.
+The OAuth 2.0 client needs to be configured in database during Web Flow deployment.
 
 Change the client_id and client_secret in SQL snipped below. The scope, authorized_grant_types, additional_information and autoapprove values should not be changed.
 
@@ -189,4 +189,10 @@ Initialization of OAuth 2.0 client:
 INSERT INTO oauth_client_details (client_id, client_secret, scope, authorized_grant_types, additional_information, autoapprove)
 VALUES ('democlient', 'changeme', 'profile', 'authorization_code', '{}', 'true');
 ```
+
+## Authentication methods and next step definitions
+
+Authentication methods and next step definitions need to be configured during Web Flow deployment.
+
+See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for details.
 
