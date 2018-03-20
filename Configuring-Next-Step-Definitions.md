@@ -21,6 +21,13 @@ The next step mapping has following outputs:
   - `FAILED` - authentication has failed
   - `DONE` - authentication is complete
 
+Following authentication methods are available:
+- `INIT` - operation initialization, executed automatically when operation is started
+- `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
+- `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
+- `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
+- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
+
 The SQL example below shows how to configure next step definitions.
 
 ```sql
