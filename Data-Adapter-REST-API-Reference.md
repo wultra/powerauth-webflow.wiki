@@ -269,71 +269,7 @@ The list of expected status codes:
     "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
     "userId": "12345678",
     "operationName": "authorize_payment",
-    "operationFormData": {
-      "title": "Confirm Payment",
-      "message": "Hello, please confirm payment 100 CZK to account 238400856/0300.",
-      "config" : [ ],
-      "parameters": [
-        {
-          "type": "AMOUNT",
-          "label": "Amount",
-          "amount": 100,
-          "currency": "CZK"
-        },
-        {
-          "type": "KEY_VALUE",
-          "label": "To Account",
-          "value": "238400856/0300"
-        },
-        {
-          "type": "KEY_VALUE",
-          "label": "Due Date",
-          "value": "06/29/2017"
-        },
-        {
-          "type": "MESSAGE",
-          "label": "Note",
-          "message": "Utility Bill Payment - 05/2017"
-        },
-        {
-          "type": "BANK_ACCOUNT_CHOICE",
-          "label": "bankAccountChoice",
-          "bankAccounts": [
-            {
-              "number": "12345678/1234",
-              "name": "Běžný účet v CZK",
-              "balance": 24394.52,
-              "currency": "CZK",
-              "usableForPayment": true,
-              "unusableForPaymentReason": null
-            },
-            {
-              "number": "87654321/4321",
-              "name": "Spořící účet v CZK",
-              "balance": 158121.1,
-              "currency": "CZK",
-              "usableForPayment": true,
-              "unusableForPaymentReason": null
-            },
-            {
-              "number": "44444444/1111",
-              "name": "Spořící účet v EUR",
-              "balance": 1.9,
-              "currency": "EUR",
-              "usableForPayment": false,
-              "unusableForPaymentReason": "operationReview.balanceTooLow"
-            }
-          ],
-          "chosenBankAccountNumber": "12345678/1234",
-          "choiceDisabled": true
-        }
-      ],
-      "dynamicDataLoaded": true,
-      "userInput": {
-        "chosenBankAccountNumber": "12345678/1234",
-        "chosenAuthMethod": "SMS_KEY"
-      }
-    },
+    "operationFormData": ...,
     "lang": "en"
   }
 }
