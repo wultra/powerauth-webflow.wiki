@@ -11,7 +11,7 @@ Web Flow Server implements following functionality:
 - backend REST services the frontend communicates with to handle user input and operation workflow
 - OAuth 2.0 provider which authenticates user HTTP session in case of successful authentication
 - implementation of authentication methods
-  - the authentication process consists of one or more authentication methods which are invoked as defined by the Next Step server
+  - the authentication process consists of one or more authentication methods which are invoked as defined by the Next Step Server
   - each authentication method is stored in a separate project
 - central point which communicates with other backends
   - communication with Next Step Server to get a response about next step and redirect of user to the right screen
