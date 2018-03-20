@@ -10,6 +10,12 @@ Following topics are covered in this chapter:
 - [[Operation change notification|Data-Adapter-REST-API-Reference#operation-change-notification]]
 - [[Bank account list|Data-Adapter-REST-API-Reference#bank-account-list]]
 
+You can access the generated REST API documentation in deployed Data Adapter:
+
+```
+http[s]://[host]:[port]/powerauth-data-adapter/swagger-ui.html
+```
+
 ## Status codes and error handling
 
 PowerAuth 2.0 compliant Data Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
