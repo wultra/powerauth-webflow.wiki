@@ -145,12 +145,7 @@ Operation review is a special authentication step which handles review of operat
 
 Each step has an associated authentication method which performs either authentication or authorization during the operation.
 
-Following authentication methods are available:
-- `INIT` - operation initialization, executed automatically when operation is started
-- `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
-- `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
-- `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
-- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
+See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for more details.
 
 ### Authentication method choice
 
