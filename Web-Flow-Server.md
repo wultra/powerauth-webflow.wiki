@@ -8,7 +8,7 @@ The configuration of Web Flow Server is described in [[Web Flow Configuration|We
 
 Web Flow Server implements following functionality:
 - frontend application the user interacts with during the authentication process
-- backend REST services the frontend communicates to handle user input and operation workflow
+- backend REST services the frontend communicates with to handle user input and operation workflow
 - OAuth 2.0 provider which authenticates user HTTP session in case of successful authentication
 - implementation of authentication methods
   - the authentication process consists of one or more authentication methods which are invoked as defined by the Next Step server
