@@ -1,3 +1,26 @@
+During Web Flow deployment the Next Step definitions need to be customized. The customization is currently done using SQL.
+
+Following steps are required for next step definition:
+* Choose operation names, each operation should have a unique name
+* Choose authentication methods which should be used during the operation
+* Specify mapping of the next steps using SQL
+
+The next step mapping has following inputs:
+- `operation_name` - name of the operation differenciating operations (`login`, `authorize_payment`, etc.)
+- `operation_type` - type of the operation
+  - `CREATE` - new operation 
+  - `UPDATE` - existing operation
+- `request_auth_method` - current authentication method
+- `request_auth_step_result` - result of current authentication step
+
+The next step mapping has following outputs:
+- `response_priority` - priority of the step in case multiple next steps are returned
+- `response_auth_method` - next authentication method to execute
+- `response_result` - authentication result
+  - `CONTINUE` - next step should be performed
+  - `FAILED` - authentication has failed
+  - `DONE` - authentication is complete
+
 The SQL example below shows how to configure next step definitions.
 
 ```sql
