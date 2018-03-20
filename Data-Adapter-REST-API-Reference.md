@@ -513,4 +513,86 @@ Possible operation changes are: DONE, CANCELED and FAILED.
 
 ## Bank Account List
 
+Retrieve list of bank accounts.
+
+### Request parameters
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/auth/account/list</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - bank account list was successfully received |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
+### Request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "requestObject": {
+    "userId": "12345678",
+    "operationName": "authorize_payment",
+    "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
+    "formData": ...
+  }
+}
+```
+
+### Response
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "status" : "OK",
+  "responseObject" : {
+    "userId" : "roman",
+    "bankAccounts" : {
+      "bankAccounts" : [ {
+        "number" : "12345678/1234",
+        "accountId" : "CZ4012340000000012345678",
+        "name" : "Běžný účet v CZK",
+        "balance" : 24394.52,
+        "currency" : "CZK",
+        "usableForPayment" : true,
+        "unusableForPaymentReason" : null
+      }, {
+        "number" : "87654321/4321",
+        "accountId" : "CZ4043210000000087654321",
+        "name" : "Spořící účet v CZK",
+        "balance" : 158121.10,
+        "currency" : "CZK",
+        "usableForPayment" : true,
+        "unusableForPaymentReason" : null
+      }, {
+        "number" : "44444444/1111",
+        "accountId" : "CZ4011110000000044444444",
+        "name" : "Spořící účet v EUR",
+        "balance" : 1.90,
+        "currency" : "EUR",
+        "usableForPayment" : false,
+        "unusableForPaymentReason" : "Low account balance"
+      } ],
+      "enabled" : true,
+      "defaultValue" : null
+    }
+  }
+}
+```
+
 TODO - this method is not generic enough. We should provide a formData details service instead. See https://github.com/lime-company/powerauth-webflow/issues/106
