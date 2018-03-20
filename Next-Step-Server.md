@@ -9,7 +9,6 @@ Next step definitions need to be configured before deploying Next Step Server, s
 ## Next Step Server functionality
 
 Next Step Server implements following functionality:
-- REST services are available for most of Next Step Server functionality
 - management of Next Steps
   - step definitions are loaded from database when Next Step Server starts
   - making decision about the next step of an operation given loaded step definitions, operation name, operation type, operation status and step authentication result 
@@ -23,6 +22,7 @@ Next Step Server implements following functionality:
   - list pending operations for user
   - update operation form data
   - set chosen authentication method
+- REST services are available for authentication methods and operations
 
 The Next Step Server functionality is described in details in [[Next Step Server REST API Reference|Next-Step-Server-REST-API-Reference]].
 
