@@ -178,5 +178,15 @@ powerauth.webflow.client.service.applicationDisplayName=PowerAuth 2.0 Web Flow C
 powerauth.webflow.client.service.applicationEnvironment=
 ```
 
+## OAuth 2.0 Client Configuration
 
+During Web Flow deployment the OAuth 2.0 client needs to be configured in database.
+
+Change the client_id and client_secret in SQL snipped below. The scope, authorized_grant_types, additional_information and autoapprove values should not be changed.
+
+Initialization of OAuth 2.0 client:
+```sql
+INSERT INTO oauth_client_details (client_id, client_secret, scope, authorized_grant_types, additional_information, autoapprove)
+VALUES ('democlient', 'changeme', 'profile', 'authorization_code', '{}', 'true');
+```
 
