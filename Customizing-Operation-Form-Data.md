@@ -34,7 +34,7 @@ The value is formatted based on specified format type. The following format type
 - `AMOUNT` - value is formatted as amount with currency using current locale
 - `ACCOUNT` - value is not formatted (reserved for future use)
 
-## Resource localization
+## Resource Localization
 
 Form data labels are specified using localization key, such as "operation.title". This key is localized using resources. See chapter [[Customizing Web Flow Appearance|https://github.com/lime-company/powerauth-webflow-customization/wiki/Customizing-Web-Flow-Appearance]] for details about updating resources.
 
@@ -44,7 +44,7 @@ Form data value localization:
 
 Other form data values are not localized and are displayed as received.
 
-## Resource translation
+## Resource Translation
 
 Resource translation is process of inserting other form data values into existing values. 
 
