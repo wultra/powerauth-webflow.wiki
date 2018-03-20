@@ -1,4 +1,59 @@
-During Web Flow deployment the Next Step definitions need to be customized. The customization is currently done using SQL.
+During Web Flow deployment authentication methods and next step definitions need to be customized. The customization is currently done using SQL.
+
+## Configuration of authentication methods
+
+Following authentication methods are available:
+- `INIT` - operation initialization, executed automatically when operation is started
+- `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
+- `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
+- `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
+- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
+
+The following parameters can be configured:
+- auth_method - authentication method key
+- order_number - unique order number
+- check_user_prefs - should authentication method check its availability using user preferences
+- user_prefs_column - column number in which the user preferences are stored
+- user_prefs_default - `TRUE` if authentication method is enabled by default, otherwise `FALSE`
+- check_auth_fails - should authentication method check number of failed authentication attempts
+- has_user_interface - `TRUE` if authentication method has user interface, otherwise `FALSE`
+- display_name_key - localization key with authentication method name
+
+The SQL example below shows how to configure authentication methods.
+
+MySQL:
+```sql
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('INIT', 1, FALSE, NULL, NULL, FALSE, NULL, FALSE, NULL);
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('USER_ID_ASSIGN', 2, FALSE, NULL, NULL, FALSE, NULL, FALSE, NULL);
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('USERNAME_PASSWORD_AUTH', 3, FALSE, NULL, TRUE, TRUE, 5, TRUE, 'method.usernamePassword');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('SHOW_OPERATION_DETAIL', 4, FALSE, NULL, NULL, FALSE, NULL, TRUE, 'method.showOperationDetail');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('POWERAUTH_TOKEN', 5, TRUE, 1, FALSE, TRUE, 5, TRUE, 'method.powerauthToken');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('SMS_KEY', 6, FALSE, NULL, NULL, TRUE, 5, TRUE, 'method.smsKey');
+```
+
+Oracle:
+```sql
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('INIT', 1, 0, NULL, NULL, 0, NULL, 0, NULL);
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('USER_ID_ASSIGN', 2, 0, NULL, NULL, 0, NULL, 0, NULL);
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('USERNAME_PASSWORD_AUTH', 3, 0, NULL, 1, 1, 5, 1, 'method.usernamePassword');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('SHOW_OPERATION_DETAIL', 4, 0, NULL, NULL, 0, NULL, 1, 'method.showOperationDetail');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('POWERAUTH_TOKEN', 5, 1, 1, 0, 1, 5, 1, 'method.powerauthToken');
+INSERT INTO ns_auth_method (auth_method, order_number, check_user_prefs, user_prefs_column, user_prefs_default, check_auth_fails, max_auth_fails, has_user_interface, display_name_key)
+VALUES ('SMS_KEY', 6, 0, NULL, NULL, 1, 5, 1, 'method.smsKey');
+```
+
+## Configuration of next steps
 
 Following steps are required for next step definition:
 * Choose operation names, each operation should have a unique name
@@ -20,13 +75,6 @@ The next step mapping has following outputs:
   - `CONTINUE` - next step should be performed
   - `FAILED` - authentication has failed
   - `DONE` - authentication is complete
-
-Following authentication methods are available:
-- `INIT` - operation initialization, executed automatically when operation is started
-- `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
-- `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
-- `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
-- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
 
 The SQL example below shows how to configure next step definitions.
 
