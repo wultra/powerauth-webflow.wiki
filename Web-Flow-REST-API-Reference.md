@@ -1,6 +1,6 @@
 This chapter will describe Web Flow REST API.
 
-In meanwhile you can see the generated REST API documentation in deployed Web Flow:
+In meanwhile you can access the generated REST API documentation in deployed Web Flow:
 
 ```
 http[s]://[host]:[port]/powerauth-webflow/swagger-ui.html
