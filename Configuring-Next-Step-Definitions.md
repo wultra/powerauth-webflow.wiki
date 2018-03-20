@@ -16,6 +16,7 @@ The following parameters can be configured:
 - `user_prefs_column` - column number in which the user preferences are stored
 - `user_prefs_default` - `TRUE` if authentication method is enabled by default, otherwise `FALSE`
 - `check_auth_fails` - should authentication method check number of failed authentication attempts
+- `max_auth_fails` - maximum number of allowed authentication attempts for this authentication method
 - `has_user_interface` - `TRUE` if authentication method has user interface, otherwise `FALSE`
 - `display_name_key` - localization key with authentication method name
 
