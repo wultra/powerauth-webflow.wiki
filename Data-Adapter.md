@@ -3,3 +3,15 @@ Data Adapter integrates Web Flow with other backends required for the authentica
 You can obtain the war file which can be deployed to a Java EE container in [[releases|https://github.com/lime-company/powerauth-webflow/releases]].
 
 The Data Adapter needs to be customized for each deployment. You can find the documentation for customizing Data Adapter in the [[Web Flow Customization project|https://github.com/lime-company/powerauth-webflow-customization/wiki/Implementing-the-Data-Adapter-Interface]].
+
+## Data Adapter functionality
+
+Following functionality needs to be customized during Web Flow deployment by implementing the Data Adapter interface (if applicable):
+
+- perform user authentication with remote backend based on provided credentials
+- retrieve user details for given user ID
+- retrieve dynamic data such as bank account information for given user
+- form data change notification
+- operation status change notification
+- send authorization SMS with OTP
+
