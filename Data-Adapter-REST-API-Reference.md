@@ -269,7 +269,7 @@ The list of expected status codes:
     "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
     "userId": "12345678",
     "operationName": "authorize_payment",
-    "operationFormData": * { "omitted, see Next Step API reference" },
+    "operationFormData": { "omitted, see Next Step API reference" },
     "lang": "en"
   }
 }
@@ -530,5 +530,3 @@ The list of expected status codes:
   }
 }
 ```
-
-TODO - this method is not generic enough. We should provide a formData details service instead. See https://github.com/lime-company/powerauth-webflow/issues/106
