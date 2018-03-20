@@ -47,6 +47,7 @@ Web Flow can coexist with PowerAuth in the same database schema or it can use a 
 
 * **da_sms_authorization** - the table stores data for SMS OTP authorization.
 
+### Database Tables for the Web Flow Server
 
-
+* **wf_operation_session** - the table stores mapping of operations to HTTP sessions.
 
