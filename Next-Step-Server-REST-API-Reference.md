@@ -21,6 +21,12 @@ Following topics are covered in this chapter:
   - [[Update operation form data|Next-Step-Server-REST-API-Reference#update-operation-formdata]]
   - [[Set chosen authentication method|Next-Step-Server-REST-API-Reference#set-chosen-authentication-method]]
 
+You can access the generated REST API documentation in deployed Next Step:
+
+```
+http[s]://[host]:[port]/powerauth-nextstep/swagger-ui.html
+```
+
 ## Status codes and error handling
 
 PowerAuth 2.0 Web Auth Server uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
