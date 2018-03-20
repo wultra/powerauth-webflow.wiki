@@ -1,5 +1,15 @@
 PowerAuth 2.0 Web Auth Server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
 
+Following topics are covered in this chapter:
+- [[Status codes and error handling|Data-Adapter-REST-API-Reference#status-codes-and-error-handling]]
+- [[Service status|Data-Adapter-REST-API-Reference#service-status]]
+- [[Authentication|Data-Adapter-REST-API-Reference#authentication]]
+- [[User information|Data-Adapter-REST-API-Reference#user-information]]
+- [[SMS authorization|Data-Adapter-REST-API-Reference#sms-authorization]]
+- [[Form data change notification|Data-Adapter-REST-API-Reference#formdata-change-notification]]
+- [[Operation change notification|Data-Adapter-REST-API-Reference#operation-change-notification]]
+- [[Bank account list|Data-Adapter-REST-API-Reference#bank-account-list]]
+
 ## Status codes and error handling
 
 PowerAuth 2.0 compliant Data Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
@@ -18,7 +28,7 @@ All error responses that are produced by the Data Adapter should have following 
 
 Expected error messages are explained in details in individual sections.
 
-### Service Status
+## Service Status
 
 Get a system status response, with basic information about the running application.
 
