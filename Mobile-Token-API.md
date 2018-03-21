@@ -10,14 +10,14 @@ http[s]://[host]:[port]/powerauth-webflow/swagger-ui.html
 
 List of error codes in Mobile Token API:
 
-| Code | Description |
-|---|---|
-| `INVALID_REQUEST` | HTTP status code: 400 - BAD_REQUEST, Invalid request sent - missing request object in request |
-| `INVALID_ACTIVATION` | HTTP status code: 400 - BAD_REQUEST, Activation is not valid (it is different from configured activation) |
-| `POWERAUTH_AUTH_FAIL` | HTTP status code: 401 - UNAUTHORIZED, PowerAuth authentication failed |
-| `OPERATION_ALREADY_FINISHED` | HTTP status code: 400 - BAD_REQUEST, Operation is already finished |
-| `OPERATION_ALREADY_FAILED` | HTTP status code: 400 - BAD_REQUEST, Operation is already failed |
-| `OPERATION_EXPIRED` | HTTP status code: 400 - BAD_REQUEST, Operation is expired |
+| Code | Description | HTTP Status Code |
+|---|---|---|
+| `INVALID_REQUEST` | Invalid request sent - missing request object in request | 400 |
+| `INVALID_ACTIVATION` | Activation is not valid (it is different from configured activation) | 400 |
+| `POWERAUTH_AUTH_FAIL` | PowerAuth authentication failed | 401 |
+| `OPERATION_ALREADY_FINISHED` | Operation is already finished | 400 |
+| `OPERATION_ALREADY_FAILED` | Operation is already failed | 400 |
+| `OPERATION_EXPIRED` | Operation is expired | 400 |
 
 ## Mobile Token API Endpoints
 
