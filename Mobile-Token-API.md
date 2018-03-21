@@ -62,7 +62,7 @@ Get the list with all operations that are pending confirmation.
       "timestampExpires": "2018-03-21T15:47:37Z",
       "allowedSignatureType": {
           "type": "2FA",
-          "factors": ["possession_knowledge", "possession_biometry"]
+          "variants": ["possession_knowledge", "possession_biometry"]
       },
       "formData": {
           "title": "Confirm payment",
