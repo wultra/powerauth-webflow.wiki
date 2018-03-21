@@ -19,6 +19,10 @@ List of error codes in Mobile Token API:
 | `OPERATION_ALREADY_FAILED` | Operation is already failed | 400 |
 | `OPERATION_EXPIRED` | Operation is expired | 400 |
 
+## Localization
+
+In order to get a correctly localized response, please use the `Accept-Language` HTTP header in your request.
+
 ## Mobile Token API Endpoints
 
 ### Get Pending Operations
