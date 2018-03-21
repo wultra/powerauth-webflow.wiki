@@ -20,6 +20,7 @@
 - [[Next Step Server REST API Reference|Next-Step-Server-REST-API-Reference]]
 - [[Data Adapter REST API Reference|Data-Adapter-REST-API-Reference]]
 - [[Web Flow REST API Reference|Web-Flow-REST-API-Reference]]
+- [[Mobile Push Registration API|Mobile-Push-Registration-API]]
 - [[Mobile Token REST API Reference|Mobile-Token-API]]
 
 **Deployment**
