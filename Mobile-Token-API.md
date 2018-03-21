@@ -43,8 +43,7 @@ Get the list with all operations that are pending confirmation.
     - `X-PowerAuth-Token: ...`
 
 ```json
-{
-}
+{}
 ```
 
 #### Response 
