@@ -79,7 +79,7 @@ Get the list with all operations that are pending confirmation.
                "type": "KEY_VALUE",
                "id": "payment.account",
                "label": "To Account",
-               "value": 1234567890/5500
+               "value": "1234567890/5500"
              },
              {
                "type": "NOTE",
