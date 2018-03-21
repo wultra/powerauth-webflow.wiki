@@ -44,6 +44,7 @@ Get the list with all operations that are pending confirmation.
 
 - Headers:
     - `Content-Type: application/json`
+    - `Accept-Language: en-US`
     - `X-PowerAuth-Token: ...`
 
 ```json
