@@ -1,3 +1,5 @@
+Mobile token API provides access to operations.
+
 The generated REST API documentation in deployed Web Flow:
 
 ```
