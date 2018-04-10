@@ -2,9 +2,9 @@ Migration guides:
 - [[Version 0.19.0 to 0.20.0|Migration-Instructions#instructions-for-migration-from-version-0190-to-0200]]
 - [[Version 0.18.0 to 0.19.0|Migration-Instructions#instructions-for-migration-from-version-0180-to-0190]]
 
-# Instructions for migration from version 0.19.0 to 0.20.0
+## Instructions for migration from version 0.19.0 to 0.20.0
 
-## Generalized method for decorating form data in Data Adapter
+### Generalized method for decorating form data in Data Adapter
 
 In previous releases, Data Adater interface contained method:
 
@@ -23,19 +23,19 @@ Additionally almost all methods in Data Adapter interface contain the `Operation
 * Operation data
 * Operation form data
 
-## Separation of Data Adapter model
+### Separation of Data Adapter model
 
 Data Adapter now uses it's own model class for FormData and related model classes to avoid dependency on Next Step model.
 
 See: https://github.com/lime-company/powerauth-webflow/blob/develop/powerauth-data-adapter-model/src/main/java/io/getlime/security/powerauth/lib/dataadapter/model/entity/FormData.java
 
-## Migration of Data Adapter project
+### Migration of Data Adapter project
 
 Sample Data Adapter implementation has been moved to: https://github.com/lime-company/powerauth-webflow-customization
 
 The Data Adapter source code is no longer part of the powerauth-webflow repository except for Data Adapter model and Data Adapter client projects.
 
-## Logging of Web Flow
+### Logging of Web Flow
 
 Web Flow now contains not only SEVERE level log messages, however it contains many new WARNING, INFO and FINE log messages. You can change the default log level using application.properties, for instance:
 
@@ -45,7 +45,7 @@ logging.level.io.getlime.security=FINE
 
 The default log level is INFO.
 
-## Support for banners
+### Support for banners
 
 When creating a new operation you can specify banners which are displayed as messages with an icon above the operation.
 
@@ -65,7 +65,7 @@ Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccou
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
 
-## Simplified interface for form data field value formatting
+### Simplified interface for form data field value formatting
 
 The `ValueFormatType` enumeration was moved to a standalone enum file to simplify the API:
 
@@ -74,9 +74,9 @@ Example:
 formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), ValueFormatType.DATE);
 ```
 
-# Instructions for migration from version 0.18.0 to 0.19.0
+## Instructions for migration from version 0.18.0 to 0.19.0
 
-## Operation form data change
+### Operation form data change
 
 Operation form data has changed to reflect the need to separate operation summary from greeting message. Previously only a 'message' attribute was used for both purposes. This attribute is now split into 'greeting' and 'summary'.
 
@@ -144,7 +144,7 @@ New 'greeting' and 'summary' attributes:
         formData.addSummary("operation.summary");
 ```
 
-## CSS resources change
+### CSS resources change
 
 Previously there was one main CSS file used in Web Flow: 
 * `main.css` - used for all CSS styles, updated using the [[customization|https://github.com/lime-company/powerauth-webflow-customization]] project
@@ -161,7 +161,7 @@ The migration steps are following:
 * Move identified CSS differences into file [[customization.css|https://github.com/lime-company/powerauth-webflow-customization/blob/master/ext-resources/css/customization.css]] in your ext-resources folder.
 * Delete the original `main.css` file in your ext-resources folder.
 
-## Form data value formatting
+### Form data value formatting
 
 Web Flow now supports value formatting. Following formats can be specified when creating operation for individual fields:
   - TEXT - value is not formatted
@@ -181,3 +181,17 @@ New initialization of operation form data:
 formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), OperationFormFieldAttributeFormatted.ValueFormatType.DATE);
 ```
 
+### Bank account choice attribute configuration
+
+Bank account choice field attribute can be configured when creating the operation:
+* ID - identified of the form field, label is localized based on this ID
+* enabled - true = value can be changed, false = value is not changeable
+* defaultValue - default account ID value (preselected value)
+
+```java
+OperationFormFieldConfig bankAccountConfig = new OperationFormFieldConfig();
+bankAccountConfig.setId("operation.bankAccountChoice");
+bankAccountConfig.setEnabled(true);
+bankAccountConfig.setDefaultValue("CZ4043210000000087654321");
+formData.getConfig().add(bankAccountConfig);
+```
