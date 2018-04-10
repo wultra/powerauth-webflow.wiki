@@ -21,7 +21,7 @@ Additionally almost all methods in Data Adapter interface contain the `Operation
 
 ## Separation of Data Adapter model
 
-Data Adapter now uses it's own model class for FormData to avoid dependency on Next Step model.
+Data Adapter now uses it's own model class for FormData and related model classes to avoid dependency on Next Step model.
 
 See: https://github.com/lime-company/powerauth-webflow/blob/develop/powerauth-data-adapter-model/src/main/java/io/getlime/security/powerauth/lib/dataadapter/model/entity/FormData.java
 
