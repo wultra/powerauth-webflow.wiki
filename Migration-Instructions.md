@@ -43,7 +43,7 @@ The default log level is INFO.
 
 ## Support for banners
 
-When creating a new operation you can specify banners which are displayed as messages above the operation.
+When creating a new operation you can specify banners which are displayed as messages with an icon above the operation.
 
 Examples:
 ```
@@ -52,11 +52,12 @@ formData.addBanner(BannerType.BANNER_WARNING, "banner.warning");
 formData.addBanner(BannerType.BANNER_INFO, "banner.info");
 ```
 
-The message is localized using message resources based on provided localization key.
+The messages are localized using message resources based on provided localization keys.
 
 Banners can be also inserted above any form data fields:
 
 ```java
+Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
 
