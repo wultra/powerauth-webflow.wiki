@@ -1,6 +1,6 @@
 Migration guides:
-- [[Version 0.19.0 to 0.20.0|Migration-Instructions##instructions-for-migration-from-version-0190-to-0200]]
-- [[Version 0.18.0 to 0.19.0|Migration-Instructions##instructions-for-migration-from-version-0180-to-0190]]
+- [[Version 0.19.0 to 0.20.0|Migration-Instructions#instructions-for-migration-from-version-0190-to-0200]]
+- [[Version 0.18.0 to 0.19.0|Migration-Instructions#instructions-for-migration-from-version-0180-to-0190]]
 
 # Instructions for migration from version 0.19.0 to 0.20.0
 
