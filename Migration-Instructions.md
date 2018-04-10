@@ -184,9 +184,9 @@ formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), OperationFor
 ### Bank account choice attribute configuration
 
 Bank account choice field attribute can be configured when creating the operation:
-* ID - identified of the form field, label is localized based on this ID
-* enabled - true = value can be changed, false = value is not changeable
-* defaultValue - default account ID value (preselected value)
+* `ID` - identified of the form field, label is localized based on this ID
+* `enabled` - true = value can be changed, false = value is not changeable
+* `defaultValue` - default account ID value (preselected value)
 
 ```java
 OperationFormFieldConfig bankAccountConfig = new OperationFormFieldConfig();
