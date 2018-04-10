@@ -61,6 +61,15 @@ Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccou
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
 
+## Simplified interface for form data field value formatting
+
+The `ValueFormatType` enumeration was moved to a standalone enum file to simplify the API:
+
+Example:
+```java
+formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), ValueFormatType.DATE);
+```
+
 # Instructions for migration from version 0.18.0 to 0.19.0
 
 ## Operation form data change
@@ -167,3 +176,4 @@ New initialization of operation form data:
 ```java
 formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), OperationFormFieldAttributeFormatted.ValueFormatType.DATE);
 ```
+
