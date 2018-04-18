@@ -541,6 +541,12 @@ Following parameter types are available:
   * valueFormatType specifies the format type
   * formattedValue is the formatted value based on format type
   * value is the text displayed next to the label
+* **HEADING**
+  * field is optional
+  * id is used both for field identification as well as the localization key  
+  * value contains heading text
+  * valueFormatType specifies the format type
+  * formattedValue is the formatted heading text based on format type
 
 The **dynamic part of formData** contains additional data which is loaded once the user is authenticated. For instance in case of a payment, the dynamic data can contain choice of bank accounts available for the user with their balances:
 
