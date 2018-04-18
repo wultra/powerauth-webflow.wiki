@@ -69,3 +69,14 @@ Example:
 ```java
 formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), ValueFormatType.DATE);
 ```
+
+### Added "heading" form data type
+
+The new "heading" data type can be added to an operation
+
+Example:
+```java
+formData.addHeading("operation.heading", "Something important", ValueFormatType.TEXT);
+```
+
+
