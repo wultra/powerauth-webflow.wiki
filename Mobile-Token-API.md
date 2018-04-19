@@ -96,7 +96,7 @@ Get the list with all operations that are pending confirmation.
                "type": "HEADING",
                "id": "payment.heading",
                "label": "Payment Details"
-             },
+             }
           ]
       }
     }
