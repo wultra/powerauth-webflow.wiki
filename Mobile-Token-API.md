@@ -91,7 +91,12 @@ Get the list with all operations that are pending confirmation.
                "id": "payment.note",
                "label": "Note",
                "note": "Rent - May 2018"
-             }
+             },
+             {
+               "type": "HEADING",
+               "id": "payment.heading",
+               "label": "Payment Details"
+             },
           ]
       }
     }
