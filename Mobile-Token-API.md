@@ -17,6 +17,7 @@ List of error codes in Mobile Token API:
 | `POWERAUTH_AUTH_FAIL` | PowerAuth authentication failed | 401 |
 | `OPERATION_ALREADY_FINISHED` | Operation is already finished | 400 |
 | `OPERATION_ALREADY_FAILED` | Operation is already failed | 400 |
+| `OPERATION_ALREADY_CANCELED` | Operation is already canceled | 400 |
 | `OPERATION_EXPIRED` | Operation is expired | 400 |
 
 ## Localization
