@@ -38,6 +38,10 @@
 - [[Customizing Operation Form Data|Customizing-Operation-Form-Data]]
 - [[Mobile Token Configuration|Mobile-Token-Configuration]]
 
+**Technical Notes**
+
+- [[Off-line Signatures QR Code|Off-line Signatures QR Code]]
+
 **Development**
 
 - [[Compilation, Packaging and Deployment|Compilation,-Packaging-and-Deployment]]
