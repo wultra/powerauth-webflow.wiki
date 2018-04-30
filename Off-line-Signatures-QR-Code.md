@@ -17,7 +17,7 @@
 
 ## Introduction
 
-*TODO: add some introduciton*
+This chapter describes how operation data is encoded into QR code for the purpose of off-line verification.
 
 
 ## Operation attributes
