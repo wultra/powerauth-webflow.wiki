@@ -28,7 +28,7 @@ The format of QR code for offline operations is a high density string composed f
 2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment"
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
 4. `{FORM_DATA}` - content of form data
-5. `{NONCE_B64}` - nonce, 9 random bytes in Base64 format. Required for pure offline signature.
+5. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
 6. `{SIGNATURE_B64}` - ECDSA signature in Base64 format.
 
 Then, the final string for QR code is simple, new-line separated list of attributes:
