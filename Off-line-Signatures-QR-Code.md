@@ -2,7 +2,6 @@
 
 - [Introduction](#introduction)
 - [Operation attributes](#operation-attributes)
-  - [Forward compatibility](#forward-compatibility)
 - [Form data](#form-data)
   - [Header](#header)
   - [Known template types](#known-template-types)
@@ -13,6 +12,7 @@
   - [`0` Generic](#0-generic)
   - [`1` Payment](#1-payment)
   - [`2` Login request](#2-login-request)
+- [Forward compatibility](#forward-compatibility)
 
 
 ## Introduction
@@ -51,28 +51,6 @@ A1*A100CZK*ICZ2730300000001165254011*D20180425
 ZVjwW5ZQ5dx3
 MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
-
-### Forward compatibility
-
-The data format is designed with forward compatibility in mind. This means that QR codes issued in newer data format can be processed in older data parsers. This is possible due to following contract rules:
-
-- Rules for operation attributes:
-  - `{SIGNATURE_B64}` is always last attribute in the string and ECDSA signature is always calculated 
-     for all attributes listed before the signature attribute.
-  - If a new operation attribute needs to be added, then it has to be inserted as a new line, before `{SIGNATURE_B64}`.
-  - For Example:
-    ```
-    {OPERATION_ID}\n
-    {TITLE}\n
-    {MESSAGE}\n
-    {FORM_DATA}\n
-    {NONCE_B64}\n
-    {XXX_NEW_ATTRIBUTE}\n
-    {SIGNATURE_B64}
-    ```
-- Rules for form fields and templates:
-  - All unsupported form fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
-  - All unsupported templates are treated as [`0` Generic](#0-generic)
 
 ## Form data
 
@@ -225,3 +203,25 @@ A2
 ZVjwW5ZQ5dx3
 MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
+
+## Forward compatibility
+
+The data format is designed with forward compatibility in mind. This means that QR codes issued in newer data format can be processed in older data parsers. This is possible due to following contract rules:
+
+- Rules for operation attributes:
+  - `{SIGNATURE_B64}` is always last attribute in the string and ECDSA signature is always calculated 
+     for all attributes listed before the signature attribute.
+  - If a new operation attribute needs to be added, then it has to be inserted as a new line, before `{SIGNATURE_B64}`.
+  - For Example:
+    ```
+    {OPERATION_ID}\n
+    {TITLE}\n
+    {MESSAGE}\n
+    {FORM_DATA}\n
+    {NONCE_B64}\n
+    {XXX_NEW_ATTRIBUTE}\n
+    {SIGNATURE_B64}
+    ```
+- Rules for form fields and templates:
+  - All unsupported form fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
+  - All unsupported templates are treated as [`0` Generic](#0-generic)
