@@ -7,6 +7,7 @@
   - [Known template types](#known-template-types)
   - [Data types](#data-types)
   - [Data fields](#data-fields)
+- [Flags](#flags)
 - [Signature calculation](#signature)
 - [Template details](#template-details)
   - [`0` Generic](#0-generic)
@@ -29,7 +30,8 @@ The format of QR code for offline operations is a high density string composed f
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
 4. `{OPERATION_DATA}` - content of operation data
 5. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
-6. `{SIGNATURE_B64}` - ECDSA signature in Base64 format.
+6. `{FLAGS}` - various flags affecting how operation is processed
+7. `{SIGNATURE_B64}` - ECDSA signature in Base64 format.
 
 Then, the final string for QR code is simple, new-line separated list of attributes:
 
@@ -39,6 +41,7 @@ Then, the final string for QR code is simple, new-line separated list of attribu
 {MESSAGE}\n
 {OPERATION_DATA}\n
 {NONCE_B64}\n
+{FLAGS}\n
 {SIGNATURE_B64}
 ```
 
@@ -49,6 +52,7 @@ Payment
 Please confirm this payment
 A1*A100CZK*ICZ2730300000001165254011*D20180425
 ZVjwW5ZQ5dx3
+M
 MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
 
@@ -134,6 +138,20 @@ This section defines data types available for data fields:
   * `TRate 1EUR = 25,49CZK`
   * **Attribute N**, is a default title, where N is an auto incremented number, starting with 1. For example, if you use two `T` fields in data, then the first in row will have "Attribute 1" and second "Attributer 2" title.
 
+## Flags
+
+`{FLAGS}` attribute is a string of characters, where each character represents one flag. Order of characters in string is not important.
+
+| Flag | Meaning                      |
+|------|:-----------------------------|
+| `M`  | `KEY_SERVER_MASTER_PRIVATE` is used for ECDSA signature calculation. If not used, then personalized `KEY_SERVER_PRIVATE` is used. |
+| `B`  | Operation can be signed with biometric factor |
+
+Examples:
+- `BM` - master server key is used for ECDSA and biometric 2FA signature is allowed
+- `B` - personalized private key is used for ECDSA and biometric 2FA is allowed
+- ` ` (empty string) - personalized private key is used for ECDSA, only knowledge factor is allowed for 2FA
+
 ## Signature
 
 `{SIGNATURE_B64}` is ECDSA signature, where signing key is server's private key and signed data payload is composed as:
@@ -143,7 +161,8 @@ This section defines data types available for data fields:
 {TITLE}\n
 {MESSAGE}\n
 {OPERATION_DATA}\n
-{NONCE_B64}
+{NONCE_B64}\n
+{FLAGS}
 ```
 
 ## Template details
@@ -219,6 +238,7 @@ The data format is designed with forward compatibility in mind. This means that 
     {MESSAGE}\n
     {OPERATION_DATA}\n
     {NONCE_B64}\n
+    {FLAGS}\n
     {XXX_NEW_ATTRIBUTE}\n
     {SIGNATURE_B64}
     ```
