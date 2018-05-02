@@ -2,11 +2,11 @@
 
 - [Introduction](#introduction)
 - [Operation attributes](#operation-attributes)
-- [Form data](#form-data)
+- [Operation data](#operation-data)
   - [Header](#header)
   - [Known template types](#known-template-types)
   - [Data types](#data-types)
-  - [Form fields](#form-fields)
+  - [Data fields](#data-fields)
 - [Signature calculation](#signature)
 - [Template details](#template-details)
   - [`0` Generic](#0-generic)
@@ -27,7 +27,7 @@ The format of QR code for offline operations is a high density string composed f
 1. `{OPERATION_ID}` - operation identifier (UUID like identifier) 
 2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment"
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
-4. `{FORM_DATA}` - content of form data
+4. `{OPERATION_DATA}` - content of operation data
 5. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
 6. `{SIGNATURE_B64}` - ECDSA signature in Base64 format.
 
@@ -37,7 +37,7 @@ Then, the final string for QR code is simple, new-line separated list of attribu
 {OPERATION_ID}\n
 {TITLE}\n
 {MESSAGE}\n
-{FORM_DATA}\n
+{OPERATION_DATA}\n
 {NONCE_B64}\n
 {SIGNATURE_B64}
 ```
@@ -52,11 +52,11 @@ ZVjwW5ZQ5dx3
 MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
 
-## Form data
+## Operation data
 
-Form data is an asterisk separated list of fields, where the first field defines a version of form data and form template. Other fields are additional and contains typically significant attributes, which has to be presented to the user, before the operation is confirmed and signed.
+Operation data is an asterisk separated list of fields, where the first field defines a version of operation data and template. Other fields are additional and contains typically significant attributes, which has to be presented to the user, before the operation is confirmed and signed.
 
-Each form filed has its unique type, defined by first letter. For example, following string contains header `A1` and three additional fields: "Amount", "Account" and "Date":
+Each field has its unique type, defined by first letter. For example, following string contains header `A1` and three additional fields: "Amount", "Account" and "Date":
 ```
 A1*A100CZK*ICZ2730300000001165254011*D20180425
 ```
@@ -65,8 +65,8 @@ A1*A100CZK*ICZ2730300000001165254011*D20180425
 
 Header is composed from two parts:
 * `{VERSION}{TEMPLATE}`, where
-  * `{VERSION}` is an one capital letter defining version of form data. First version is `A`, then `B`, `C`, etc...
-  * `{TEMPLATE}` is a decimal number defining a form template which helps with other fields interpretation. 
+  * `{VERSION}` is an one capital letter defining version of operation data. First version is `A`, then `B`, `C`, etc...
+  * `{TEMPLATE}` is a decimal number defining a template which helps with other fields interpretation. 
 
 Version `A` has following limitations:
   * Templates from `0` up to `99` are supported
@@ -74,7 +74,7 @@ Version `A` has following limitations:
 
 ### Known template types
 
-* `0` - generic form. Each field will be displayed with "default" title.
+* `0` - generic template. Each field will be displayed with "default" title.
 * `1` - payment data
 * `2` - confirm login
 
@@ -82,7 +82,7 @@ Note that templates other than `0` may have an implicit `{TITLE}` and `{MESSAGE}
 
 ### Data types
 
-This section defines data types available for form fields:
+This section defines data types available for data fields:
 
 * `{DECIMAL}` - a decimal number with dot as decimal separator. The Examples:
   * `100.10` - number with a fractional part
@@ -103,7 +103,7 @@ This section defines data types available for form fields:
     should be replaced with just one space character.
 
 
-### Form fields
+### Data fields
 
 * `A{DECIMAL}{CURRENCY}` - **Amount** with currency.
   * `A100CZK`
@@ -132,7 +132,7 @@ This section defines data types available for form fields:
 
 * `T{TEXT}` - **Arbitrary textual** field, displayed as is, without any additional processing.
   * `TRate 1EUR = 25,49CZK`
-  * **Attribute N**, is a default title, where N is an auto incremented number, starting with 1. For example, if you use two `T` fields in form, then the first in row will have "Attribute 1" and second "Attributer 2" title.
+  * **Attribute N**, is a default title, where N is an auto incremented number, starting with 1. For example, if you use two `T` fields in data, then the first in row will have "Attribute 1" and second "Attributer 2" title.
 
 ## Signature
 
@@ -142,7 +142,7 @@ This section defines data types available for form fields:
 {OPERATION_ID}\n
 {TITLE}\n
 {MESSAGE}\n
-{FORM_DATA}\n
+{OPERATION_DATA}\n
 {NONCE_B64}
 ```
 
@@ -150,7 +150,7 @@ This section defines data types available for form fields:
 
 ### `0` Generic 
 
-Generic template has no predefined order of fields. You can use up to 5 fields with any type in the form data. Note that `{TITLE}` and `{MESSAGE}` data attributes are required for this kind of template.
+Generic template has no predefined order of fields. You can use up to 5 fields with any type in the operation data. Note that `{TITLE}` and `{MESSAGE}` data attributes are required for this kind of template.
 
 
 ### `1` Payment
@@ -162,7 +162,7 @@ Generic template has no predefined order of fields. You can use up to 5 fields w
 | Title     | Payment                      |
 | Message   | Please confirm this payment  |
 
-Form fields
+Data fields
 
 | # | Type | Title                        | Required |
 |---|:----:|:-----------------------------|:--------:|
@@ -192,7 +192,7 @@ MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuH
 | Title     | Login request                |
 | Message   | Please confirm login into *internet banking.* |
 
-Form fields for this type of teplate are not specified, so any available fields will be interpreted as for generic template.
+Data fields for this type of teplate are not specified, so any available fields will be interpreted as for generic template.
 
 Example data:
 ```
@@ -217,11 +217,11 @@ The data format is designed with forward compatibility in mind. This means that 
     {OPERATION_ID}\n
     {TITLE}\n
     {MESSAGE}\n
-    {FORM_DATA}\n
+    {OPERATION_DATA}\n
     {NONCE_B64}\n
     {XXX_NEW_ATTRIBUTE}\n
     {SIGNATURE_B64}
     ```
-- Rules for form fields and templates:
-  - All unsupported form fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
+- Rules for data fields and templates:
+  - All unsupported data fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
   - All unsupported templates are treated as [`0` Generic](#0-generic)
