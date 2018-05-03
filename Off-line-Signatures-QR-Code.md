@@ -144,7 +144,7 @@ This section defines data types available for data fields:
 
 | Flag | Meaning                      |
 |------|:-----------------------------|
-| `M`  | `KEY_SERVER_MASTER_PRIVATE` is used for ECDSA signature calculation. If not used, then personalized `KEY_SERVER_PRIVATE` is used. |
+| `M`  | If flag is present, then `KEY_SERVER_MASTER_PRIVATE` was used for ECDSA signature calculation, otherwise personalized `KEY_SERVER_PRIVATE` was applied. |
 | `B`  | Operation can be signed with biometric factor |
 
 Examples:
@@ -243,6 +243,16 @@ The data format is designed with forward compatibility in mind. This means that 
     {FLAGS}\n
     {XXX_NEW_ATTRIBUTE}\n
     {SIGNATURE_B64}
+    ``` 
+    then, the signature will be calculated from following data:
+    ```
+    {OPERATION_ID}\n
+    {TITLE}\n
+    {MESSAGE}\n
+    {OPERATION_DATA}\n
+    {NONCE_B64}\n
+    {FLAGS}\n
+    {XXX_NEW_ATTRIBUTE}
     ```
 - Rules for data fields and templates:
   - All unsupported data fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
