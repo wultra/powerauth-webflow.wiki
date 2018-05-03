@@ -102,7 +102,7 @@ This section defines data types available for data fields:
   * `\n` - newline
   * `\\` - escape for backslash
   * `\*` - escape for asterisk
-  * All control characters are forbidden (e.g. `\t` should not be in the string)
+  * All characters with ASCII code < 32 are forbidden (e.g. `\t` should not be in the string)
   * In the QR code generator, it is recommended to compress spaces. That means that two and more consequent space characters 
     should be replaced with just one space character.
 
