@@ -26,8 +26,14 @@ This chapter describes how operation data is encoded into QR code for the purpos
 The format of QR code for offline operations is a high density string composed from several main operation attributes:
 
 1. `{OPERATION_ID}` - operation identifier (UUID like identifier) 
-2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment"
+2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment". 
+   - ASCII control characters (code < 32) are forbidden
+   - `\n` can be used for newline character
+   - `\\` can be used for backslash 
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
+   - ASCII control characters (code < 32) are forbidden
+   - `\n` can be used for newline character
+   - `\\` can be used for backslash 
 4. `{OPERATION_DATA}` - content of operation data
 5. `{FLAGS}` - various flags affecting how operation is processed
 6. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
