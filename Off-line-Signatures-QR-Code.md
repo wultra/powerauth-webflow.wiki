@@ -23,15 +23,15 @@ This chapter describes how operation data is encoded into QR code for the purpos
 
 ## Operation attributes
 
-The format of QR code for offline operations is a high density string composed from six main operation attributes:
+The format of QR code for offline operations is a high density string composed from several main operation attributes:
 
 1. `{OPERATION_ID}` - operation identifier (UUID like identifier) 
 2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment"
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
 4. `{OPERATION_DATA}` - content of operation data
-5. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
-6. `{FLAGS}` - various flags affecting how operation is processed
-7. `{SIGNATURE_B64}` - ECDSA signature in Base64 format.
+5. `{FLAGS}` - various flags affecting how operation is processed
+6. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
+7. `{SIGNING_KEY_TYPE}{SIGNATURE_B64}` - ECDSA signature in Base64 format. The signature string has an one prefix character, containing an information about signing key type.
 
 Then, the final string for QR code is simple, new-line separated list of attributes:
 
@@ -40,9 +40,9 @@ Then, the final string for QR code is simple, new-line separated list of attribu
 {TITLE}\n
 {MESSAGE}\n
 {OPERATION_DATA}\n
-{NONCE_B64}\n
 {FLAGS}\n
-{SIGNATURE_B64}
+{NONCE_B64}\n
+{SIGNING_KEY_TYPE}{SIGNATURE_B64}
 ```
 
 For example:
@@ -51,9 +51,9 @@ For example:
 Payment
 Please confirm this payment
 A1*A100CZK*ICZ2730300000001165254011*D20180425
-ZVjwW5ZQ5dx3
-M
-MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
+B
+AD8bOO0Df73kNaIGb3Vmpg==
+0MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
 
 ## Operation data
@@ -81,6 +81,11 @@ Version `A` has following limitations:
 * `0` - generic template. Each field will be displayed with "default" title.
 * `1` - payment data
 * `2` - confirm login
+
+If template defines an optional field and this field is not present in operation data, then an empty string can be used. For example, following strings defines various forms of payment:
+- `A1*A100CZK*ICZ2730300000001165254011***` - all optional parameters are empty
+- `A1*A100CZK*ICZ2730300000001165254011` - the same as above, but with omitted asterisks
+- `A1*A100CZK*ICZ2730300000001165254011***Nnote for recipient` - Last note is optional but used, so asterisks must be used to put note field at the right position
 
 Note that templates other than `0` may have an implicit `{TITLE}` and `{MESSAGE}` attributes. For example, it's not required to issue "Payment" and "Please confirm this payment" titles, when the "payment" template is used. In this case, simple empty newline is used for both data attributes. This rule unfortunately goes agains our forward compatibility principle, so it's recommended only for version `A` templates.
 
@@ -144,25 +149,30 @@ This section defines data types available for data fields:
 
 | Flag | Meaning                      |
 |------|:-----------------------------|
-| `M`  | If flag is present, then `KEY_SERVER_MASTER_PRIVATE` was used for ECDSA signature calculation, otherwise personalized `KEY_SERVER_PRIVATE` was applied. |
 | `B`  | Operation can be signed with biometric factor |
 
 Examples:
-- `BM` - master server key is used for ECDSA and biometric 2FA signature is allowed
-- `B` - personalized private key is used for ECDSA and biometric 2FA is allowed
-- ` ` (empty string) - personalized private key is used for ECDSA, only knowledge factor is allowed for 2FA
+- `B` - biometric 2FA is allowed
+- ` ` (empty string) - only knowledge factor is allowed for 2FA
 
 ## Signature
 
-`{SIGNATURE_B64}` is ECDSA signature, where signing key is server's private key and signed data payload is composed as:
+Signature attribute is composed from two separate fields:
+- `{SIGNING_KEY_TYPE}` is one character defining which key was used for signature calculation. Available options are:
+   - `0` - `KEY_SERVER_MASTER_PRIVATE` was used for ECDSA signature calculation
+   - `1` - `KEY_SERVER_PRIVATE` personalized key was used for ECDSA signature calculation
+- `{SIGNATURE_B64}` is ECDSA signature calculated with selected private key.
+
+Then the signed data payload is composed as:
 
 ```
 {OPERATION_ID}\n
 {TITLE}\n
 {MESSAGE}\n
 {OPERATION_DATA}\n
+{FLAGS}\n
 {NONCE_B64}\n
-{FLAGS}
+{SIGNING_KEY_TYPE}
 ```
 
 ## Template details
@@ -197,8 +207,8 @@ Example data:
 Domestic payment
 
 A1*A100CZK*ICZ2730300000001165254011*R/VS123456/SS/KS*D20180425
-ZVjwW5ZQ5dx3
-B
+
+AD8bOO0Df73kNaIGb3Vmpg==
 MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
 
@@ -220,9 +230,9 @@ Example data:
 
 
 A2
-ZVjwW5ZQ5dx3
-MB
-MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
+B
+AD8bOO0Df73kNaIGb3Vmpg==
+0MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuHuTTYexdmHFjUUIJW=
 ```
 
 ## Forward compatibility
@@ -230,19 +240,19 @@ MEYCIQDby1Uq+MaxiAAGzKmE/McHzNOUrvAP2qqGBvSgcdtyjgIhAMo1sgqNa1pPZTFBhhKvCKFLGDuH
 The data format is designed with forward compatibility in mind. This means that QR codes issued in newer data format can be processed in older data parsers. This is possible due to following contract rules:
 
 - Rules for operation attributes:
-  - `{SIGNATURE_B64}` is always last attribute in the string and ECDSA signature is always calculated 
-     for all attributes listed before the signature attribute.
-  - If a new operation attribute needs to be added, then it has to be inserted as a new line, before `{SIGNATURE_B64}`.
+  - `{NONCE_B64}`, `{SIGNING_KEY_TYPE}`, `{SIGNATURE_B64}` are always last attributes in the string and 
+    ECDSA signature is always calculated for all attributes listed before the signature attribute.
+  - If a new operation attribute needs to be added, then it has to be inserted as a new line, before `{NONCE_B64}`.
   - For Example:
     ```
     {OPERATION_ID}\n
     {TITLE}\n
     {MESSAGE}\n
     {OPERATION_DATA}\n
-    {NONCE_B64}\n
     {FLAGS}\n
     {XXX_NEW_ATTRIBUTE}\n
-    {SIGNATURE_B64}
+    {NONCE_B64}\n
+    {SIGNING_KEY_TYPE}{SIGNATURE_B64}
     ``` 
     then, the signature will be calculated from following data:
     ```
@@ -250,9 +260,10 @@ The data format is designed with forward compatibility in mind. This means that 
     {TITLE}\n
     {MESSAGE}\n
     {OPERATION_DATA}\n
-    {NONCE_B64}\n
     {FLAGS}\n
-    {XXX_NEW_ATTRIBUTE}
+    {XXX_NEW_ATTRIBUTE}\n
+    {NONCE_B64}\n
+    {SIGNING_KEY_TYPE}
     ```
 - Rules for data fields and templates:
   - All unsupported data fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
