@@ -124,6 +124,10 @@ This section defines data types available for data fields:
   * `ICZ2730300000001165254011,AIRACZPP`
   * **"Account"** is a default title, when template is not recognized.
 
+* `Q{TEXT}` - **Counter account** in arbitrary format:
+  * `Q1165254011/3030` - an example for czech account
+  * **"Account"** is a default title, when template is not recognized.
+
 * `D{DATE}` - **date field** in `YYYYMMDD` format. For example:
   * `D20180425`
   * **"Date"** is a default title
@@ -194,12 +198,12 @@ Generic template has no predefined order of fields. You can use up to 5 fields w
 Data fields
 
 | # | Type | Title                        | Required |
-|---|:----:|:-----------------------------|:--------:|
-| 1 | A    | Amount                       | yes      |
-| 2 | I    | Counter account              | yes      |
-| 3 | R    | Payment Reference (or parsed symbols in CZ) | |
-| 4 | D    | Due date                     |          |
-| 5 | N    | Note                         |          |
+|---|:------:|:-----------------------------|:--------:|
+| 1 | A      | Amount                       | yes      |
+| 2 | I or Q | Counter account              | yes      |
+| 3 | R      | Payment Reference (or parsed symbols in CZ) | |
+| 4 | D      | Due date                     |          |
+| 5 | N      | Note                         |          |
 
 Example data:
 ```
