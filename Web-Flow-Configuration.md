@@ -199,4 +199,4 @@ VALUES ('democlient', 'changeme', 'profile', 'authorization_code', '{}', 'true')
 
 Authentication methods and next step definitions need to be configured during Web Flow deployment.
 
-See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for details.
+See chapter [Configuring Next Step Definitions](./Configuring-Next-Step-Definitions) for details.

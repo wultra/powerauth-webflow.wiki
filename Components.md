@@ -24,7 +24,7 @@ Web Flow Server is the central point which handles the authentication process.
 
 Web Flow Server consists of following parts:
 - **Frontend application** - a web application the user interacts with during the authentication.
-  - This application is written in ReactJS and it communicates with the backend using [[REST API|https://github.com/lime-company/powerauth-webflow/wiki/Web-Flow-REST-API-Reference]] and [[Web Sockets|https://github.com/lime-company/powerauth-webflow/wiki/Web-Socket-Communication-Protocol]].
+  - This application is written in ReactJS and it communicates with the backend using [REST API](https://github.com/lime-company/powerauth-webflow/wiki/Web-Flow-REST-API-Reference) and [Web Sockets](https://github.com/lime-company/powerauth-webflow/wiki/Web-Socket-Communication-Protocol).
 - **Backend services** - REST services which respond to requests from the frontend application and communicate with other components.
   - The logic of resolving next step in the operation is handled by the Next Step server, so the Web Flow Backend offloads all such decisions to the Next Step server. Handling of operation updates is done by Next Step, too.
   - Data Adapter is used to retrieve data from remote backends such as information about the user as well as trigger actions such as sending the authorization SMS with OTP.
@@ -61,22 +61,22 @@ Data Adapter handles following use cases:
 
 Mobile Token is a mobile application (iOS or Android) which is deployed to the user device. Mobile token handles authorization for the PowerAuth mobile token authorization step. Mobile token displays the pending operations which need to be authorized by the user. These are operations which are currently in the `POWERAUTH_TOKEN` step and are waiting to be the confirmed or rejected by the user.
 
-For more information see [[the MToken project|https://github.com/lime-company/mtoken-ios/wiki]].
+For more information see [the PowerAuth Mobile Token project](https://github.com/lime-company/mtoken-ios/wiki).
 
 ## PowerAuth Server
 
 PowerAuth Server is used as a backend in authorization steps which require signature verification, token verification or access to the secure vault. These services are required by the Mobile Token application. PowerAuth Server is deployed in internal network and does not have a public facing API, for this reason all requests to PowerAuth Server are handled by Web Flow Server.
 
-For more information see [[the PowerAuth Server project|https://github.com/lime-company/powerauth-server/wiki]].
+For more information see [the PowerAuth Server project](https://github.com/lime-company/powerauth-server/wiki).
 
 ## PowerAuth Push Server
 
 PowerAuth Push Server is used as a backend in authorization steps which require sending of push messages to user mobile devices (iOS or Android). These services are required by the Mobile Token application. PowerAuth Server is deployed in internal network and does not have a public facing API, for this reason all requests to PowerAuth Server are handled by Web Flow Server.
 
-For more information see [[the PowerAuth Push Server project|https://github.com/lime-company/powerauth-push-server/wiki]].
+For more information see [the PowerAuth Push Server project](https://github.com/lime-company/powerauth-push-server/wiki).
 
 ## PowerAuth Admin
 
 PowerAuth Admin is used to administer PowerAuth Server. It is used to configure applications and application versions for PowerAuth server during deployment of Web Flow. PowerAuth Admin is also used for managing activations and for review of PowerAuth signatures.
 
-For more information see [[the PowerAuth Admin project|https://github.com/lime-company/powerauth-admin/wiki]].
+For more information see [the PowerAuth Admin project](https://github.com/lime-company/powerauth-admin/wiki).
