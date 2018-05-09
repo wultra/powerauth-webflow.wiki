@@ -1,4 +1,7 @@
-# Web Flow Components
+---
+layout: page
+title: Web Flow Components
+---
 
 Web Flow consists of following compoments:
 - [Web Flow Server](#web-flow-server)
@@ -20,9 +23,9 @@ We will refer to the "authentication and authorization process" as "authenticati
 Web Flow Server is the central point which handles the authentication process.
 
 Web Flow Server consists of following parts:
-- **Frontend application** - a web application the user interacts with during the authentication. 
+- **Frontend application** - a web application the user interacts with during the authentication.
   - This application is written in ReactJS and it communicates with the backend using [[REST API|https://github.com/lime-company/powerauth-webflow/wiki/Web-Flow-REST-API-Reference]] and [[Web Sockets|https://github.com/lime-company/powerauth-webflow/wiki/Web-Socket-Communication-Protocol]].
-- **Backend services** - REST services which respond to requests from the frontend application and communicate with other components. 
+- **Backend services** - REST services which respond to requests from the frontend application and communicate with other components.
   - The logic of resolving next step in the operation is handled by the Next Step server, so the Web Flow Backend offloads all such decisions to the Next Step server. Handling of operation updates is done by Next Step, too.
   - Data Adapter is used to retrieve data from remote backends such as information about the user as well as trigger actions such as sending the authorization SMS with OTP.
   - Mobile Token interacts with Web Flow backend services to obtain information about current operation (retrieved from Next Step Server), signature verification (processed through PowerAuth Server) and push message delivery (requests sent to PowerAuth Push Server).

@@ -1,4 +1,9 @@
-When creating an operation, you can customize the operation form data. This customization has an effect on how the operation form data is displayed during the operation review step. 
+---
+layout: page
+title: Customizing Operation Form Data
+---
+
+When creating an operation, you can customize the operation form data. This customization has an effect on how the operation form data is displayed during the operation review step.
 
 The customization should be done by the client which initiates the operation before the authentication process is initiated.
 
@@ -15,11 +20,11 @@ Following attributes are required to be specified for each operation:
 
 Following structured custom form data attributes are available:
 - `AMOUNT` - amount with currency
-- `NOTE` - free text 
+- `NOTE` - free text
 - `BANK_ACCOUNT_CHOICE` - choice of a bank account
 - `KEY_VALUE` - generic key-value field
 
-## Value Formatting 
+## Value Formatting
 
 Following form data attributes support value formatting:
 - `AMOUNT`
@@ -39,14 +44,14 @@ The value is formatted based on specified format type. The following format type
 Form data labels are specified using localization key, such as "operation.title". This key is localized using resources. See chapter [[Customizing Web Flow Appearance|https://github.com/lime-company/powerauth-webflow-customization/wiki/Customizing-Web-Flow-Appearance]] for details about updating resources.
 
 Form data value localization for custom attributes:
-- Form data values are localized in case they use the `LOCALIZED_TEXT` value format type. 
+- Form data values are localized in case they use the `LOCALIZED_TEXT` value format type.
 - Currency in `AMOUNT` form data type is localized using message resource: `currency.[currency].name`.
 
 Other form data values are not localized and are displayed as received.
 
 ## Resource Translation
 
-Resource translation is process of inserting other form data values into existing values. 
+Resource translation is process of inserting other form data values into existing values.
 
 Example:
 ```
@@ -96,5 +101,3 @@ formData.getConfig().add(bankAccountConfig);
 final ObjectResponse<CreateOperationResponse> payment = client.createOperation("authorize_payment", data, formData, null);
 session.setAttribute("operationId", payment.getResponseObject().getOperationId());
 ```
-
-

@@ -1,3 +1,8 @@
+---
+layout: page
+title: Configuring NextStep Definitions
+---
+
 During Web Flow deployment authentication methods and next step definitions need to be customized. The customization is currently done using SQL.
 
 ## Configuration of authentication methods
@@ -7,7 +12,7 @@ Following authentication methods are available:
 - `USER_ID_ASSIGN` - resolution of user identity without requiring the user to sign in
 - `USERNAME_PASSWORD_AUTH` - user signs in using form based authentication by supplying username and password credentials
 - `POWERAUTH_TOKEN` - user authorizes the operation using PowerAuth mobile token
-- `SMS_KEY` - user authorizes the operation using SMS message with OTP 
+- `SMS_KEY` - user authorizes the operation using SMS message with OTP
 
 The following parameters can be configured:
 - `auth_method` - authentication method name
@@ -60,7 +65,7 @@ Following steps are required for next step definition:
 The next step mapping has following inputs:
 - `operation_name` - name of the operation differenciating operations (`login`, `authorize_payment`, etc.)
 - `operation_type` - type of the operation
-  - `CREATE` - new operation 
+  - `CREATE` - new operation
   - `UPDATE` - existing operation
 - `request_auth_method` - current authentication method
 - `request_auth_step_result` - result of current authentication step

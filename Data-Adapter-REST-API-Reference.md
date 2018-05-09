@@ -1,4 +1,9 @@
-PowerAuth 2.0 Web Auth Server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
+---
+layout: page
+title: Data Adapter RESTful API Reference
+---
+
+PowerAuth Web Flow server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
 
 Following topics are covered in this chapter:
 - [[Status codes and error handling|Data-Adapter-REST-API-Reference#status-codes-and-error-handling]]
@@ -18,7 +23,7 @@ http[s]://[host]:[port]/powerauth-data-adapter/swagger-ui.html
 
 ## Status codes and error handling
 
-PowerAuth 2.0 compliant Data Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
+PowerAuth compliant Data Adapter uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down).
 
 All error responses that are produced by the Data Adapter should have following body:
 

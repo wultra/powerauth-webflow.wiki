@@ -1,3 +1,8 @@
+---
+layout: page
+title: Installation Manual for Tomcat
+---
+
 ## Purpose of this document
 
 This manual describes the installation of Web Flow including setting up the environment. The manual assumes installation on a Linux system, however installation on other OSes contains similar steps.

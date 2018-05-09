@@ -1,3 +1,8 @@
+---
+layout: page
+title: Off-line Signature QR Code
+---
+
 ## Table of contents
 
 - [Introduction](#introduction)
@@ -25,15 +30,15 @@ This chapter describes how operation data is encoded into QR code for the purpos
 
 The format of QR code for offline operations is a high density string composed from several main operation attributes:
 
-1. `{OPERATION_ID}` - operation identifier (UUID like identifier) 
-2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment". 
+1. `{OPERATION_ID}` - operation identifier (UUID like identifier)
+2. `{TITLE}` - title for operation, in UTF8 format. For example: "Payment".
    - ASCII control characters (code < 32) are forbidden
    - `\n` can be used for newline character
-   - `\\` can be used for backslash 
+   - `\\` can be used for backslash
 3. `{MESSAGE}` - message associated with operation, in UTF8 format. For example: "Please confirm this playment"
    - ASCII control characters (code < 32) are forbidden
    - `\n` can be used for newline character
-   - `\\` can be used for backslash 
+   - `\\` can be used for backslash
 4. `{OPERATION_DATA}` - content of operation data
 5. `{FLAGS}` - various flags affecting how operation is processed
 6. `{NONCE_B64}` - nonce, 16 random bytes in Base64 format. Required for pure offline signature.
@@ -76,7 +81,7 @@ A1*A100CZK*ICZ2730300000001165254011*D20180425
 Header is composed from two parts:
 * `{VERSION}{TEMPLATE}`, where
   * `{VERSION}` is an one capital letter defining version of operation data. First version is `A`, then `B`, `C`, etc...
-  * `{TEMPLATE}` is a decimal number defining a template which helps with other fields interpretation. 
+  * `{TEMPLATE}` is a decimal number defining a template which helps with other fields interpretation.
 
 Version `A` has following limitations:
   * Templates from `0` up to `99` are supported
@@ -102,19 +107,19 @@ This section defines data types available for data fields:
 * `{DECIMAL}` - a decimal number with dot as decimal separator. The Examples:
   * `100.10` - number with a fractional part
   * `1492` - number without a fractional part
-  
+
 * `{CURRENCY}` - Currency code from [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
 
 * `{IBAN}` - Fully qualified IBAN with optional, comma separated BIC. For example:
   * `CZ2730300000001165254011` - IBAN without BIC code
   * `CZ2730300000001165254011,AIRACZPP` - IBAN with BIC code
-  
+
 * `{TEXT}` - UTF-8 encoded text with few escaped characters:
   * `\n` - newline
   * `\\` - escape for backslash
   * `\*` - escape for asterisk
   * All characters with ASCII code < 32 are forbidden (e.g. `\t` should not be in the string)
-  * In the QR code generator, it is recommended to compress spaces. That means that two and more consequent space characters 
+  * In the QR code generator, it is recommended to compress spaces. That means that two and more consequent space characters
     should be replaced with just one space character.
 
 
@@ -138,8 +143,8 @@ This section defines data types available for data fields:
   * `D20180425`
   * **"Date"** is a default title
 
-* `R{TEXT}` - **Operation's reference**. This field contains a general reference associated with the operation. 
-  For example, for payment it can be a payment reference or in case of czech domestic payment, for trasmission of 
+* `R{TEXT}` - **Operation's reference**. This field contains a general reference associated with the operation.
+  For example, for payment it can be a payment reference or in case of czech domestic payment, for trasmission of
   symbols asscociated with payment:
   * `RID3343432434` - some payment reference
   * `R/VS123456/SS345/KS` - Czech specific, defines: VS=123456, SS=345, KS=empty
@@ -187,7 +192,7 @@ Then the signed data payload is composed as:
 
 ## Template details
 
-### `0` Generic 
+### `0` Generic
 
 Generic template has no predefined order of fields. You can use up to 5 fields with any type in the operation data. Note that `{TITLE}` and `{MESSAGE}` data attributes are required for this kind of template.
 
@@ -223,7 +228,7 @@ AD8bOO0Df73kNaIGb3Vmpg==
 ```
 
 
-### `2` Login request 
+### `2` Login request
 
 *Available since version `A`*
 
@@ -250,7 +255,7 @@ AD8bOO0Df73kNaIGb3Vmpg==
 The data format is designed with forward compatibility in mind. This means that QR codes issued in newer data format can be processed in older data parsers. This is possible due to following contract rules:
 
 - Rules for operation attributes:
-  - `{NONCE_B64}`, `{SIGNING_KEY_TYPE}`, `{SIGNATURE_B64}` are always last attributes in the string and 
+  - `{NONCE_B64}`, `{SIGNING_KEY_TYPE}`, `{SIGNATURE_B64}` are always last attributes in the string and
     ECDSA signature is always calculated for all attributes listed before the signature attribute.
   - If a new operation attribute needs to be added, then it has to be inserted as a new line, before `{NONCE_B64}`.
   - For Example:
@@ -263,7 +268,7 @@ The data format is designed with forward compatibility in mind. This means that 
     {XXX_NEW_ATTRIBUTE}\n
     {NONCE_B64}\n
     {SIGNING_KEY_TYPE}{SIGNATURE_B64}
-    ``` 
+    ```
     then, the signature will be calculated from following data:
     ```
     {OPERATION_ID}\n

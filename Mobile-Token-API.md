@@ -1,3 +1,8 @@
+---
+layout: page
+title: Mobile Token API
+---
+
 Mobile token API provides access to operations.
 
 The generated REST API documentation in deployed Web Flow:
@@ -52,7 +57,7 @@ Get the list with all operations that are pending confirmation.
 {}
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -135,7 +140,7 @@ Confirms an operation with given ID and data. This endpoint requires a signature
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -176,7 +181,7 @@ Reject an operation with given ID, with a provided reason.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`

@@ -1,6 +1,7 @@
-
-
-## Instructions for migration from version 0.18.0 to 0.19.0
+---
+layout: page
+title: Migration from 0.18.0 to 0.19.0
+---
 
 ### Operation form data change
 
@@ -72,7 +73,7 @@ New 'greeting' and 'summary' attributes:
 
 ### CSS resources change
 
-Previously there was one main CSS file used in Web Flow: 
+Previously there was one main CSS file used in Web Flow:
 * `main.css` - used for all CSS styles, updated using the [[customization|https://github.com/lime-company/powerauth-webflow-customization]] project
 
 We split this file into two CSS files in order to make CSS customization easier:

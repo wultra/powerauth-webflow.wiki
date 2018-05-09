@@ -1,3 +1,8 @@
+---
+layout: page
+title: Data Adapter
+---
+
 Data Adapter integrates Web Flow with other backends required for the authentication process.
 
 You can obtain the war file which can be deployed to a Java EE container in [[releases|https://github.com/lime-company/powerauth-webflow/releases]].
@@ -14,4 +19,3 @@ Following functionality needs to be customized during Web Flow deployment by imp
 - form data change notification
 - operation status change notification
 - send authorization SMS with OTP
-

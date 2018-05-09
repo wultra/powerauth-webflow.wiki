@@ -1,4 +1,7 @@
-## Instructions for migration from version 0.19.0 to 0.20.0
+---
+layout: page
+title: Migration from 0.19.0 to 0.20.0
+---
 
 ### Generalized method for decorating form data in Data Adapter
 
@@ -78,5 +81,3 @@ Example:
 ```java
 formData.addHeading("operation.heading", "Something important", ValueFormatType.TEXT);
 ```
-
-

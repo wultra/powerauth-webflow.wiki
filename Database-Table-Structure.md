@@ -1,4 +1,7 @@
-## Introduction
+---
+layout: page
+title: Database Table Structure
+---
 
 Web Flow requires a database to store data. It is tested with MySQL and Oracle, but should be easily adapted to any other SQL database which supports JDBC.
 
@@ -50,4 +53,3 @@ Web Flow can coexist with PowerAuth in the same database schema or it can use a 
 ### Database Tables for the Web Flow Server
 
 * **wf_operation_session** - the table stores mapping of operations to HTTP sessions.
-

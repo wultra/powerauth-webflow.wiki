@@ -1,4 +1,9 @@
-Web Flow serves a role of an [[OAuth 2.0 provider|http://projects.spring.io/spring-security-oauth/docs/oauth2.html]]. 
+---
+layout: page
+title: OAuth 2.0 Integration
+---
+
+Web Flow serves a role of an [[OAuth 2.0 provider|http://projects.spring.io/spring-security-oauth/docs/oauth2.html]].
 
 The OAuth 2.0 standard defines following components:
 - `OAuth 2.0 Authorization Server` - a server providing authorization services

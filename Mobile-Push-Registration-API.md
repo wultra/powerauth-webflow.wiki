@@ -1,3 +1,8 @@
+---
+layout: page
+title: Mobile Push Registration API
+---
+
 In order to register mobile device to the push notifications, following endpoints are published.
 
 ## Endpoints
@@ -32,7 +37,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`

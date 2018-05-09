@@ -1,3 +1,8 @@
+---
+layout: page
+title: Used Push Message Extras
+---
+
 During the mToken authentication and authorization, PowerAuth WebFlow may send following push messages to the mToken app:
 
 - `messageType` - message type, one of the following values:

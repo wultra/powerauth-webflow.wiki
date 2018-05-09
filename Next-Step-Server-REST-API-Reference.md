@@ -1,4 +1,9 @@
-PowerAuth 2.0 Web Flow Server communicates with the Next Step Server via a REST API to resolve the next step in the authentication process. This chapter defines the REST API implemented by Next Step Server and consumed by the Web Flow Server during authentication. The REST API can be also used by other components.
+---
+layout: page
+title: NextStep Server RESTful API Reference
+---
+
+PowerAuth Web Flow communicates with the Next Step Server via a REST API to resolve the next step in the authentication process. This chapter defines the REST API implemented by Next Step Server and consumed by the Web Flow Server during authentication. The REST API can be also used by other components.
 
 The Next Step API can list available authentication methods and enable/disable authentication methods per user. Authentication method configuration can be updated - for instance the activation ID of registered user device is set for the Mobile Token authentication method.
 
@@ -113,7 +118,7 @@ Lists all authentication methods supported by the server.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -187,7 +192,7 @@ Lists all authentication methods enabled for given user.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -289,7 +294,7 @@ For other authentication methods use the following configuration:
         "config": null
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -377,7 +382,7 @@ Disables an authentication method for given user and lists all authentication me
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -504,21 +509,21 @@ The **static part of formData** contains data related to the operation known whe
 ```
 
 The usage of static formData:
-* **title** - displayed as title on the page with operation details 
+* **title** - displayed as title on the page with operation details
   * field is required
   * id is the localization key
   * value is the localized text displayed on the page
-* **message** - displayed as message on the page with operation details 
+* **message** - displayed as message on the page with operation details
   * field is required
   * id is the localization key
   * value is the localized text displayed on the page
 * **config** - configures individual form fields (e.g. default values, enabled/disabled state, etc.)
   * field is required, however the config list can be empty
-* **parameters** - operation parameters which are displayed on the page with operation details 
+* **parameters** - operation parameters which are displayed on the page with operation details
   * field is required, however the parameter list can be empty
 
 Following parameter types are available:
-* **AMOUNT** - contains information about amount in this operation including currency 
+* **AMOUNT** - contains information about amount in this operation including currency
   * field is optional
   * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
@@ -527,7 +532,7 @@ Following parameter types are available:
   * amount is displayed next to the label
   * currency is displayed next to the amount
   * currencyId is used internally for localization
-* **NOTE** - contains text message related to the operation 
+* **NOTE** - contains text message related to the operation
   * field is optional
   * id is used both for field identification as well as the localization key  
   * label is the displayed localized text
@@ -537,7 +542,7 @@ Following parameter types are available:
 * **KEY_VALUE**
   * field is optional
   * id is used both for field identification as well as the localization key  
-  * label is the displayed localized text 
+  * label is the displayed localized text
   * valueFormatType specifies the format type
   * formattedValue is the formatted value based on format type
   * value is the text displayed next to the label
@@ -766,7 +771,7 @@ Creates an operation in Next Step server.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -875,7 +880,7 @@ Updates an operation in Next Step server.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -934,7 +939,7 @@ Retrieves detail of an operation in the Next Step server.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -1046,7 +1051,7 @@ Lists pending operation for given user and authentication method.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -1242,7 +1247,7 @@ Updates operation formData for given operation. Only the userInput part of formD
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -1283,7 +1288,7 @@ Sets chosen authentication method for current operation step.
 }
 ```
 
-#### Response 
+#### Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`

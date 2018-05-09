@@ -1,12 +1,17 @@
-Web Flow Server is the main component which serves as an OAuth 2.0 provider.
+---
+layout: page
+title: PowerAuth Web Flow
+---
+
+Web Flow is the main component which serves as an OAuth 2.0 provider.
 
 You can obtain the war file which can be deployed to a Java EE container in [[releases|https://github.com/lime-company/powerauth-webflow/releases]].
 
-The configuration of Web Flow Server is described in [[Web Flow Configuration|Web-Flow-Configuration]].
+The configuration of Web Flow is described in [[Web Flow Configuration|Web-Flow-Configuration]].
 
-## Web Flow Server functionality
+## Web Flow Functionality
 
-Web Flow Server implements following functionality:
+Web Flow implements following functionality:
 - frontend application the user interacts with during the authentication process
 - backend REST services the frontend communicates with to handle user input and operation workflow
 - OAuth 2.0 provider which authenticates user HTTP session in case of successful authentication
@@ -21,5 +26,3 @@ Web Flow Server implements following functionality:
 - Web Socket communication with frontend for immediate response in Mobile Token authentication
 - tracking of operations within HTTP session to handle concurrent operations
 - preparation of operation form data (value formatting, resource localization, resource translation)
-
-

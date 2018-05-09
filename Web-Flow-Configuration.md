@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Web Flow Configuration
+---
+
 This chapter describes configuration of Web Flow.
 
 See the [[installation guide|Web-Flow-Installation-Manual#update-application-configurations]] for instructions how to update the configuration properties.
@@ -195,4 +200,3 @@ VALUES ('democlient', 'changeme', 'profile', 'authorization_code', '{}', 'true')
 Authentication methods and next step definitions need to be configured during Web Flow deployment.
 
 See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for details.
-

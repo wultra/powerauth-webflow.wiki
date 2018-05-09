@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Web Flow Architecture
+---
+
 Web Flow architecture diagram:
 
 ![Web Flow Architecture](https://raw.githubusercontent.com/wiki/lime-company/lime-security-powerauth-webauth/img/Web_Flow_Architecture.png)
@@ -11,5 +16,4 @@ The Web Flow application consists of following components:
 * **Mobile Token** - mobile application deployed on user device (iOS or Android), the user interacts with this application during the PowerAuth mobile token authorization step
 * **PowerAuth Server** - an internally deployed application which serves as a backend providing security services for Web Flow (activation management, signature verification, token verification, etc.)
 * **PowerAuth Push Server** - an internally deployed application which handles push message notifications to mobile clients (iOS or Android) for authorization of operations on user mobile devices
-* **PowerAuth Admin** - an internally deployed application which is used to administer PowerAuth server 
-
+* **PowerAuth Admin** - an internally deployed application which is used to administer PowerAuth server

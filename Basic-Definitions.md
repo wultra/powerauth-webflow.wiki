@@ -1,3 +1,8 @@
+---
+layout: page
+title: Basic Definitions
+---
+
 This chapter describes basic definitions of terminology used during the Web Flow authentication and authorization process.
 
 The terminology described below is used widely in documentation, Web Flow database model and Web Flow source code. Understanding of most of these terms is required when deploying Web Flow.
@@ -6,7 +11,7 @@ The terminology described below is used widely in documentation, Web Flow databa
 
 ### Authentication
 
-Authentication is the process of verifying the identity of a user. 
+Authentication is the process of verifying the identity of a user.
 
 Web Flow authentication step identifies the user and stores the user identity.
 
@@ -48,7 +53,7 @@ We also refer to this process as **authentication flow**, hence the name **Web F
 
 ### Operation
 
-A new operation is created with every authentication process in Web Flow. The operation is mapped 1:1 to the OAuth 2.0 dance. 
+A new operation is created with every authentication process in Web Flow. The operation is mapped 1:1 to the OAuth 2.0 dance.
 
 There are two possible outcomes of an operation:
 - **Operation succeeds** - the HTTP session becomes authenticated and the user is redirected
@@ -193,7 +198,7 @@ The HTTP session is used in Web Flow in following ways:
 
 ### Web Flow operation to session mapping
 
-Each operation has a related HTTP session which is stored in database table `wf_operation_session` which maps operations to HTTP sessions. The reason for this mapping is to prevent concurrent execution of operations within same HTTP session. 
+Each operation has a related HTTP session which is stored in database table `wf_operation_session` which maps operations to HTTP sessions. The reason for this mapping is to prevent concurrent execution of operations within same HTTP session.
 
 The main impact of verifying presence of operations within HTTP session is that a new operation cancels previous operation started within same HTTP session.
 
