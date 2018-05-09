@@ -41,12 +41,12 @@
 **Technical Notes**
 
 - [[Off-line Signatures QR Code|Off-line Signatures QR Code]]
+- [[Web Socket Communication Protocol|Web-Socket-Communication-Protocol]]
+- [[Used Push Message Extras|Used-Push-Message-Extras]]
 
 **Development**
 
 - [[Compilation, Packaging and Deployment|Compilation,-Packaging-and-Deployment]]
-- [[Web Socket Communication Protocol|Web-Socket-Communication-Protocol]]
-- [[Used Push Message Extras|Used-Push-Message-Extras]]
 
 **Releases**
 
