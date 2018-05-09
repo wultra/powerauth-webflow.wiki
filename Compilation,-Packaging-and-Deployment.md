@@ -53,7 +53,7 @@ There are following Maven profiles defined:
 
 Path to the pom.xml file:
 
-`lime-security-powerauth-webflow/powerauth-webflow/pom.xml`
+`powerauth-webflow/powerauth-webflow/pom.xml`
 
 ## Development
 

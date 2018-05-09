@@ -5,9 +5,9 @@ title: PowerAuth Web Flow Architecture
 
 Web Flow architecture diagram:
 
-![Web Flow Architecture](https://raw.githubusercontent.com/wiki/lime-company/lime-security-powerauth-webauth/img/Web_Flow_Architecture.png)
+![Web Flow Architecture](https://raw.githubusercontent.com/wiki/lime-company/powerauth-webflow/img/Web_Flow_Architecture.png)
 
-[Web Flow Architecture diagram in higher resolution](https://raw.githubusercontent.com/wiki/lime-company/lime-security-powerauth-webauth/img/Web_Flow_Architecture.png)
+[Web Flow Architecture diagram in higher resolution](https://raw.githubusercontent.com/wiki/lime-company/powerauth-webflow/img/Web_Flow_Architecture.png)
 
 The Web Flow application consists of following components:
 * **PowerAuth Web Flow** - a public internet facing web application which provides authentication and authorization services to secure target web application, the user interacts with this application using web browser
