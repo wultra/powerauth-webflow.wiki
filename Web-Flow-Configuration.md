@@ -5,7 +5,7 @@ title: PowerAuth Web Flow Configuration
 
 This chapter describes configuration of Web Flow.
 
-See the [[installation guide|Web-Flow-Installation-Manual#update-application-configurations]] for instructions how to update the configuration properties.
+See the [installation guide](./Web-Flow-Installation-Manual#update-application-configurations) for instructions how to update the configuration properties.
 
 ## Web Flow Server
 

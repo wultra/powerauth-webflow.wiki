@@ -69,7 +69,7 @@ The operation may fail due to different reasons, such as:
 
 ### Operation ID
 
-Each operation is identified by a unique operation ID in [[UUID format|https://en.wikipedia.org/wiki/Universally_unique_identifier]]. The operation ID is used during the authentication process to access status of the operation and update the operation in Next Step Server.
+Each operation is identified by a unique operation ID in [UUID format](https://en.wikipedia.org/wiki/Universally_unique_identifier). The operation ID is used during the authentication process to access status of the operation and update the operation in Next Step Server.
 
 ### Operation name
 
@@ -116,7 +116,7 @@ _For example a payment operation contains following data (as string value):_
 
 ### Operation form data
 
-Structured data which is used when displaying operation details. The structure of form data is documented [[in Next Step documentation|Next-Step-Server-REST-API-Reference#operation-formdata]].
+Structured data which is used when displaying operation details. The structure of form data is documented [in Next Step documentation](./Next-Step-Server-REST-API-Reference.html#operation-formdata).
 
 _For example a payment operation contains following form data:_
 
@@ -136,7 +136,7 @@ A structured type of form field in operation form data:
 - `BANK_ACCOUNT_CHOICE`
 - `KEY_VALUE`
 
-See [[Next Step documentation|Next-Step-Server-REST-API-Reference#operation-formdata]].
+See [Next Step documentation](./Next-Step-Server-REST-API-Reference.html#operation-formdata).
 
 ### Operation history
 
@@ -150,7 +150,7 @@ Operation review is a special authentication step which handles review of operat
 
 Each step has an associated authentication method which performs either authentication or authorization during the operation.
 
-See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for more details.
+See chapter [Configuring Next Step Definitions](./Configuring-Next-Step-Definitions) for more details.
 
 ### Authentication method choice
 
@@ -168,7 +168,7 @@ Each operation consists of multiple steps. The next step of the operation is dec
 
 Before starting Next Step Server the next step definition has to be defined for all operation names. All steps are defined in database table `ns_step_definition`.
 
-See chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]] for more details.
+See chapter [Configuring Next Step Definitions](./Configuring-Next-Step-Definitions) for more details.
 
 ### Next step user preferences
 

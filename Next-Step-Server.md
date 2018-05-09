@@ -5,11 +5,11 @@ title: NextStep Server
 
 Next Step Server resolves the Next Step of the authentication process.
 
-You can obtain the war file which can be deployed to a Java EE container in [[releases|https://github.com/lime-company/powerauth-webflow/releases]].
+You can obtain the war file which can be deployed to a Java EE container in [releases](https://github.com/lime-company/powerauth-webflow/releases).
 
-The configuration of Next Step Server is described in [[Web Flow Configuration|Web-Flow-Configuration]].
+The configuration of Next Step Server is described in [Web Flow Configuration](./Web-Flow-Configuration).
 
-Next step definitions need to be configured before deploying Next Step Server, see chapter [[Configuring Next Step Definitions|Configuring-Next-Step-Definitions]].
+Next step definitions need to be configured before deploying Next Step Server, see chapter [Configuring Next Step Definitions](./Configuring-Next-Step-Definitions).
 
 ## Next Step Server functionality
 
@@ -19,7 +19,7 @@ Next Step Server implements following functionality:
   - making decision about the next step of an operation given loaded step definitions, operation name, operation type, operation status and step authentication result
 - management of authentication methods
   - listing available authentication methods both general and user-specific
-  - enabling/disabling authentication methods per user including their configuration (configuration is required for the [[Mobile Token|Mobile-Token-Configuration]])
+  - enabling/disabling authentication methods per user including their configuration (configuration is required for the [Mobile Token](./Mobile-Token-Configuration))
 - management of operations
   - create a new operation
   - update an operation based on next step decision
@@ -29,4 +29,4 @@ Next Step Server implements following functionality:
   - set chosen authentication method
 - REST services are available for authentication methods and operations
 
-The Next Step Server functionality is described in details in [[Next Step Server REST API Reference|Next-Step-Server-REST-API-Reference]].
+The Next Step Server functionality is described in details in [Next Step Server REST API Reference](./Next-Step-Server-REST-API-Reference).

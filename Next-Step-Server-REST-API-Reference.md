@@ -10,21 +10,21 @@ The Next Step API can list available authentication methods and enable/disable a
 The Next Step API is also used by other components involved in the authentication process (e.g. Mobile Token which uses the API indirectly through Web Flow or a party initiating a new operation). The API can be used to query operation details, create an operation, update an operation (move it to the next step) as well as update operation form data and set chosen authentication method as the user progresses in the authentication and authorization process.
 
 Following topics are covered in this chapter:
-- [[Status codes and error handling|Next-Step-Server-REST-API-Reference#status-codes-and-error-handling]]
-- [[Service status|Next-Step-Server-REST-API-Reference#service-status]]
-- [[Authentication methods|Next-Step-Server-REST-API-Reference#authentication-methods]]
-  - [[List authentication methods|Next-Step-Server-REST-API-Reference#list-authentication-methods]]
-  - [[List authentication methods enabled for given user|Next-Step-Server-REST-API-Reference#list-authentication-methods-enabled-for-given-user]]
-  - [[Enable an authentication method for given user|Next-Step-Server-REST-API-Reference#enable-an-authentication-method-for-given-user]]
-  - [[Disable an authentication method for given user|Next-Step-Server-REST-API-Reference#disable-an-authentication-method-for-given-user]]
-- [[Operations|Next-Step-Server-REST-API-Reference#operations]]
-  - [[Operation form data|Next-Step-Server-REST-API-Reference#operation-formdata]]
-  - [[Create an operation|Next-Step-Server-REST-API-Reference#create-an-operation]]
-  - [[Update an operation|Next-Step-Server-REST-API-Reference#update-an-operation]]
-  - [[Operation detail|Next-Step-Server-REST-API-Reference#operation-detail]]
-  - [[List pending operations|Next-Step-Server-REST-API-Reference#list-pending-operations]]
-  - [[Update operation form data|Next-Step-Server-REST-API-Reference#update-operation-formdata]]
-  - [[Set chosen authentication method|Next-Step-Server-REST-API-Reference#set-chosen-authentication-method]]
+- [Status codes and error handling](#status-codes-and-error-handling)
+- [Service status](#service-status)
+- [Authentication methods](#authentication-methods)
+  - [List authentication methods](#list-authentication-methods)
+  - [List authentication methods enabled for given user](#list-authentication-methods-enabled-for-given-user)
+  - [Enable an authentication method for given user](#enable-an-authentication-method-for-given-user)
+  - [Disable an authentication method for given user](#disable-an-authentication-method-for-given-user)
+- [Operations](#operations)
+  - [Operation form data](#operation-formdata)
+  - [Create an operation](#create-an-operation)
+  - [Update an operation](#update-an-operation)
+  - [Operation detail](#operation-detail)
+  - [List pending operations](#list-pending-operations)
+  - [Update operation form data](#update-operation-formdata)
+  - [Set chosen authentication method](#set-chosen-authentication-method)
 
 You can access the generated REST API documentation in deployed Next Step:
 

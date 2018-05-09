@@ -14,7 +14,7 @@ Web Flow consists of following compoments:
 
 This chapter provides an introduction to each of these components and describes the role they serve in the authentication and authorization process.
 
-To get an overview of how these compoments are related and where they are deployed in the network infrastructure, see the [[Web Flow Architecture diagram|Web-Flow-Architecture]].
+To get an overview of how these compoments are related and where they are deployed in the network infrastructure, see the [Web Flow Architecture diagram](./Web-Flow-Architecture).
 
 We will refer to the "authentication and authorization process" as "authentication process" for simplification.
 

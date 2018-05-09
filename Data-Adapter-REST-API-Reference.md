@@ -6,14 +6,14 @@ title: Data Adapter RESTful API Reference
 PowerAuth Web Flow server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
 
 Following topics are covered in this chapter:
-- [[Status codes and error handling|Data-Adapter-REST-API-Reference#status-codes-and-error-handling]]
-- [[Service status|Data-Adapter-REST-API-Reference#service-status]]
-- [[Authentication|Data-Adapter-REST-API-Reference#authentication]]
-- [[User information|Data-Adapter-REST-API-Reference#user-information]]
-- [[SMS authorization|Data-Adapter-REST-API-Reference#sms-authorization]]
-- [[Form data change notification|Data-Adapter-REST-API-Reference#formdata-change-notification]]
-- [[Operation change notification|Data-Adapter-REST-API-Reference#operation-change-notification]]
-- [[Bank account list|Data-Adapter-REST-API-Reference#bank-account-list]]
+- [Status codes and error handling](#status-codes-and-error-handling)
+- [Service status](#service-status)
+- [Authentication](#authentication)
+- [User information](#user-information)
+- [SMS authorization](#sms-authorization)
+- [Form data change notification](#formdata-change-notification)
+- [Operation change notification](#operation-change-notification)
+- [Bank account list](#bank-account-list)
 
 You can access the generated REST API documentation in deployed Data Adapter:
 
