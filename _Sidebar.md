@@ -28,7 +28,7 @@
 - [Web Flow Installation Manual](./Web-Flow-Installation-Manual)
 - [Database Table Structure](./Database-Table-Structure)
 - [Migration Instructions](./Migration-Instructions)
-- [Docker Deployment](./Docker Deployment)
+- [Docker Deployment](./Docker-Deployment)
 
 **Customizing Web Flow**
 - [Customizing Web Flow Appearance](https://github.com/lime-company/powerauth-webflow-customization/wiki/Customizing-Web-Flow-Appearance)
