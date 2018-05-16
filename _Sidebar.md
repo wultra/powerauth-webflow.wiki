@@ -40,7 +40,7 @@
 
 **Technical Notes**
 
-- [Off-line Signatures QR Code](./Off-line Signatures QR Code)
+- [Off-line Signatures QR Code](./Off-line-Signatures-QR-Code)
 - [Web Socket Communication Protocol](./Web-Socket-Communication-Protocol)
 - [Used Push Message Extras](./Used-Push-Message-Extras)
 
