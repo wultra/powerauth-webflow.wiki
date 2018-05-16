@@ -114,6 +114,8 @@ _For example a payment operation contains following data (as string value):_
 "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}"
 ```
 
+Since Web Flow version 0.20.0 the [suggested format of operation data is specified](./Off-line-Signatures-QR-Code#operation-data) to allow interpretation of data by Mobile token.
+
 ### Operation form data
 
 Structured data which is used when displaying operation details. The structure of form data is documented [in Next Step documentation](./Next-Step-Server-REST-API-Reference.html#operation-formdata).
