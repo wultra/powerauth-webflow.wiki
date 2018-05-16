@@ -712,7 +712,7 @@ Creates an operation in Next Step server.
   "requestObject": {
     "operationName": "authorize_payment",
     "operationId": null,
-    "operationData": "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
+    "operationData": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
     "params": [],
     "formData": {
       "title": {
@@ -954,7 +954,7 @@ Retrieves detail of an operation in the Next Step server.
     "result" : "CONTINUE",
     "timestampCreated" : "2018-03-19T09:45:15Z",
     "timestampExpires" : "2018-03-19T09:50:15Z",
-    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
+    "operationData" : "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
     "steps" : [ {
       "authMethod" : "USER_ID_ASSIGN",
       "params" : [ ]
@@ -1066,7 +1066,7 @@ Lists pending operation for given user and authentication method.
     "result" : "CONTINUE",
     "timestampCreated" : "2018-03-19T10:10:38Z",
     "timestampExpires" : "2018-03-19T10:15:40Z",
-    "operationData" : "{\"amount\":100,\"currency\":\"CZK\",\"account\":\"238400856/0300\",\"note\":\"Utility Bill Payment - 05/2017\",\"dueDate\":\"2017-06-29\"}",
+    "operationData" : "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
     "steps" : [ ],
     "history" : [ ],
     "formData" : {
