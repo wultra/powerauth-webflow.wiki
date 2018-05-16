@@ -10,7 +10,7 @@
 - [Web Flow Server](./Web-Flow-Server)
 - [Next Step Server](./Next-Step-Server)
 - [Data Adapter](./Data-Adapter)
-- [Mobile Token](https://github.com/lime-company/mtoken-ios)
+- [Mobile Token](https://github.com/lime-company/mtoken-ios/wiki)
 - [PowerAuth Server](https://github.com/lime-company/powerauth-server/wiki)
 - [PowerAuth Admin](https://github.com/lime-company/powerauth-admin/wiki)
 - [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server/wiki)
