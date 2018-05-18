@@ -145,9 +145,9 @@ String defaultValue = "CZ4012340000000012345678";
 List<FormFieldConfig> configs = formData.getConfig();
 for (FormFieldConfig config: configs) {
     if ("operation.bankAccountChoice".equals(config.getId())) {
-choiceEnabled = config.isEnabled();
-// You should check the default value against list of available accounts.
-defaultValue = config.getDefaultValue();
+        choiceEnabled = config.isEnabled();
+        // You should check the default value against list of available accounts.
+        defaultValue = config.getDefaultValue();
     }
 }
 Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
