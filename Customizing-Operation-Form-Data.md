@@ -171,3 +171,5 @@ partyInfo.setDescription("Objevte více příběhů psaných s chutí");
 partyInfo.setWebsiteURL("https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012");
 formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
+
+In order to add party information before an existing field instead of appending it after last field, use the `addPartyInfoBeforeField()` method.
