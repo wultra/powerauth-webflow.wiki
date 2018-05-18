@@ -107,6 +107,8 @@ session.setAttribute("operationId", payment.getResponseObject().getOperationId()
 
 Operation form data can be decorated in Data Adapter by implementing method `decorateFormData`. The additional form attributes appear during the operation review step (after the user was authenticated and operation authorization is required).
 
+### Adding bank account choice
+
 The example below decorates operation form data -- three bank accounts are added to the `BANK_ACCOUNT_CHOICE` attribute:
 ```java
         List<BankAccount> bankAccounts = new ArrayList<>();
@@ -151,18 +153,21 @@ The example below decorates operation form data -- three bank accounts are added
         Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
 ```
 
+### Adding banners
+
 The example below decorates operation form data by adding banner above the `BANK_ACCOUNT_CHOICE` attribute which was previously added:
 ```java
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
 
+### Adding party information
 The example below decorates operation form data by adding information about third party:
 ```java
-        // Add information about 3rd party
-        PartyInfo partyInfo = new PartyInfo();
-        partyInfo.setName("Tesco");
-        partyInfo.setLogoURL("https://itesco.cz/img/logo/logo.svg");
-        partyInfo.setDescription("Objevte více příběhů psaných s chutí");
-        partyInfo.setWebsiteURL("https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012");
-        formData.addPartyInfo("operation.partyInfo", partyInfo);
+// Add information about 3rd party
+PartyInfo partyInfo = new PartyInfo();
+partyInfo.setName("Tesco");
+partyInfo.setLogoURL("https://itesco.cz/img/logo/logo.svg");
+partyInfo.setDescription("Objevte více příběhů psaných s chutí");
+partyInfo.setWebsiteURL("https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012");
+formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
