@@ -23,6 +23,7 @@ Following structured custom form data attributes are available:
 - `NOTE` - free text
 - `BANK_ACCOUNT_CHOICE` - choice of a bank account
 - `KEY_VALUE` - generic key-value field
+- `PARTY_INFO` - information about party
 
 ## Value Formatting
 
@@ -100,4 +101,68 @@ formData.getConfig().add(bankAccountConfig);
 // operation initialization
 final ObjectResponse<CreateOperationResponse> payment = client.createOperation("authorize_payment", data, formData, null);
 session.setAttribute("operationId", payment.getResponseObject().getOperationId());
+```
+
+## Decorating Operation Form Data in Data Adapter
+
+Operation form data can be decorated in Data Adapter by implementing method `decorateFormData`. The additional form attributes appear during the operation review step (after the user was authenticated and operation authorization is required).
+
+The example below decorates operation form data -- three bank accounts are added to the `BANK_ACCOUNT_CHOICE` attribute:
+```java
+        List<BankAccount> bankAccounts = new ArrayList<>();
+
+        BankAccount bankAccount1 = new BankAccount();
+        bankAccount1.setName("Běžný účet v CZK");
+        bankAccount1.setBalance(new BigDecimal("24394.52"));
+        bankAccount1.setNumber("12345678/1234");
+        bankAccount1.setAccountId("CZ4012340000000012345678");
+        bankAccount1.setCurrency("CZK");
+        bankAccounts.add(bankAccount1);
+
+        BankAccount bankAccount2 = new BankAccount();
+        bankAccount2.setName("Spořící účet v CZK");
+        bankAccount2.setBalance(new BigDecimal("158121.10"));
+        bankAccount2.setNumber("87654321/4321");
+        bankAccount2.setAccountId("CZ4043210000000087654321");
+        bankAccount2.setCurrency("CZK");
+        bankAccounts.add(bankAccount2);
+
+        BankAccount bankAccount3 = new BankAccount();
+        bankAccount3.setName("Spořící účet v EUR");
+        bankAccount3.setBalance(new BigDecimal("1.90"));
+        bankAccount3.setNumber("44444444/1111");
+        bankAccount3.setAccountId("CZ4011110000000044444444");
+        bankAccount3.setCurrency("EUR");
+        bankAccount3.setUsableForPayment(false);
+        bankAccount3.setUnusableForPaymentReason(dataAdapterI18NService.messageSource().getMessage("operationReview.balanceTooLow", null, LocaleContextHolder.getLocale()));
+        bankAccounts.add(bankAccount3);
+
+        boolean choiceEnabled = true;
+        String defaultValue = "CZ4012340000000012345678";
+
+        List<FormFieldConfig> configs = formData.getConfig();
+        for (FormFieldConfig config: configs) {
+            if ("operation.bankAccountChoice".equals(config.getId())) {
+                choiceEnabled = config.isEnabled();
+                // You should check the default value against list of available accounts.
+                defaultValue = config.getDefaultValue();
+            }
+        }
+        Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
+```
+
+The example below decorates operation form data by adding banner above the `BANK_ACCOUNT_CHOICE` attribute which was previously added:
+```java
+formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
+```
+
+The example below decorates operation form data by adding information about third party:
+```java
+        // Add information about 3rd party
+        PartyInfo partyInfo = new PartyInfo();
+        partyInfo.setName("Tesco");
+        partyInfo.setLogoURL("https://itesco.cz/img/logo/logo.svg");
+        partyInfo.setDescription("Objevte více příběhů psaných s chutí");
+        partyInfo.setWebsiteURL("https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012");
+        formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
