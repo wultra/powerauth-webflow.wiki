@@ -86,9 +86,9 @@ formData.addTitle("operation.title");
 formData.addGreeting("operation.greeting");
 formData.addSummary("operation.summary");
 formData.addAmount("operation.amount", amount, "operation.currency", currency);
-formData.addKeyValue("operation.account", account, OperationFormFieldAttributeFormatted.ValueFormatType.ACCOUNT);
-formData.addKeyValue("operation.dueDate", dueDate, OperationFormFieldAttributeFormatted.ValueFormatType.DATE);
-formData.addNote("operation.note", note, OperationFormFieldAttributeFormatted.ValueFormatType.TEXT);
+formData.addKeyValue("operation.account", account, ValueFormatType.ACCOUNT);
+formData.addKeyValue("operation.dueDate", dueDate, ValueFormatType.DATE);
+formData.addNote("operation.note", note, ValueFormatType.TEXT);
 
 // sample operation configuration for bank account choice select
 OperationFormFieldConfig bankAccountConfig = new OperationFormFieldConfig();
