@@ -3,7 +3,7 @@ layout: page
 title: Used Push Message Extras
 ---
 
-During the mToken authentication and authorization, PowerAuth WebFlow may send following push messages to the mToken app:
+During the Mobile Token authentication and authorization, PowerAuth Web Flow may send following push messages to the Mobile Token app:
 
 - `messageType` - message type, one of the following values:
     - `mtoken.operationInit` - in case new operation was triggerred
@@ -17,4 +17,4 @@ During the mToken authentication and authorization, PowerAuth WebFlow may send f
 - `operationId` - operation ID, in UUID format
 - `operationName` - operation name, for example "login" or "authorize_payment"
 
-Please note that push notification work on "best effort" principle and therefore, application must not rely on them. It can use the notification for example to deliver more prompt response on events in desktop web browser.
+Please note that push notifications work on "best effort" principle and therefore, application must not rely on them. It can use the notification for example to deliver more prompt response on events in desktop web browser.
