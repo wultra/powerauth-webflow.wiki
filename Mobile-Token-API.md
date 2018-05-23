@@ -68,6 +68,7 @@ Get the list with all operations that are pending confirmation.
   "responseObject": [
     {
       "id": "10de0b9c-791f-4e9f-93c4-e2203951c307",
+      "name": "authorize_payment",
       "data": "{\"amount\":\"100.00\",\"currency\":\"CZK\",\"account\":\"CZ1200000055000000000123\"}",
       "timestampCreated": "2018-03-21T15:37:37Z",
       "timestampExpires": "2018-03-21T15:47:37Z",
