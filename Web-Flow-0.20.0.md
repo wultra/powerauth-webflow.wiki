@@ -100,3 +100,45 @@ Example:
 ```java
 formData.addHeading("operation.heading", "Something important", ValueFormatType.TEXT);
 ```
+
+### Updated offline QR codes and operation templates
+
+Operation templates were introduced for better display of operation details during offline signature verification. The changes are documented in [Off line Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code).
+
+A new DB table `ns_operation_config` was added for configuration of operation templates.
+
+MySQL:
+```sql
+-- Table ns_operation_config stores configuration of operations.
+-- Each operation type (defined by operation_name) has a related mobile token template and configuration.
+CREATE TABLE ns_operation_config (
+  operation_name            VARCHAR(32) PRIMARY KEY,
+  template_version          CHAR,
+  template_id               INTEGER,
+  mobile_token_mode         VARCHAR(256)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Oracle:
+```sql
+-- Table ns_operation_config stores configuration of operations.
+-- Each operation type (defined by operation_name) has a related mobile token template and configuration of signatures.
+CREATE TABLE ns_operation_config (
+  operation_name            VARCHAR(32),
+  template_version          VARCHAR(4),
+  template_id               VARCHAR(4),
+  mobile_token_mode         VARCHAR(256)
+);
+```
+
+Existing operations need to be configured, see example:
+```sql
+INSERT INTO ns_operation_config (operation_name, template_version, template_id, mobile_token_mode) VALUES ('login', 'A', 2, '{"type":"2FA","variants":["possession_knowledge","possession_biometry"]}');
+INSERT INTO ns_operation_config (operation_name, template_version, template_id, mobile_token_mode) VALUES ('authorize_payment', 'A', 1, '{"type":"2FA","variants":["possession_knowledge","possession_biometry"]}');
+```
+
+The parameters are:
+* `operation_name` - has same meaning as in table `ns_step_definition`, it identifies an operation
+* `template_version` - use `A` as the current version
+* `template_id` - 1 = login, 2 = payment
+* `mobile_token_mode` - type field contains either `1FA` or `2FA` depending on number of factors, variants contains allowed keys. See [https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures](PowerAuth documentation) for details.
