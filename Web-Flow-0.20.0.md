@@ -141,4 +141,4 @@ The parameters are:
 * `operation_name` - has same meaning as in table `ns_step_definition`, it identifies an operation
 * `template_version` - use `A` as the current version
 * `template_id` - 1 = login, 2 = payment
-* `mobile_token_mode` - type field contains either `1FA` or `2FA` depending on number of factors, variants contains allowed keys. See [https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures](PowerAuth documentation) for details.
+* `mobile_token_mode` - type field contains either `1FA` or `2FA` depending on number of factors, variants contains allowed keys. See [PowerAuth documentation](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures) for details.
