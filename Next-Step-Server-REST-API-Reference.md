@@ -762,6 +762,14 @@ Creates an operation in Next Step server.
           "valueFormatType": "TEXT",
           "formattedValue": null,
           "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "HEADING",
+          "id": "operation.heading",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Text of heading message"
         }
       ],
       "dynamicDataLoaded": false,
