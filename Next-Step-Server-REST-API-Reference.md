@@ -503,6 +503,14 @@ The **static part of formData** contains data related to the operation known whe
         "formattedValue": "Utility Bill Payment - 05/2017",
         "note": "Utility Bill Payment - 05/2017"
       },      
+      {
+        "type": "HEADING",
+        "id": "operation.heading",
+        "label": null,
+        "valueFormatType": "LOCALIZED_TEXT",
+        "formattedValue": "Confirm Payment",
+        "value": "operation.title"
+      }
     ]
   }
 }
@@ -549,6 +557,7 @@ Following parameter types are available:
 * **HEADING**
   * field is optional
   * id is used both for field identification as well as the localization key  
+  * label is ignored
   * value contains heading text
   * valueFormatType specifies the format type
   * formattedValue is the formatted heading text based on format type
@@ -762,14 +771,6 @@ Creates an operation in Next Step server.
           "valueFormatType": "TEXT",
           "formattedValue": null,
           "note": "Utility Bill Payment - 05/2017"
-        },
-        {
-          "type": "HEADING",
-          "id": "operation.heading",
-          "label": null,
-          "valueFormatType": "TEXT",
-          "formattedValue": null,
-          "note": "Text of heading message"
         }
       ],
       "dynamicDataLoaded": false,
