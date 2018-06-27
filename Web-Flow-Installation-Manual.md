@@ -250,6 +250,10 @@ Copy XML files described below to "/opt/tomcat/conf/Catalina/localhost". Then, u
 
 Create war artifacts using steps described in [Compilation, Packaging and Deployment](https://github.com/lime-company/powerauth-webflow/wiki/Compilation,-Packaging-and-Deployment) and copy them into /opt/tomcat/webapps.
 
+### Configure Web Flow
+
+Web Flow needs to be configured before starting. See chapter [Web Flow Configuration](./Web-Flow-Configuration).
+
 ### Starting Tomcat
 
 Start Tomcat service as the "tomcat" user:
@@ -267,3 +271,5 @@ Start Tomcat with following command:
 To observe tomcat logs interactively, use following command:
 
 `$ tail -f -n200 /opt/tomcat/logs/catalina.out`
+
+
