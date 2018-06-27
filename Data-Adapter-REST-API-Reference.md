@@ -109,11 +109,69 @@ The list of expected status codes during authentication:
 
 ```json
 {
-    "requestObject": {
-        "username": "userxyz",
-        "password": "s3cret",
-        "type": "BASIC"
+  "requestObject": {
+    "username": "userxyz",
+    "password": "s3cret",
+    "type": "BASIC",
+    "operationContext": {
+      "id": "feaec766-1b44-42cb-9872-596a4fed689f",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": "Confirm Payment"
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": "Hello,\nplease confirm following payment:"
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "valueFormatType": "AMOUNT",
+            "formattedValue": "100.00 CZK",
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": "238400856/0300",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "valueFormatType": "DATE",
+            "formattedValue": "Jun 29, 2017",
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "valueFormatType": "TEXT",
+            "formattedValue": "Utility Bill Payment - 05/2017",
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {}
+      }
     }
+  }
 }
 ```
 
@@ -146,12 +204,13 @@ This message should be sent when the Data Adapter receives a correct message, ho
 
 ```json
 {
-    "status": "ERROR",
-    "responseObject": {
-        "code": "AUTHENTICATION_FAILED",
-        "message": "login.authenticationFailed",
-        "validationErrors": null
-    }
+  "status": "ERROR",
+  "responseObject": {
+    "code": "AUTHENTICATION_FAILED",
+    "message": "login.authenticationFailed",
+    "validationErrors": null,
+    "remainingAttempts": 2
+  }
 }
 ```
 
@@ -165,12 +224,24 @@ This error should be returned when username or password format is invalid - eith
 
 ```json
 {
-    "status": "ERROR",
-    "responseObject": {
-        "code": "INPUT_INVALID",
-        "message": "login.password.empty",
-        "validationErrors": ["login.password.empty.authenticationRequest.password", "login.password.empty.password", "login.password.empty.java.lang.String", "login.password.empty"]
-    }
+  "status": "ERROR",
+  "responseObject": {
+    "code": "INPUT_INVALID",
+    "message": "login.username.empty login.password.empty",
+    "validationErrors": [
+      "login.username.empty.objectRequest.requestObject.username",
+      "login.username.empty.requestObject.username",
+      "login.username.empty.username",
+      "login.username.empty.java.lang.String",
+      "login.username.empty",
+      "login.password.empty.objectRequest.requestObject.password",
+      "login.password.empty.requestObject.password",
+      "login.password.empty.password",
+      "login.password.empty.java.lang.String",
+      "login.password.empty"
+    ],
+    "remainingAttempts": 3
+  }
 }
 ```
 
@@ -190,7 +261,8 @@ This error should be used for all unexpected errors.
     "responseObject": {
         "code": "ERROR_GENERIC",
         "message": "Exception occurred at ...",
-        "validationErrors": null
+        "validationErrors": null,
+        "remainingAttempts": 3
     }
 }
 ```
@@ -481,11 +553,70 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
-    "userId": "12345678",
-    "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
+    "userId": "roman",
+    "operationContext": {
+      "id": "38511d38-f4de-4e50-a9ab-2d176d6a8cd4",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": "Confirm Payment"
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": "Hello,\nplease confirm following payment:"
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "valueFormatType": "AMOUNT",
+            "formattedValue": "100.00 CZK",
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": "238400856/0300",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "valueFormatType": "DATE",
+            "formattedValue": "Jun 29, 2017",
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "valueFormatType": "TEXT",
+            "formattedValue": "Utility Bill Payment - 05/2017",
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {
+          "operation.bankAccountChoice": "CZ4012340000000012345678"
+        }
+      }
+    },
     "formDataChange": {
-      "type": "AUTH_METHOD_CHOICE",
-      "chosenAuthMethod": "SMS_KEY"
+      "type": "BANK_ACCOUNT_CHOICE",
+      "bankAccountId": "CZ4012340000000012345678"
     }
   }
 }
