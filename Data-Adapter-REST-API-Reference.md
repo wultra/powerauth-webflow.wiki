@@ -669,8 +669,68 @@ Possible operation changes are: DONE, CANCELED and FAILED.
 ```json
 {
   "requestObject": {
-    "userId": "12345678",
-    "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
+    "userId": "roman",
+    "operationContext": {
+      "id": "63046cce-731b-4a0d-89ef-5ff18c07e1d9",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": null
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": null
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": null
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": null,
+            "valueFormatType": "AMOUNT",
+            "formattedValue": null,
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": null,
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": null,
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": null,
+            "valueFormatType": "DATE",
+            "formattedValue": null,
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": null,
+            "valueFormatType": "TEXT",
+            "formattedValue": null,
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {
+          "operation.bankAccountChoice": "CZ4012340000000012345678",
+          "operation.bankAccountChoice.disabled": "true"
+        }
+      }
+    },
     "operationChange": "DONE"
   }
 }
