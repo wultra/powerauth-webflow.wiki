@@ -804,7 +804,7 @@ The list of expected status codes:
 
 ## Verify Authorization SMS Code
 
-### Verify SMS - request parameters
+### Verify SMS code - request parameters
 
 <table>
 	<tr>
@@ -900,7 +900,7 @@ The list of expected status codes:
 }
 ```
 
-### Response - SMS has been successfully verified
+### Response - SMS code has been successfully verified
 
 - Status Code: `200`
 - Headers:
