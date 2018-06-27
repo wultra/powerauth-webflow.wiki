@@ -245,7 +245,7 @@ This error should be returned when username or password format is invalid - eith
 }
 ```
 
-For more information, see classes AuthenticationRequestValidator and DefaultExceptionResolver.
+For more information, see classes `AuthenticationRequestValidator` and `DefaultExceptionResolver`.
 
 ### Response - internal error
 
