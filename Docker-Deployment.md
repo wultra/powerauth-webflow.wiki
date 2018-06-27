@@ -3,4 +3,6 @@ layout: page
 title: Docker Deployment
 ---
 
-This chapter will describe how to deploy Web Flow with Docker.
+Web Flow can be deployed using Docker.
+
+See project [powerauth-docker](https://github.com/lime-company/powerauth-docker/wiki/Getting-Started) for details.
