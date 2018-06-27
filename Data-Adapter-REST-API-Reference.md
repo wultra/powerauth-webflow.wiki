@@ -3,7 +3,7 @@ layout: page
 title: Data Adapter RESTful API Reference
 ---
 
-PowerAuth Web Flow server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Auth Server.
+PowerAuth Web Flow server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Flow Server.
 
 Following topics are covered in this chapter:
 - [Status codes and error handling](#status-codes-and-error-handling)
