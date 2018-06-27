@@ -534,7 +534,7 @@ Notification of Data Adapter about formData change.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/api/operation/formData/change</code></td>
+		<td><code>/api/operation/formdata/change</code></td>
 	</tr>
 </table>
 
