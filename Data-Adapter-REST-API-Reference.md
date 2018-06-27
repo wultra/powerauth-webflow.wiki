@@ -881,8 +881,9 @@ The list of expected status codes:
 
 | Code | Description |
 |------|-------------|
-| 200  | OK response - SMS message has been successfully verified |
+| 200  | OK response - SMS authorization code has been successfully verified |
 | 400  | Invalid request - the request failed validation |
+| 401  | Unauthorized - the SMS authorization code is invalid |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Verify SMS - request
@@ -960,7 +961,7 @@ The list of expected status codes:
 }
 ```
 
-### Response - SMS code has been successfully verified
+### Response - SMS authorization code has been successfully verified
 
 - Status Code: `200`
 - Headers:
