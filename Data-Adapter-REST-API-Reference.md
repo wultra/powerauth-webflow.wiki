@@ -9,12 +9,11 @@ Following topics are covered in this chapter:
 - [Status codes and error handling](#status-codes-and-error-handling)
 - [Service status](#service-status)
 - [User authentication](#user-authentication)
-- [Decorate form data](#decorate-form-data)
 - [User information](#user-information)
+- [Decorate form data](#decorate-form-data)
 - [Form data change notification](#formdata-change-notification)
 - [Operation change notification](#operation-change-notification)
 - [Generate SMS authorization code](#generate-sms-authorization-code)
-- [Generate SMS text](#generate-sms-text)
 - [Send authorization SMS](#send-authorization-sms)
 
 You can access the generated REST API documentation in deployed Data Adapter:
@@ -250,7 +249,7 @@ The list of expected status codes:
 }
 ```
 
-## Decorate form data
+## Decorate Form Data
 
 Retrieve form data and decorate it (optional).
 
@@ -560,11 +559,13 @@ Possible operation changes are: DONE, CANCELED and FAILED.
 ```
 
 
-## SMS Authorization
+- [Generate SMS authorization code](#generate-sms-authorization-code)
+- [Generate SMS text](#generate-sms-text)
+- [Send authorization SMS](#send-authorization-sms)
 
-Create SMS OTP messages and verify authorization code.
+## Generate SMS Authorization Code
 
-### Create SMS - request parameters
+### Generate SMS authorization code - request parameters
 
 <table>
 	<tr>
@@ -593,10 +594,68 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
-    "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
-    "userId": "12345678",
-    "operationName": "authorize_payment",
-    "operationFormData": { "omitted, see Next Step API reference" },
+    "userId": "roman",
+    "operationContext": {
+      "id": "817db0c4-2d07-4ab4-86b3-b94ba10cd5b8",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": "Confirm Payment"
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": "Hello,\nplease confirm following payment:"
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "valueFormatType": "AMOUNT",
+            "formattedValue": "100.00 CZK",
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": "238400856/0300",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "valueFormatType": "DATE",
+            "formattedValue": "Jun 29, 2017",
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "valueFormatType": "TEXT",
+            "formattedValue": "Utility Bill Payment - 05/2017",
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {
+          "operation.bankAccountChoice": "CZ4012340000000012345678",
+          "operation.bankAccountChoice.disabled": "true"
+        }
+      }
+    },
     "lang": "en"
   }
 }
@@ -612,7 +671,7 @@ The list of expected status codes:
 {
   "status": "OK",
   "responseObject": {
-    "messageId": "b750f8ae-5bca-48aa-ba8b-92c00e99ba29"
+    "messageId": "884de880-925d-47a9-8ff9-1954bf990de1"
   }
 }
 ```
@@ -646,8 +705,69 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
-    "messageId": "5f9f5c01-8f0b-40c5-8ecc-40528a10460e",
-    "authorizationCode": "23339372"
+    "messageId": "884de880-925d-47a9-8ff9-1954bf990de1",
+    "authorizationCode": "26415730",
+    "operationContext": {
+      "id": "817db0c4-2d07-4ab4-86b3-b94ba10cd5b8",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": "Confirm Payment"
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": "Hello,\nplease confirm following payment:"
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "valueFormatType": "AMOUNT",
+            "formattedValue": "100.00 CZK",
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": "238400856/0300",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "valueFormatType": "DATE",
+            "formattedValue": "Jun 29, 2017",
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "valueFormatType": "TEXT",
+            "formattedValue": "Utility Bill Payment - 05/2017",
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {
+          "operation.bankAccountChoice": "CZ4012340000000012345678",
+          "operation.bankAccountChoice.disabled": "true"
+        }
+      }
+    }
   }
 }
 ```
