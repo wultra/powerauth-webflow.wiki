@@ -8,12 +8,14 @@ PowerAuth Web Flow server communicates with the Data Adapter via a REST API. Thi
 Following topics are covered in this chapter:
 - [Status codes and error handling](#status-codes-and-error-handling)
 - [Service status](#service-status)
-- [Authentication](#authentication)
+- [User authentication](#user-authentication)
+- [Decorate form data](#decorate-form-data)
 - [User information](#user-information)
-- [SMS authorization](#sms-authorization)
 - [Form data change notification](#formdata-change-notification)
 - [Operation change notification](#operation-change-notification)
-- [Bank account list](#bank-account-list)
+- [Generate SMS authorization code](#generate-sms-authorization-code)
+- [Generate SMS text](#generate-sms-text)
+- [Send authorization SMS](#send-authorization-sms)
 
 You can access the generated REST API documentation in deployed Data Adapter:
 
@@ -77,7 +79,7 @@ Get a system status response, with basic information about the running applicati
 - `buildTime` - Time when the powerauth-data-adapter.war file was built.
 - `timestamp` - Response timestamp.
 
-## Authentication
+## User Authentication
 
 Performs an authentication operation with username and password.
 
@@ -248,11 +250,11 @@ The list of expected status codes:
 }
 ```
 
-## SMS Authorization
+## Decorate form data
 
-Create SMS OTP messages and verify authorization code.
+Retrieve form data and decorate it (optional).
 
-### Create SMS - request parameters
+### Request parameters
 
 <table>
 	<tr>
@@ -261,7 +263,7 @@ Create SMS OTP messages and verify authorization code.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/api/auth/sms/create</code></td>
+		<td><code>/api/operation/formdata/decorate</code></td>
 	</tr>
 </table>
 
@@ -269,11 +271,10 @@ The list of expected status codes:
 
 | Code | Description |
 |------|-------------|
-| 200  | OK response - SMS message has been successfully created |
-| 400  | Invalid request - the request failed validation |
+| 200  | OK response - form data was successfully decorated |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
-### Create SMS - request
+### Request
 
 - Headers:
 	- `Content-Type: application/json`
@@ -281,16 +282,71 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
-    "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
-    "userId": "12345678",
-    "operationName": "authorize_payment",
-    "operationFormData": { "omitted, see Next Step API reference" },
-    "lang": "en"
+    "userId": "roman",
+    "operationContext": {
+      "id": "52710b20-86ab-40d0-be07-8d59a765150d",
+      "name": "authorize_payment",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "formData": {
+        "title": {
+          "id": "operation.title",
+          "message": "Confirm Payment"
+        },
+        "greeting": {
+          "id": "operation.greeting",
+          "message": "Hello,\nplease confirm following payment:"
+        },
+        "summary": {
+          "id": "operation.summary",
+          "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+        },
+        "config": [],
+        "banners": [],
+        "parameters": [
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "valueFormatType": "AMOUNT",
+            "formattedValue": "100.00 CZK",
+            "amount": 100,
+            "currency": "CZK",
+            "currencyId": "operation.currency"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "valueFormatType": "ACCOUNT",
+            "formattedValue": "238400856/0300",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "valueFormatType": "DATE",
+            "formattedValue": "Jun 29, 2017",
+            "value": "2017-06-29"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "valueFormatType": "TEXT",
+            "formattedValue": "Utility Bill Payment - 05/2017",
+            "note": "Utility Bill Payment - 05/2017"
+          }
+        ],
+        "userInput": {
+        }
+      }
+    }
   }
 }
 ```
 
-### Response - SMS has been successfully created
+### Response
 
 - Status Code: `200`
 - Headers:
@@ -300,56 +356,97 @@ The list of expected status codes:
 {
   "status": "OK",
   "responseObject": {
-    "messageId": "b750f8ae-5bca-48aa-ba8b-92c00e99ba29"
+    "formData": {
+      "title": {
+        "id": "operation.title",
+        "message": "Confirm Payment"
+      },
+      "greeting": {
+        "id": "operation.greeting",
+        "message": "Hello,\nplease confirm following payment:"
+      },
+      "summary": {
+        "id": "operation.summary",
+        "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+      },
+      "config": [],
+      "banners": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": "Amount",
+          "valueFormatType": "AMOUNT",
+          "formattedValue": "100.00 CZK",
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": "To Account",
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": "238400856/0300",
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": "Due Date",
+          "valueFormatType": "DATE",
+          "formattedValue": "Jun 29, 2017",
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": "Note",
+          "valueFormatType": "TEXT",
+          "formattedValue": "Utility Bill Payment - 05/2017",
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "BANK_ACCOUNT_CHOICE",
+          "id": "operation.bankAccountChoice",
+          "label": null,
+          "bankAccounts": [
+            {
+              "number": "12345678/1234",
+              "accountId": "CZ4012340000000012345678",
+              "name": "Běžný účet v CZK",
+              "balance": 24394.52,
+              "currency": "CZK",
+              "usableForPayment": false,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "87654321/4321",
+              "accountId": "CZ4043210000000087654321",
+              "name": "Spořící účet v CZK",
+              "balance": 158121.10,
+              "currency": "CZK",
+              "usableForPayment": false,
+              "unusableForPaymentReason": null
+            },
+            {
+              "number": "44444444/1111",
+              "accountId": "CZ4011110000000044444444",
+              "name": "Spořící účet v EUR",
+              "balance": 1.90,
+              "currency": "EUR",
+              "usableForPayment": false,
+              "unusableForPaymentReason": "Low account balance"
+            }
+          ],
+          "enabled": true,
+          "defaultValue": "CZ4012340000000012345678"
+        }
+      ],
+      "userInput": {
+      }
+    }
   }
-}
-```
-
-### Verify SMS - request parameters
-
-<table>
-	<tr>
-		<td>Method</td>
-		<td><code>POST</code></td>
-	</tr>
-	<tr>
-		<td>Resource URI</td>
-		<td><code>/api/auth/sms/verify</code></td>
-	</tr>
-</table>
-
-The list of expected status codes:
-
-| Code | Description |
-|------|-------------|
-| 200  | OK response - SMS message has been successfully verified |
-| 400  | Invalid request - the request failed validation |
-| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
-
-### Verify SMS - request
-
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-  "requestObject": {
-    "messageId": "5f9f5c01-8f0b-40c5-8ecc-40528a10460e",
-    "authorizationCode": "23339372"
-  }
-}
-```
-
-### Response - SMS has been successfully verified
-
-- Status Code: `200`
-- Headers:
-	- `Content-Type: application/json`
-
-```json
-{
-  "status": "OK",
-  "responseObject": null
 }
 ```
 
@@ -462,11 +559,12 @@ Possible operation changes are: DONE, CANCELED and FAILED.
 }
 ```
 
-## Bank Account List
 
-Retrieve list of bank accounts.
+## SMS Authorization
 
-### Request parameters
+Create SMS OTP messages and verify authorization code.
+
+### Create SMS - request parameters
 
 <table>
 	<tr>
@@ -475,7 +573,7 @@ Retrieve list of bank accounts.
 	</tr>
 	<tr>
 		<td>Resource URI</td>
-		<td><code>/api/auth/account/list</code></td>
+		<td><code>/api/auth/sms/create</code></td>
 	</tr>
 </table>
 
@@ -483,10 +581,11 @@ The list of expected status codes:
 
 | Code | Description |
 |------|-------------|
-| 200  | OK response - bank account list was successfully received |
+| 200  | OK response - SMS message has been successfully created |
+| 400  | Invalid request - the request failed validation |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
-### Request
+### Create SMS - request
 
 - Headers:
 	- `Content-Type: application/json`
@@ -494,15 +593,16 @@ The list of expected status codes:
 ```json
 {
   "requestObject": {
+    "operationId": "da3d1314-8852-4a93-bdbd-553177d5f76b",
     "userId": "12345678",
     "operationName": "authorize_payment",
-    "operationId": "8d70f3c1-d920-408f-bc57-e17d8ccb45d8",
-    "formData": { "omitted, see Next Step API reference" }
+    "operationFormData": { "omitted, see Next Step API reference" },
+    "lang": "en"
   }
 }
 ```
 
-### Response
+### Response - SMS has been successfully created
 
 - Status Code: `200`
 - Headers:
@@ -510,38 +610,57 @@ The list of expected status codes:
 
 ```json
 {
-  "status" : "OK",
-  "responseObject" : {
-    "userId" : "roman",
-    "bankAccounts" : {
-      "bankAccounts" : [ {
-        "number" : "12345678/1234",
-        "accountId" : "CZ4012340000000012345678",
-        "name" : "Běžný účet v CZK",
-        "balance" : 24394.52,
-        "currency" : "CZK",
-        "usableForPayment" : true,
-        "unusableForPaymentReason" : null
-      }, {
-        "number" : "87654321/4321",
-        "accountId" : "CZ4043210000000087654321",
-        "name" : "Spořící účet v CZK",
-        "balance" : 158121.10,
-        "currency" : "CZK",
-        "usableForPayment" : true,
-        "unusableForPaymentReason" : null
-      }, {
-        "number" : "44444444/1111",
-        "accountId" : "CZ4011110000000044444444",
-        "name" : "Spořící účet v EUR",
-        "balance" : 1.90,
-        "currency" : "EUR",
-        "usableForPayment" : false,
-        "unusableForPaymentReason" : "Low account balance"
-      } ],
-      "enabled" : true,
-      "defaultValue" : null
-    }
+  "status": "OK",
+  "responseObject": {
+    "messageId": "b750f8ae-5bca-48aa-ba8b-92c00e99ba29"
   }
+}
+```
+
+### Verify SMS - request parameters
+
+<table>
+	<tr>
+		<td>Method</td>
+		<td><code>POST</code></td>
+	</tr>
+	<tr>
+		<td>Resource URI</td>
+		<td><code>/api/auth/sms/verify</code></td>
+	</tr>
+</table>
+
+The list of expected status codes:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response - SMS message has been successfully verified |
+| 400  | Invalid request - the request failed validation |
+| 500  | Server errors - provide error details in the message, this is only for unexpected errors |
+
+### Verify SMS - request
+
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "requestObject": {
+    "messageId": "5f9f5c01-8f0b-40c5-8ecc-40528a10460e",
+    "authorizationCode": "23339372"
+  }
+}
+```
+
+### Response - SMS has been successfully verified
+
+- Status Code: `200`
+- Headers:
+	- `Content-Type: application/json`
+
+```json
+{
+  "status": "OK",
+  "responseObject": null
 }
 ```
