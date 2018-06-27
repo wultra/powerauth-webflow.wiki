@@ -13,8 +13,8 @@ Following topics are covered in this chapter:
 - [Decorate form data](#decorate-form-data)
 - [Form data change notification](#formdata-change-notification)
 - [Operation change notification](#operation-change-notification)
-- [Generate SMS authorization code](#generate-sms-authorization-code)
 - [Send authorization SMS](#send-authorization-sms)
+- [Verify authorization SMS code](#verify-authorization-sms-code)
 
 You can access the generated REST API documentation in deployed Data Adapter:
 
@@ -689,11 +689,6 @@ Possible operation changes are: DONE, CANCELED and FAILED.
 }
 ```
 
-
-- [Generate SMS authorization code](#generate-sms-authorization-code)
-- [Generate SMS text](#generate-sms-text)
-- [Send authorization SMS](#send-authorization-sms)
-
 ## Generate SMS Authorization Code
 
 ### Generate SMS authorization code - request parameters
@@ -806,6 +801,8 @@ The list of expected status codes:
   }
 }
 ```
+
+## Verify Authorization SMS Code
 
 ### Verify SMS - request parameters
 
