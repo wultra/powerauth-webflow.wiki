@@ -287,7 +287,7 @@ The list of expected status codes:
 | Code | Description |
 |------|-------------|
 | 200  | OK response - user details have been successfully retrieved |
-| 400  | Invalid request - userId is missing or invalid |
+| 400  | Invalid request - validation errors, user not found |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Request
@@ -342,6 +342,7 @@ The list of expected status codes:
 | Code | Description |
 |------|-------------|
 | 200  | OK response - form data was successfully decorated |
+| 400  | Invalid request - user not found |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Request
@@ -768,7 +769,7 @@ The list of expected status codes:
 | Code | Description |
 |------|-------------|
 | 200  | OK response - SMS message has been successfully created |
-| 400  | Invalid request - the request failed validation |
+| 400  | Invalid request - the request validation failed |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Create SMS - request
@@ -881,7 +882,7 @@ The list of expected status codes:
 | Code | Description |
 |------|-------------|
 | 200  | OK response - SMS authorization code has been successfully verified |
-| 400  | Invalid request - the request failed validation |
+| 400  | Invalid request - the request validation failed |
 | 401  | Unauthorized - the SMS authorization code is invalid |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
