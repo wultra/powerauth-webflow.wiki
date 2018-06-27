@@ -63,6 +63,8 @@ Get a system status response, with basic information about the running applicati
         "applicationName" : "powerauth-data-adapter",
         "applicationDisplayName" : "PowerAuth 2.0 Data Adapter",
         "applicationEnvironment" : "",
+        "version": "0.20.0",
+        "buildTime": "2017-03-11T11:24:33Z",
         "timestamp" : "2017-03-14T14:54:14Z"
     }  
 }
@@ -71,6 +73,8 @@ Get a system status response, with basic information about the running applicati
 - `applicationName` - Application name.
 - `applicationDisplayName` - Application display name.
 - `applicationEnvironment` - Application environment.
+- `version` - Version of Data Adapter.
+- `buildTime` - Time when the powerauth-data-adapter.war file was built.
 - `timestamp` - Response timestamp.
 
 ## Authentication
