@@ -287,8 +287,7 @@ The list of expected status codes:
 | Code | Description |
 |------|-------------|
 | 200  | OK response - user details have been successfully retrieved |
-| 401  | Invalid request - userId is missing or invalid |
-| 404  | User not found - user with given userId does not exit |
+| 400  | Invalid request - userId is missing or invalid |
 | 500  | Server errors - provide error details in the message, this is only for unexpected errors |
 
 ### Request
@@ -661,7 +660,7 @@ The list of expected status codes:
 
 ### Request
 
-Possible operation changes are: DONE, CANCELED and FAILED.
+Possible operation changes are: `DONE`, `CANCELED` and `FAILED`.
 
 - Headers:
 	- `Content-Type: application/json`
