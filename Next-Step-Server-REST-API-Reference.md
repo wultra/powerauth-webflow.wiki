@@ -446,7 +446,7 @@ Disables an authentication method for given user and lists all authentication me
 
 ## Operations
 
-Operations detail contain following data:
+Operation detail contains following data:
 * **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated (field is required, value is optional, for generated operation use null as value)
 * **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name (required)
 * **userId** - ID of user in case the user has been already authorized (optional)
