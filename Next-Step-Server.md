@@ -14,7 +14,7 @@ Next step definitions need to be configured before deploying Next Step Server, s
 ## Next Step Server functionality
 
 Next Step Server implements following functionality:
-- management of Next Steps
+- management of next steps during authentication process
   - step definitions are loaded from database when Next Step Server starts
   - making decision about the next step of an operation given loaded step definitions, operation name, operation type, operation status and step authentication result
 - management of authentication methods
