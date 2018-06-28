@@ -117,8 +117,8 @@ Lists all authentication methods supported by the server.
 
 ```json
 {
-    "requestObject": {        
-    }
+  "requestObject": {
+  }
 }
 ```
 
@@ -145,22 +145,22 @@ Lists all authentication methods supported by the server.
       {
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
-        "displayNameKey": "method.username_password"
-      },
-      {
-        "authMethod": "POWERAUTH_TOKEN",
-        "hasUserInterface": true,
-        "displayNameKey": "method.powerauth_token"
+        "displayNameKey": "method.usernamePassword"
       },
       {
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
-        "displayNameKey": "method.show_operation_detail"
+        "displayNameKey": "method.showOperationDetail"
+      },
+      {
+        "authMethod": "POWERAUTH_TOKEN",
+        "hasUserInterface": true,
+        "displayNameKey": "method.powerauthToken"
       },
       {
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
-        "displayNameKey": "method.sms_key"
+        "displayNameKey": "method.smsKey"
       }
     ]
   }
@@ -190,9 +190,9 @@ Lists all authentication methods enabled for given user.
 
 ```json
 {
-    "requestObject" : {  
-        "userId": "12345678"
-    }
+  "requestObject": {
+    "userId": "roman"
+  }
 }
 ```
 
@@ -207,44 +207,44 @@ Lists all authentication methods enabled for given user.
   "responseObject": {
     "userAuthMethods": [
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "INIT",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
         "displayNameKey": "method.usernamePassword",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
         "displayNameKey": "method.showOperationDetail",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "POWERAUTH_TOKEN",
         "hasUserInterface": true,
         "displayNameKey": "method.powerauthToken",
         "config": {
-          "activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"
+          "activationId": "26c94bf8-f594-4bd8-9c51-93449926b644"
         }
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
         "displayNameKey": "method.smsKey",
@@ -254,7 +254,6 @@ Lists all authentication methods enabled for given user.
   }
 }
 ```
-
 
 ### Enable an authentication method for given user
 
@@ -285,17 +284,25 @@ Currently the only supported configuration is in the POWERAUTH_TOKEN method and 
 
 ```json
 {
-    "requestObject" : {
-        "userId": "12345678",
-        "authMethod": "POWERAUTH_TOKEN",
-        "config": {"activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"}
+  "requestObject": {
+    "userId": "roman",
+    "authMethod": "POWERAUTH_TOKEN",
+    "config": {
+      "activationId": "26c94bf8-f594-4bd8-9c51-93449926b644"
     }
+  }
 }
 ```
 
 For other authentication methods use the following configuration:
 ```
-        "config": null
+{
+  "requestObject": {
+    "userId": "roman",
+    "authMethod": "SMS_KEY",
+    "config": null
+  }
+}
 ```
 
 #### Response
@@ -309,42 +316,44 @@ For other authentication methods use the following configuration:
   "responseObject": {
     "userAuthMethods": [
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "INIT",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
         "displayNameKey": "method.usernamePassword",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
         "displayNameKey": "method.showOperationDetail",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "POWERAUTH_TOKEN",
         "hasUserInterface": true,
         "displayNameKey": "method.powerauthToken",
-        "config": {"activationId": "bfab8028-ff7c-4451-b602-98e1179464cd"}
+        "config": {
+          "activationId": "26c94bf8-f594-4bd8-9c51-93449926b644"
+        }
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
         "displayNameKey": "method.smsKey",
@@ -378,11 +387,10 @@ Disables an authentication method for given user and lists all authentication me
 
 ```json
 {
-    "requestObject" : {
-        "userId": "12345678",
-        "authMethod": "POWERAUTH_TOKEN",
-        "config": null
-    }
+  "requestObject": {
+    "userId": "roman",
+    "authMethod": "POWERAUTH_TOKEN"
+  }
 }
 ```
 
@@ -397,35 +405,35 @@ Disables an authentication method for given user and lists all authentication me
   "responseObject": {
     "userAuthMethods": [
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "INIT",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USER_ID_ASSIGN",
         "hasUserInterface": false,
         "displayNameKey": null,
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "USERNAME_PASSWORD_AUTH",
         "hasUserInterface": true,
         "displayNameKey": "method.usernamePassword",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SHOW_OPERATION_DETAIL",
         "hasUserInterface": true,
         "displayNameKey": "method.showOperationDetail",
         "config": null
       },
       {
-        "userId": "12345678",
+        "userId": "roman",
         "authMethod": "SMS_KEY",
         "hasUserInterface": true,
         "displayNameKey": "method.smsKey",
@@ -438,12 +446,111 @@ Disables an authentication method for given user and lists all authentication me
 
 ## Operations
 
-Operations contain following data:
-* **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name (required)
+Operations detail contain following data:
 * **operationId** - unique ID of the operation, it is either set while creating an operation or it is generated (field is required, value is optional, for generated operation use null as value)
+* **operationName** - name of the operations based on the purpose of the operation - different steps are defined for each operation name (required)
+* **userId** - ID of user in case the user has been already authorized (optional)
+* **result** - result of the last authentication step: CONTINUE, FAILED or DONE (required)
+* **timestampCreated** - timestamp when operation was created (required)
+* **timestampExpires** - timestamp when operation expires (required)
 * **operationData** - arbitrary string which contains data related to this operation, this data is not used during authorization and authentication (required). Since Web Flow version 0.20.0 the [structure of operation data is specified](./Off-line-Signatures-QR-Code#operation-data) for easier interpretation of data in Mobile token.
-* **params** - key-value pairs for additional parameters related to this operation (optional)
+* **steps** - next steps for the operation (required)
+* **history** - operation history with completed authentication steps (required)
 * **formData** - data displayed by the UI as well as data gathered from the user responses (required, discussed in details below)
+* **chosenAuthMethod** - authentication method chosen in current authentication step (optional)
+* **remainingAttempts** - remaining attempts for current authentication step (optional)
+* **expired** - whether operation was expired at the time of generating response (optional)
+
+Example of complete operation detail:
+
+```json
+{
+  "status": "OK",
+  "responseObject": {
+    "operationId": "3b1ec892-5267-4afe-9554-0707cad66854",
+    "operationName": "authorize_payment",
+    "userId": null,
+    "result": "CONTINUE",
+    "timestampCreated": "2018-06-28T12:04:00+0000",
+    "timestampExpires": "2018-06-28T12:04:15+0000",
+    "operationData": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+    "steps": [
+      {
+        "authMethod": "USER_ID_ASSIGN",
+        "params": []
+      },
+      {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "params": []
+      }
+    ],
+    "history": [
+      {
+        "authMethod": "INIT",
+        "authResult": "CONTINUE",
+        "requestAuthStepResult": "CONFIRMED"
+      }
+    ],
+    "formData": {
+      "title": {
+        "id": "operation.title",
+        "message": null
+      },
+      "greeting": {
+        "id": "operation.greeting",
+        "message": null
+      },
+      "summary": {
+        "id": "operation.summary",
+        "message": null
+      },
+      "config": [],
+      "banners": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": null,
+          "valueFormatType": "DATE",
+          "formattedValue": null,
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        }
+      ],
+      "dynamicDataLoaded": false,
+      "userInput": {}
+    },
+    "chosenAuthMethod": null,
+    "remainingAttempts": null,
+    "expired": false
+  }
+}
+```
 
 ### Operation formData
 
@@ -459,64 +566,68 @@ The **static part of formData** contains data related to the operation known whe
 ```json
 {
   "formData": {
-    "title": {
-      "id": "operation.title",
-      "value": "Confirm Payment"
-    },
-    "greeting" : {
-      "id" : "operation.greeting",
-      "value" : "Hello,\n please confirm following payment:"
-    },
-    "summary" : {
-      "id" : "operation.summary",
-      "value" : "Hello, please confirm payment 100 CZK to account 238400856/0300."
-    },
-    "config" : [ ],
-    "parameters": [
-      {
-        "type": "AMOUNT",
-        "id": "operation.amount",
-        "label": "Amount",
-        "valueFormatType": "AMOUNT",
-        "formattedValue": "100.00 CZK",
-        "amount": 100,
-        "currency": "CZK",
-        "currencyId": "operation.currency"
+      "title": {
+        "id": "operation.title",
+        "message": "Confirm Payment"
       },
-      {
-        "type": "KEY_VALUE",
-        "id": "operation.account",
-        "label": "To Account",
-        "valueFormatType": "ACCOUNT",
-        "formattedValue": "238400856/0300",
-        "value": "238400856/0300"
+      "greeting": {
+        "id": "operation.greeting",
+        "message": "Hello,\nplease confirm following payment:"
       },
-      {
-        "type": "KEY_VALUE",
-        "id": "operation.dueDate",
-        "label": "Due Date",
-        "valueFormatType": "DATE",
-        "formattedValue": "Jun 29, 2017",
-        "value": "2019-06-29"
+      "summary": {
+        "id": "operation.summary",
+        "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
       },
-      {
-        "type": "NOTE",
-        "id": "operation.note",
-        "label": "Note",
-        "valueFormatType": "TEXT",
-        "formattedValue": "Utility Bill Payment - 05/2017",
-        "note": "Utility Bill Payment - 05/2017"
-      },      
-      {
-        "type": "HEADING",
-        "id": "operation.heading",
-        "label": null,
-        "valueFormatType": "LOCALIZED_TEXT",
-        "formattedValue": "Confirm Payment",
-        "value": "operation.title"
+      "config": [],
+      "banners": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": "Amount",
+          "valueFormatType": "AMOUNT",
+          "formattedValue": "100.00 CZK",
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": "To Account",
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": "238400856/0300",
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": "Due Date",
+          "valueFormatType": "DATE",
+          "formattedValue": "Jun 29, 2017",
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": "Note",
+          "valueFormatType": "TEXT",
+          "formattedValue": "Utility Bill Payment - 05/2017",
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "HEADING",
+          "id": "operation.heading",
+          "label": null,
+          "valueFormatType": "LOCALIZED_TEXT",
+          "formattedValue": "Confirm Payment",
+          "value": "operation.title"
+        }
+      ],
+      "dynamicDataLoaded": false,
+      "userInput": { 
       }
-    ]
-  }
+   }
 }
 ```
 
@@ -575,33 +686,38 @@ The **dynamic part of formData** contains additional data which is loaded once t
       {
         "type": "BANK_ACCOUNT_CHOICE",
         "id": "operation.bankAccountChoice",
-        "label": "From Account",
+        "label": "From Your Account",
         "bankAccounts": [
           {
             "number": "12345678/1234",
+            "accountId": "CZ4012340000000012345678",
             "name": "Běžný účet v CZK",
             "balance": 24394.52,
             "currency": "CZK",
-            "usableForPayment": true,
+            "usableForPayment": false,
             "unusableForPaymentReason": null
           },
           {
             "number": "87654321/4321",
+            "accountId": "CZ4043210000000087654321",
             "name": "Spořící účet v CZK",
-            "balance": 158121.10,
+            "balance": 158121.1,
             "currency": "CZK",
-            "usableForPayment": true,
+            "usableForPayment": false,
             "unusableForPaymentReason": null
           },
           {
             "number": "44444444/1111",
+            "accountId": "CZ4011110000000044444444",
             "name": "Spořící účet v EUR",
-            "balance": 1.90,
+            "balance": 1.9,
             "currency": "EUR",
             "usableForPayment": false,
             "unusableForPaymentReason": "Low account balance"
           }
-        ]
+        ],
+        "enabled": true,
+        "defaultValue": "CZ4012340000000012345678"
       }
     ]
   }
@@ -664,9 +780,8 @@ The formData uses userInput JSON structure while **gathering input from the user
 {
   "formData": {
     "userInput": {
-      "operation.bankAccountChoice": "87654321/4321",
-      "operation.bankAccountChoice.disabled": "true",
-      "offlineMode.enabled": "true"
+      "operation.bankAccountChoice": "CZ4012340000000012345678",
+      "operation.bankAccountChoice.disabled": "true"
     }
   }
 }
@@ -791,71 +906,88 @@ Creates an operation in Next Step server.
 
 ```json
 {
-  "status" : "OK",
-  "responseObject" : {
-    "operationId" : "daf813db-5f98-4338-b62d-518ab64c4757",
-    "operationName" : "authorize_payment",
-    "result" : "CONTINUE",
-    "resultDescription" : null,
-    "timestampCreated" : "2018-03-19T09:45:14Z",
-    "timestampExpires" : "2018-03-19T09:50:14Z",
-    "operationData" : null,
-    "steps" : [ {
-      "authMethod" : "USER_ID_ASSIGN",
-      "params" : [ ]
-    }, {
-      "authMethod" : "USERNAME_PASSWORD_AUTH",
-      "params" : [ ]
-    } ],
-    "formData" : {
-      "title" : {
-        "id" : "operation.title",
-        "value" : null
+  "status": "OK",
+  "responseObject": {
+    "operationId": "51045c7d-1d6b-4de8-9313-cd4af7316c0b",
+    "operationName": "authorize_payment",
+    "result": "CONTINUE",
+    "resultDescription": null,
+    "timestampCreated": "2018-06-20T10:17:31+0000",
+    "timestampExpires": "2018-06-20T10:22:31+0000",
+    "operationData": null,
+    "steps": [
+      {
+        "authMethod": "USER_ID_ASSIGN",
+        "params": []
       },
-      "greeting" : {
-        "id" : "operation.greeting",
-        "value" : null
+      {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "params": []
+      }
+    ],
+    "formData": {
+      "title": {
+        "id": "operation.title",
+        "message": null
       },
-      "summary" : {
-        "id" : "operation.summary",
-        "value" : null
+      "greeting": {
+        "id": "operation.greeting",
+        "message": null
       },
-      "config" : [ ],
-      "parameters" : [ {
-        "type" : "AMOUNT",
-        "id" : "operation.amount",
-        "label" : null,
-        "valueFormatType" : "AMOUNT",
-        "formattedValue" : null,
-        "amount" : 100,
-        "currency" : "CZK",
-        "currencyId" : "operation.currency"
-      }, {
-        "type" : "KEY_VALUE",
-        "id" : "operation.account",
-        "label" : null,
-        "valueFormatType" : "ACCOUNT",
-        "formattedValue" : null,
-        "value" : "238400856/0300"
-      }, {
-        "type" : "KEY_VALUE",
-        "id" : "operation.dueDate",
-        "label" : null,
-        "valueFormatType" : "DATE",
-        "formattedValue" : null,
-        "value" : "2017-06-29"
-      }, {
-        "type" : "NOTE",
-        "id" : "operation.note",
-        "label" : null,
-        "valueFormatType" : "TEXT",
-        "formattedValue" : null,
-        "note" : "Utility Bill Payment - 05/2017"
-      } ],
-      "dynamicDataLoaded" : false,
-      "userInput" : { }
+      "summary": {
+        "id": "operation.summary",
+        "message": null
+      },
+      "config": [],
+      "banners": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": null,
+          "valueFormatType": "DATE",
+          "formattedValue": null,
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        },
+        {
+          "type": "HEADING",
+          "id": "operation.heading",
+          "label": null,
+          "valueFormatType": "LOCALIZED_TEXT",
+          "formattedValue": null,
+          "value": "operation.title"
+        }
+      ],
+      "dynamicDataLoaded": false,
+      "userInput": {}
     },
-    "expired" : false
+    "expired": false
   }
 }
 ```
@@ -883,8 +1015,8 @@ Updates an operation in Next Step server.
 ```json
 {
   "requestObject": {
-    "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
-    "userId": "12345678",
+    "operationId": "4e02b39b-1ecb-440a-a942-cc27bc07d203",
+    "userId": "roman",
     "authMethod": "USERNAME_PASSWORD_AUTH",
     "authStepResult": "CONFIRMED",
     "authStepResultDescription": null,
@@ -902,18 +1034,14 @@ Updates an operation in Next Step server.
 {
   "status": "OK",
   "responseObject": {
-    "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4",
+    "operationId": "4e02b39b-1ecb-440a-a942-cc27bc07d203",
     "operationName": "authorize_payment",
-    "userId": "12345678",
+    "userId": "roman",
     "result": "CONTINUE",
     "resultDescription": null,
-    "timestampCreated": "2017-11-19T19:18:11Z",
-    "timestampExpires": "2017-11-19T19:23:11Z",
+    "timestampCreated": "2018-06-28T12:20:28+0000",
+    "timestampExpires": "2018-06-28T12:20:43+0000",
     "steps": [
-      {
-        "authMethod": "POWERAUTH_TOKEN",
-        "params": []
-      },
       {
         "authMethod": "SMS_KEY",
         "params": []
@@ -947,7 +1075,7 @@ Retrieves detail of an operation in the Next Step server.
 ```json
 {
   "requestObject" : {
-    "operationId": "3e87f071-2f08-4341-9034-47cb5f8a3fb4"
+    "operationId" : "4e02b39b-1ecb-440a-a942-cc27bc07d203"
   }
 }
 ```
@@ -959,78 +1087,93 @@ Retrieves detail of an operation in the Next Step server.
 
 ```json
 {
-  "status" : "OK",
-  "responseObject" : {
-    "operationId" : "daf813db-5f98-4338-b62d-518ab64c4757",
-    "operationName" : "authorize_payment",
-    "userId" : null,
-    "result" : "CONTINUE",
-    "timestampCreated" : "2018-03-19T09:45:15Z",
-    "timestampExpires" : "2018-03-19T09:50:15Z",
-    "operationData" : "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
-    "steps" : [ {
-      "authMethod" : "USER_ID_ASSIGN",
-      "params" : [ ]
-    }, {
-      "authMethod" : "USERNAME_PASSWORD_AUTH",
-      "params" : [ ]
-    } ],
-    "history" : [ {
-      "authMethod" : "INIT",
-      "authResult" : "CONTINUE",
-      "requestAuthStepResult" : "CONFIRMED"
-    } ],
-    "formData" : {
-      "title" : {
-        "id" : "operation.title",
-        "value" : null
+  "status": "OK",
+  "responseObject": {
+    "operationId": "4e02b39b-1ecb-440a-a942-cc27bc07d203",
+    "operationName": "authorize_payment",
+    "userId": "roman",
+    "result": "CONTINUE",
+    "timestampCreated": "2018-06-28T12:20:26+0000",
+    "timestampExpires": "2018-06-28T12:20:43+0000",
+    "operationData": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+    "steps": [
+      {
+        "authMethod": "SMS_KEY",
+        "params": []
+      }
+    ],
+    "history": [
+      {
+        "authMethod": "INIT",
+        "authResult": "CONTINUE",
+        "requestAuthStepResult": "CONFIRMED"
       },
-      "greeting" : {
-        "id" : "operation.greeting",
-        "value" : null
+      {
+        "authMethod": "USERNAME_PASSWORD_AUTH",
+        "authResult": "CONTINUE",
+        "requestAuthStepResult": "CONFIRMED"
+      }
+    ],
+    "formData": {
+      "title": {
+        "id": "operation.title",
+        "message": null
       },
-      "summary" : {
-        "id" : "operation.summary",
-        "value" : null
+      "greeting": {
+        "id": "operation.greeting",
+        "message": null
       },
-      "config" : [ ],
-      "parameters" : [ {
-        "type" : "AMOUNT",
-        "id" : "operation.amount",
-        "label" : null,
-        "valueFormatType" : "AMOUNT",
-        "formattedValue" : null,
-        "amount" : 100,
-        "currency" : "CZK",
-        "currencyId" : "operation.currency"
-      }, {
-        "type" : "KEY_VALUE",
-        "id" : "operation.account",
-        "label" : null,
-        "valueFormatType" : "ACCOUNT",
-        "formattedValue" : null,
-        "value" : "238400856/0300"
-      }, {
-        "type" : "KEY_VALUE",
-        "id" : "operation.dueDate",
-        "label" : null,
-        "valueFormatType" : "DATE",
-        "formattedValue" : null,
-        "value" : "2017-06-29"
-      }, {
-        "type" : "NOTE",
-        "id" : "operation.note",
-        "label" : null,
-        "valueFormatType" : "TEXT",
-        "formattedValue" : null,
-        "note" : "Utility Bill Payment - 05/2017"
-      } ],
-      "dynamicDataLoaded" : false,
-      "userInput" : { }
+      "summary": {
+        "id": "operation.summary",
+        "message": null
+      },
+      "config": [],
+      "banners": [],
+      "parameters": [
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
+          "value": "238400856/0300"
+        },
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.dueDate",
+          "label": null,
+          "valueFormatType": "DATE",
+          "formattedValue": null,
+          "value": "2017-06-29"
+        },
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        }
+      ],
+      "dynamicDataLoaded": false,
+      "userInput": {
+        "operation.bankAccountChoice": "CZ4012340000000012345678",
+        "operation.bankAccountChoice.disabled": "true"
+      }
     },
-    "chosenAuthMethod" : null,
-    "remainingAttempts" : null,
-    "expired" : false
+    "chosenAuthMethod": "SMS_KEY",
+    "remainingAttempts": 3,
+    "expired": true
   }
 }
 ```
@@ -1058,7 +1201,7 @@ Lists pending operation for given user and authentication method.
 ```json
 {
   "requestObject" : {
-    "userId" : "12345678",
+    "userId" : "roman",
     "authMethod" : "POWERAUTH_TOKEN"
   }
 }
@@ -1162,99 +1305,96 @@ Updates operation formData for given operation. Only the userInput part of formD
 
 ```json
 {
-  "requestObject": {
-    "operationId": "61bb3287-70ee-4159-9e62-d085b663c9cd",
-    "formData": {
-      "title": {
-        "id": "operation.title",
-        "value": "Confirm Payment"
+  "formData": {
+    "title": {
+      "id": "operation.title",
+      "message": "Confirm Payment"
+    },
+    "greeting": {
+      "id": "operation.greeting",
+      "message": "Hello,\nplease confirm following payment:"
+    },
+    "summary": {
+      "id": "operation.summary",
+      "message": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+    },
+    "config": [],
+    "banners": [],
+    "parameters": [
+      {
+        "type": "AMOUNT",
+        "id": "operation.amount",
+        "label": "Amount",
+        "valueFormatType": "AMOUNT",
+        "formattedValue": "100.00 CZK",
+        "amount": 100,
+        "currency": "CZK",
+        "currencyId": "operation.currency"
       },
-      "greeting": {
-        "id": "operation.greeting",
-        "value": "Hello,\n please confirm following payment:"
+      {
+        "type": "KEY_VALUE",
+        "id": "operation.account",
+        "label": "To Account",
+        "valueFormatType": "ACCOUNT",
+        "formattedValue": "238400856/0300",
+        "value": "238400856/0300"
       },
-      "summary": {
-        "id": "operation.summary",
-        "value": "Hello, please confirm payment 100 CZK to account 238400856/0300."
+      {
+        "type": "KEY_VALUE",
+        "id": "operation.dueDate",
+        "label": "Due Date",
+        "valueFormatType": "DATE",
+        "formattedValue": "Jun 29, 2017",
+        "value": "2017-06-29"
       },
-      "config": [],
-      "parameters": [
-        {
-          "type": "AMOUNT",
-          "id": "operation.amount",
-          "label": "Amount",
-          "valueFormatType": "AMOUNT",
-          "formattedValue": "100.00 CZK",
-          "amount": 100,
-          "currency": "CZK",
-          "currencyId": "operation.currency"
-        },
-        {
-          "type": "KEY_VALUE",
-          "id": "operation.account",
-          "label": "To Account",
-          "valueFormatType": "ACCOUNT",
-          "formattedValue": "238400856/0300",
-          "value": "238400856/0300"
-        },
-        {
-          "type": "KEY_VALUE",
-          "id": "operation.dueDate",
-          "label": "Due Date",
-          "valueFormatType": "DATE",
-          "formattedValue": "Jun 29, 2017",
-          "value": "2017-06-29"
-        },
-        {
-          "type": "NOTE",
-          "id": "operation.note",
-          "label": "Note",
-          "valueFormatType": "TEXT",
-          "formattedValue": "Utility Bill Payment - 05/2017",
-          "note": "Utility Bill Payment - 05/2017"
-        },
-        {
-          "type": "BANK_ACCOUNT_CHOICE",
-          "id": "operation.bankAccountChoice",
-          "label": "From Your Account",
-          "bankAccounts": [
-            {
-              "number": "12345678/1234",
-              "accountId": "CZ4012340000000012345678",
-              "name": "Běžný účet v CZK",
-              "balance": 24394.52,
-              "currency": "CZK",
-              "usableForPayment": true,
-              "unusableForPaymentReason": null
-            },
-            {
-              "number": "87654321/4321",
-              "accountId": "CZ4043210000000087654321",
-              "name": "Spořící účet v CZK",
-              "balance": 158121.1,
-              "currency": "CZK",
-              "usableForPayment": true,
-              "unusableForPaymentReason": null
-            },
-            {
-              "number": "44444444/1111",
-              "accountId": "CZ4011110000000044444444",
-              "name": "Spořící účet v EUR",
-              "balance": 1.9,
-              "currency": "EUR",
-              "usableForPayment": false,
-              "unusableForPaymentReason": "Low account balance"
-            }
-          ],
-          "enabled": true,
-          "defaultValue": null
-        }
-      ],
-      "dynamicDataLoaded": true,
-      "userInput": {
-        "operation.bankAccountChoice": "CZ4012340000000012345678",
-        "operation.bankAccountChoice.disabled": "true"
+      {
+        "type": "NOTE",
+        "id": "operation.note",
+        "label": "Note",
+        "valueFormatType": "TEXT",
+        "formattedValue": "Utility Bill Payment - 05/2017",
+        "note": "Utility Bill Payment - 05/2017"
+      },
+      {
+        "type": "BANK_ACCOUNT_CHOICE",
+        "id": "operation.bankAccountChoice",
+        "label": "From Your Account",
+        "bankAccounts": [
+          {
+            "number": "12345678/1234",
+            "accountId": "CZ4012340000000012345678",
+            "name": "Běžný účet v CZK",
+            "balance": 24394.52,
+            "currency": "CZK",
+            "usableForPayment": false,
+            "unusableForPaymentReason": null
+          },
+          {
+            "number": "87654321/4321",
+            "accountId": "CZ4043210000000087654321",
+            "name": "Spořící účet v CZK",
+            "balance": 158121.1,
+            "currency": "CZK",
+            "usableForPayment": false,
+            "unusableForPaymentReason": null
+          },
+          {
+            "number": "44444444/1111",
+            "accountId": "CZ4011110000000044444444",
+            "name": "Spořící účet v EUR",
+            "balance": 1.9,
+            "currency": "EUR",
+            "usableForPayment": false,
+            "unusableForPaymentReason": "Low account balance"
+          }
+        ],
+        "enabled": true,
+        "defaultValue": "CZ4012340000000012345678"
       }
+    ],
+    "dynamicDataLoaded": true,
+    "userInput": {
+      "operation.bankAccountChoice": "CZ4012340000000012345678"
     }
   }
 }
