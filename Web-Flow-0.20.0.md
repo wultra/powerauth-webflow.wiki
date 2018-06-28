@@ -136,6 +136,11 @@ CREATE TABLE ns_operation_config (
 );
 ```
 
+In case you create the table by a different user than owner of the PowerAuth schema, grant access to this table (change `powerauth` to actual DB schema name in case it differs in your deployment):
+```sql
+GRANT ALL PRIVILEGES ON powerauth.ns_operation_config TO powerauth;
+```
+
 Existing operations need to be configured, see example:
 ```sql
 INSERT INTO ns_operation_config (operation_name, template_version, template_id, mobile_token_mode) VALUES ('login', 'A', 2, '{"type":"2FA","variants":["possession_knowledge","possession_biometry"]}');
