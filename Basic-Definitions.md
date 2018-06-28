@@ -118,7 +118,7 @@ Since Web Flow version 0.20.0 the [suggested format of operation data is specifi
 
 ### Operation form data
 
-Structured data which is used when displaying operation details. The structure of form data is documented [in Next Step documentation](./Next-Step-Server-REST-API-Reference.html#operation-formdata).
+Structured data which is used when displaying operation details. The structure of form data is documented [in Next Step documentation](./Next-Step-Server-REST-API-Reference#operation-formdata).
 
 _For example a payment operation contains following form data:_
 
