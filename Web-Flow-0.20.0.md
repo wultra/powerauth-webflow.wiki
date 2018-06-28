@@ -58,16 +58,6 @@ Sample Data Adapter implementation has been moved to: https://github.com/lime-co
 
 The Data Adapter source code is no longer part of the powerauth-webflow repository except for Data Adapter model and Data Adapter client projects.
 
-### Logging of Web Flow
-
-Web Flow now contains not only SEVERE level log messages, however it contains many new WARNING, INFO and FINE log messages. You can change the default log level using application.properties, for instance:
-
-```properties
-logging.level.io.getlime.security=FINE
-```
-
-The default log level is INFO.
-
 ### Support for banners
 
 When creating a new operation you can specify banners which are displayed as messages with an icon above the operation.
