@@ -152,3 +152,33 @@ The parameters are:
 * `template_version` - use `A` as the current version
 * `template_id` - 1 = login, 2 = payment
 * `mobile_token_mode` - type field contains either `1FA` or `2FA` depending on number of factors, variants contains allowed keys. See [PowerAuth documentation](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures) for details.
+
+## Java 9 support
+
+PowerAuth version 0.19.0 supports Java 9. However, due to the short support cycle of Java 9 we recommend to use Java 8 in production for PowerAuth and wait with Java upgrade for Java 11 which will be the next long-term support release.
+
+## JMX disabled by default
+
+Spring JMX (Java Management Extensions) is now disabled by default. This change slightly decreases startup time of PowerAuth and avoids unecessary exposing of information about PowerAuth data sources. 
+
+If you want to enable Spring JMX, you can re-enable it using configuration property:
+
+```properties
+spring.jmx.enabled=true
+```
+
+## Upgrade to Spring boot 2
+
+The whole PowerAuth stack now uses Spring boot 2. In case you integrate your application with PowerAuth using client APIs we recommend to migrate your application to Spring boot 2 to avoid compatiblity issues.
+
+## Improved logging of PowerAuth
+
+The whole PowerAuth stack now logs additional information on INFO log level. Depending on number of requests from mobile devices the log files can increase in size. 
+
+In case you run into disk space issues due to log size, we recommend you take one of the following actions:
+* Configure log rotation in web container which hosts PowerAuth.
+* Change the default log level to `WARN` using configuration property:
+```properties
+logging.level.root=WARN
+```
+* Allocate more disk space for logs.
