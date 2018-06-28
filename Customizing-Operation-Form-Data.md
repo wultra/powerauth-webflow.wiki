@@ -23,6 +23,8 @@ Following structured custom form data attributes are available:
 - `NOTE` - free text
 - `BANK_ACCOUNT_CHOICE` - choice of a bank account
 - `KEY_VALUE` - generic key-value field
+- `BANNER` - banner which is displayed above form field
+- `HEADING` - heading with label 
 - `PARTY_INFO` - information about party
 
 ## Value Formatting
