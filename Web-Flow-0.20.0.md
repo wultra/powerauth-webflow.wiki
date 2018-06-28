@@ -16,11 +16,16 @@ This method has been replaced by:
 DecorateOperationFormDataResponse decorateFormData(String userId, OperationContext operationContext)
 ```
 
-Additionally almost all methods in Data Adapter interface contain the `OperationContext` object which provides access to:
+Additionally, almost all methods in Data Adapter interface contain the `OperationContext` object which provides access to:
 * Operation ID
 * Operation name
 * Operation data
 * Operation form data
+* Additional operation attributes
+
+The updated Data Adapter interface and REST API is documented in following chapters:
+* [Data Adapter REST API Reference](./Data-Adapter-REST-API-Reference)
+* [Implementing the Data Adapter Interface](./Implementing-the-Data-Adapter-Interface)
 
 ### DB Migration to BCrypt
 
