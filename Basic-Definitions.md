@@ -137,8 +137,9 @@ A structured type of form field in operation form data:
 - `NOTE`
 - `BANK_ACCOUNT_CHOICE`
 - `KEY_VALUE`
+- `HEADING`
 
-See [Next Step documentation](./Next-Step-Server-REST-API-Reference.html#operation-formdata).
+See [Next Step documentation](./Next-Step-Server-REST-API-Reference#operation-formdata).
 
 ### Operation history
 
