@@ -636,12 +636,17 @@ The usage of static formData:
   * field is required
   * id is the localization key
   * value is the localized text displayed on the page
-* **message** - displayed as message on the page with operation details
+* **greeting** - displayed as a greeting message in the mobile application without operation details
+  * field is required
+  * id is the localization key
+  * value is the localized text displayed in the mobile application
+* **summary** - displayed as a summary message on the web page with operation details
   * field is required
   * id is the localization key
   * value is the localized text displayed on the page
 * **config** - configures individual form fields (e.g. default values, enabled/disabled state, etc.)
   * field is required, however the config list can be empty
+* **banners** - banners which can be displayed above form
 * **parameters** - operation parameters which are displayed on the page with operation details
   * field is required, however the parameter list can be empty
 
