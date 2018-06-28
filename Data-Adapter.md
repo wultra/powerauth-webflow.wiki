@@ -15,7 +15,9 @@ Following functionality needs to be customized during Web Flow deployment by imp
 
 - perform user authentication with remote backend based on provided credentials
 - retrieve user details for given user ID
-- retrieve dynamic data such as bank account information for given user
+- decorate form data for given user (e.g. add user bank account list)
 - form data change notification
 - operation status change notification
-- send authorization SMS with OTP
+- generate authorization code
+- generate authorization SMS text
+- send authorization SMS 
