@@ -21,3 +21,5 @@ Following functionality needs to be customized during Web Flow deployment by imp
 - generate authorization code
 - generate authorization SMS text
 - send authorization SMS 
+
+The Data Adapter service implementation is described in chapter [Implementing the Data Adapter Interface](./Implementing-the-Data-Adapter-Interface)
