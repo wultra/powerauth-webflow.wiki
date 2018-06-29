@@ -96,7 +96,7 @@ Example:
 formData.addHeading("operation.heading", "Something important", ValueFormatType.TEXT);
 ```
 
-### Added "third party info" form data type
+### Added "party info" form data type displaying third party information
 
 The new `PARTY_INFO` data type can be added to an operation.
 
