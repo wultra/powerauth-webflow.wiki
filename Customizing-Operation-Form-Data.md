@@ -33,6 +33,7 @@ Following form data attributes support value formatting:
 - `AMOUNT`
 - `NOTE`
 - `KEY_VALUE`
+- `HEADING`
 
 The value is formatted based on specified format type. The following format types can be used:
 - `TEXT` - value is not formatted
