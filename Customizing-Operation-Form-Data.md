@@ -168,10 +168,10 @@ The example below decorates operation form data by adding information about thir
 ```java
 // Add information about 3rd party
 PartyInfo partyInfo = new PartyInfo();
-partyInfo.setName("Tesco");
-partyInfo.setLogoUrl("https://itesco.cz/img/logo/logo.svg");
-partyInfo.setDescription("Objevte více příběhů psaných s chutí");
-partyInfo.setWebsiteUrl("https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012");
+partyInfo.setName("Tesco PLC");
+partyInfo.setLogoUrl("https://www.tescoplc.com/media/474818/plc_image_logo.png?anchor=center&mode=crop&width=820&height=462&rnd=131722809190000000");
+partyInfo.setDescription("British groceries and general merchandise retailer");
+partyInfo.setWebsiteUrl("https://www.tescoplc.com");
 formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
 
