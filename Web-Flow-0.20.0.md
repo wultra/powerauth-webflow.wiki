@@ -60,7 +60,7 @@ The Data Adapter source code is no longer part of the powerauth-webflow reposito
 
 ### Support for banners
 
-When creating a new operation you can specify banners which are displayed as messages with an icon above the operation.
+The new `BANNER` form data type can be added to an operation. When creating a new operation you can specify banners which are displayed as messages with an icon above the operation.
 
 Examples:
 ```
@@ -71,7 +71,7 @@ formData.addBanner(BannerType.BANNER_INFO, "banner.info");
 
 The messages are localized using message resources based on provided localization keys.
 
-Banners can be also inserted above any form data fields:
+Banners can be also inserted above any form data fields (usually used when decorating operation form data):
 
 ```java
 Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
