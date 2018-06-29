@@ -42,7 +42,7 @@ Web Flow can coexist with PowerAuth in the same database schema or it can use a 
 
 - **ns_operation** - the table stores details of Web Flow operations. Only the last status is stored in this table, changes of operations are stored in table ns_operation_history.
 
-- **ns_operation_config** - the table stores configuration of Web Flow operations.
+- **ns_operation_config** - the table stores configuration of Web Flow operations including configuration of mobile templates.
 
 - **ns_operation_history** - the table stores all changes of operations.
 
