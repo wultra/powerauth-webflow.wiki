@@ -89,11 +89,26 @@ formData.addKeyValue("operation.dueDate", paymentForm.getDueDate(), ValueFormatT
 
 ### Added "heading" form data type
 
-The new "heading" data type can be added to an operation
+The new `HEADING` form data type can be added to an operation.
 
 Example:
 ```java
 formData.addHeading("operation.heading", "Something important", ValueFormatType.TEXT);
+```
+
+### Added "third party info" form data type
+
+The new `PARTY_INFO` data type can be added to an operation.
+
+Example:
+```java
+// Add information about 3rd party
+PartyInfo partyInfo = new PartyInfo();
+partyInfo.setName("Tesco PLC");
+partyInfo.setLogoUrl("https://www.tescoplc.com/media/474818/plc_image_logo.png?anchor=center&mode=crop&width=820&height=462&rnd=131722809190000000");
+partyInfo.setDescription("British groceries and general merchandise retailer");
+partyInfo.setWebsiteUrl("https://www.tescoplc.com");
+formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
 
 ### Updated offline QR codes and operation templates
