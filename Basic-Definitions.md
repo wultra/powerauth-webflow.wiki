@@ -138,6 +138,7 @@ A structured type of form field in operation form data:
 - `BANK_ACCOUNT_CHOICE`
 - `KEY_VALUE`
 - `HEADING`
+- `PARTY_INFO`
 
 See [Next Step documentation](./Next-Step-Server-REST-API-Reference#operation-formdata).
 
