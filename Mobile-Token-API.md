@@ -163,8 +163,7 @@ Confirms an operation with given ID and data. This endpoint requires a signature
 
 ```json
 {
-  "status": "OK",
-  "responseObject": null
+  "status": "OK"
 }
 ```
 
@@ -205,8 +204,7 @@ Reject an operation with given ID, with a provided reason.
 
 ```json
 {
-  "status": "OK",
-  "responseObject": null
+  "status": "OK"
 }
 ```
 
