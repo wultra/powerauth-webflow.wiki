@@ -284,7 +284,7 @@ The data format is designed with forward compatibility in mind. This means that 
   - All unsupported data fields are treated as `T{TEXT}` (e.g. arbitrary attribute with text as it is)
   - All unsupported templates are treated as [`0` Generic](#0-generic)
 
-## How to prepare data for QR codes
+## How to generate QR codes
 
 The general principles of using offline signatures in PowerAuth are documented in chapter [Offline Signatures](https://github.com/lime-company/powerauth-server/wiki/Offline-Signatures).
 
