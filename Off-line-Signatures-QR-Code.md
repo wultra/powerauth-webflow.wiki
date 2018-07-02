@@ -288,7 +288,7 @@ The data format is designed with forward compatibility in mind. This means that 
 
 The general principles of using offline signatures in PowerAuth are documented in chapter [Offline Signatures](https://github.com/lime-company/powerauth-server/wiki/Offline-Signatures).
 
-The concrete steps for generating offline signature QR codes in Web Flow are following:
+The concrete steps for generating offline signature QR codes using PowerAuth SOAP service for Web Flow are following:
 
 ### 1. Construct offline signature data payload:
 
