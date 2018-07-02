@@ -145,7 +145,7 @@ Confirms an operation with given ID and data. This endpoint requires a signature
 
 - Headers:
     - `Content-Type: application/json`
-    - `X-PowerAuth-Signature: ...`
+    - `X-PowerAuth-Authorization: ...`
 
 ```json
 {
@@ -187,7 +187,7 @@ Reject an operation with given ID, with a provided reason.
 
 - Headers:
     - `Content-Type: application/json`
-    - `X-PowerAuth-Signature: ...`
+    - `X-PowerAuth-Authorization: ...`
 
 ```json
 {
