@@ -37,7 +37,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Response
+#### OK Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
@@ -45,5 +45,69 @@ Registers a device to push notifications.
 ```json
 {
   "status": "OK"
+}
+```
+
+#### Error - Push Registration Failed
+- Returned when Push Server returns error during registration.
+- Status Code: `500`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "PUSH_REGISTRATION_FAILED",
+        "message": "Push registration failed in Mobile Token API component."
+    }
+}
+```
+
+#### Error - PowerAuth Authentication Failed
+- Returned when PowerAuth authentication fails.
+- Status Code: `401`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "POWERAUTH_AUTH_FAIL",
+        "message": "Unable to verify device registration"
+    }
+}
+```
+
+#### Error - Invalid Request Object
+- Returned when request object is invalid.
+- Status Code: `400`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "INVALID_REQUEST",
+        "message": "Invalid request object sent to Mobile Token API component."
+    }
+}
+```
+
+#### Error - Invalid Activation
+- Returned when application or activation is invalid.
+- Status Code: `400`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+{
+    "status": "ERROR",
+    "responseObject": {
+        "code": "INVALID_ACTIVATION",
+        "message": "Invalid activation found in Mobile Token API component."
+    }
 }
 ```
