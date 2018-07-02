@@ -64,6 +64,8 @@ Registers a device to push notifications.
 }
 ```
 
+Note: the 500 code is confusing and will be replaced by 400 in next release: https://github.com/lime-company/powerauth-webflow/issues/320
+
 #### Error Response - PowerAuth Authentication Failed
 - Returned when PowerAuth authentication fails.
 - Status Code: `401`
