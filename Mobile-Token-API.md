@@ -192,8 +192,8 @@ Reject an operation with given ID, with a provided reason.
 ```json
 {
   "requestObject": {
-      "id": "10de0b9c-791f-4e9f-93c4-e2203951c307",
-      "reason": "INCORRECT_DATA"
+    "id": "352d6cfa-b8d7-4366-af1f-c99b071b4dc4",
+    "reason": "INCORRECT_DATA"
   }
 }
 ```
