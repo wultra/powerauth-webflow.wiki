@@ -290,7 +290,7 @@ The general principles of using offline signatures in PowerAuth are documented i
 
 The concrete steps for generating offline signature QR codes in Web Flow are following:
 
-### Construct offline signature data payload:
+### 1. Construct offline signature data payload:
 
 ```
 {OPERATION_ID}\n
