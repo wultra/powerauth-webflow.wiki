@@ -54,7 +54,7 @@ Supported platforms:
 
 #### Error Response - Push Registration Failed
 - Returned when Push Server returns error during registration.
-- Status Code: `500`
+- Status Code: `400`
 - Headers:
     - `Content-Type: application/json`
 
@@ -67,8 +67,6 @@ Supported platforms:
     }
 }
 ```
-
-The 500 error code is confusing and will be replaced by 400 in next release: https://github.com/lime-company/powerauth-webflow/issues/320
 
 #### Error Response - PowerAuth Authentication Failed
 - Returned when PowerAuth authentication fails.
