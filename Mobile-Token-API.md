@@ -150,8 +150,8 @@ Confirms an operation with given ID and data. This endpoint requires a signature
 ```json
 {
   "requestObject": {
-      "id": "10de0b9c-791f-4e9f-93c4-e2203951c307",
-      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017"
+    "id": "3699a9c0-45f0-458d-84bc-5bde7ec384f7",
+    "data": "A1*A100CZK*Q238400856\/0300**D20170629*NUtility Bill Payment - 05\/2017"
   }
 }
 ```
