@@ -300,6 +300,15 @@ The concrete steps for generating offline signature QR codes using PowerAuth SOA
 {FLAGS}
 ```
 
+For example:
+```
+5ff1b1ed-a3cc-45a3-8ab0-ed60950312b6
+Payment
+Please confirm this payment
+A1*A100CZK*ICZ2730300000001165254011*D20180425
+B
+```
+
 The meaning of individual fields is explained in chapter [Operation Attributes](./operation-attributes). Note that the field values should be normalized as discussed in the same chapter.
 
 ### 2. Call PowerAuth SOAP method for creating personalized offline signature payload
