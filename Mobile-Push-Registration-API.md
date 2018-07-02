@@ -48,8 +48,7 @@ Supported platforms:
 
 ```json
 {
-  "status": "OK",
-  "responseObject": null
+  "status": "OK"
 }
 ```
 
