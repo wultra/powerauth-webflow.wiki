@@ -44,7 +44,8 @@ Registers a device to push notifications.
 
 ```json
 {
-  "status": "OK"
+  "status": "OK",
+  "responseObject": null
 }
 ```
 
