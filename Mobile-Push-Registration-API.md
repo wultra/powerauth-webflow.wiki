@@ -48,7 +48,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Error - Push Registration Failed
+#### Error Response - Push Registration Failed
 - Returned when Push Server returns error during registration.
 - Status Code: `500`
 - Headers:
@@ -64,7 +64,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Error - PowerAuth Authentication Failed
+#### Error Response - PowerAuth Authentication Failed
 - Returned when PowerAuth authentication fails.
 - Status Code: `401`
 - Headers:
@@ -80,7 +80,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Error - Invalid Request Object
+#### Error Response - Invalid Request Object
 - Returned when request object is invalid.
 - Status Code: `400`
 - Headers:
@@ -96,7 +96,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### Error - Invalid Activation
+#### Error Response - Invalid Activation
 - Returned when application or activation is invalid.
 - Status Code: `400`
 - Headers:
