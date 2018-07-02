@@ -67,44 +67,59 @@ Get the list with all operations that are pending confirmation.
   "status": "OK",
   "responseObject": [
     {
-      "id": "10de0b9c-791f-4e9f-93c4-e2203951c307",
+      "id": "7e0ba60f-bf22-4ff5-b999-2733784e5eaa",
       "name": "authorize_payment",
-      "data": "{\"amount\":\"100.00\",\"currency\":\"CZK\",\"account\":\"CZ1200000055000000000123\"}",
-      "timestampCreated": "2018-03-21T15:37:37Z",
-      "timestampExpires": "2018-03-21T15:47:37Z",
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017",
+      "operationCreated": "2018-07-02T14:43:13+0000",
+      "operationExpires": "2018-07-02T14:48:17+0000",
       "allowedSignatureType": {
-          "type": "2FA",
-          "variants": ["possession_knowledge", "possession_biometry"]
+        "type": "2FA",
+        "variants": [
+          "possession_knowledge",
+          "possession_biometry"
+        ]
       },
       "formData": {
-          "title": "Confirm payment",
-          "message": "Please confirm payment of 100 CZK to account 1234567890/5500.",
-          "attributes": [
-             {
-               "type": "AMOUNT",
-               "id": "payment.amount",
-               "label": "Amount",
-               "amount": 100.00,
-               "currency": "CZK"
-             },
-             {
-               "type": "KEY_VALUE",
-               "id": "payment.account",
-               "label": "To Account",
-               "value": "1234567890/5500"
-             },
-             {
-               "type": "NOTE",
-               "id": "payment.note",
-               "label": "Note",
-               "note": "Rent - May 2018"
-             },
-             {
-               "type": "HEADING",
-               "id": "payment.heading",
-               "label": "Payment Details"
-             }
-          ]
+        "title": "Confirm Payment",
+        "message": "Hello,\nplease confirm following payment:",
+        "attributes": [
+          {
+            "type": "HEADING",
+            "id": "operation.heading",
+            "label": "Utility Payment"
+          },
+          {
+            "type": "AMOUNT",
+            "id": "operation.amount",
+            "label": "Amount",
+            "amount": 100,
+            "currency": "CZK"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.account",
+            "label": "To Account",
+            "value": "238400856/0300"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.dueDate",
+            "label": "Due Date",
+            "value": "Jun 29, 2017"
+          },
+          {
+            "type": "NOTE",
+            "id": "operation.note",
+            "label": "Note",
+            "note": "Utility Bill Payment - 05/2017"
+          },
+          {
+            "type": "KEY_VALUE",
+            "id": "operation.partyInfo",
+            "label": "Application",
+            "value": "UPC"
+          }
+        ]
       }
     }
   ]
@@ -136,7 +151,7 @@ Confirms an operation with given ID and data. This endpoint requires a signature
 {
   "requestObject": {
       "id": "10de0b9c-791f-4e9f-93c4-e2203951c307",
-      "data": "{\"amount\":\"100.00\",\"currency\":\"CZK\",\"account\":\"CZ1200000055000000000123\"}"
+      "data": "A1*A100CZK*Q238400856/0300**D20170629*NUtility Bill Payment - 05/2017"
   }
 }
 ```
