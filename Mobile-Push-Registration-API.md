@@ -37,6 +37,10 @@ Registers a device to push notifications.
 }
 ```
 
+Supported platforms:
+- `ios`
+- `android`
+
 #### Success Response
 - Status Code: `200`
 - Headers:
