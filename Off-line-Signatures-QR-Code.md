@@ -332,6 +332,7 @@ The `nonce` field is available separately in response, so that the `nonce` can b
 
 ### 4. Generate QR code
 
+Generate the QR code from `offlineData`. Code example in Java:
 ```java
             BitMatrix matrix = new MultiFormatWriter().encode(
                     new String(offlineData.getBytes("UTF-8"), "ISO-8859-1"),
