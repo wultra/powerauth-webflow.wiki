@@ -311,7 +311,7 @@ B
 
 The meaning of individual fields is explained in chapter [Operation Attributes](./operation-attributes). Note that the field values should be normalized as discussed in the same chapter.
 
-### 2. Call PowerAuth SOAP method for creating personalized offline signature payload
+### 2. Call PowerAuth SOAP method 'create personalized offline signature payload'
 
 The SOAP method `createPersonalizedOfflineSignaturePayload` requires two parameters:
 - `activationId` - ID of the activation of mobile device
@@ -319,7 +319,7 @@ The SOAP method `createPersonalizedOfflineSignaturePayload` requires two paramet
 
 The SOAP method is documented in [PowerAuth documentation](https://github.com/lime-company/powerauth-server/wiki/SOAP-Service-Methods#method-createpersonalizedofflinesignaturepayload).
 
-### 3. Obtain response from creating personalized offline signature payload SOAP method and validate QR code data
+### 3. Obtain response from 'create personalized offline signature payload' SOAP method and validate QR code data
 
 The response from SOAP method `createPersonalizedOfflineSignaturePayload` contains data required to display the QR code in field `offlineData`.
 
