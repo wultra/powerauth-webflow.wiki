@@ -37,7 +37,7 @@ Registers a device to push notifications.
 }
 ```
 
-#### OK Response
+#### Success Response
 - Status Code: `200`
 - Headers:
     - `Content-Type: application/json`
