@@ -163,8 +163,25 @@ The example below decorates operation form data by adding banner above the `BANK
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
 
+### Adding headings
+The example below shows how to add a heading attribute:
+
+```java
+formData.addHeading("operation.heading1", "operation.headingTop", ValueFormatType.LOCALIZED_TEXT);
+```
+
+The parameters are:
+* ID of the heading attribute (label is not displayed, so it is not localized)
+* Localization ID of message for heading
+* LOCALIZED_TEXT is the value format type for text localization by chosen language
+
+For non-localized version of heading you can use:
+```java
+formData.addHeading("operation.heading1", "Payment");
+```
+
 ### Adding party information
-The example below decorates operation form data by adding information about third party:
+The example below shows how to add information about a third party:
 ```java
 // Add information about 3rd party
 PartyInfo partyInfo = new PartyInfo();
