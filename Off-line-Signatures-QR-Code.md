@@ -19,7 +19,7 @@ title: Off-line Signature QR Code
   - [`1` Payment](#1-payment)
   - [`2` Login request](#2-login-request)
 - [Forward compatibility](#forward-compatibility)
-- [How to prepare data for QR codes](#how-to-prepare-data-for-qr-codes)
+- [How to generate QR codes](#how-to-generate-qr-codes)
 
 ## Introduction
 
@@ -290,7 +290,7 @@ The general principles of using offline signatures in PowerAuth are documented i
 
 The concrete steps for generating offline signature QR codes in Web Flow are following:
 
-1. Construct offline signature data payload:
+### Construct offline signature data payload:
 
 ```
 {OPERATION_ID}\n
@@ -302,7 +302,7 @@ The concrete steps for generating offline signature QR codes in Web Flow are fol
 
 The meaning of individual fields is explained in chapter [Operation Attributes](./operation-attributes). Note that the field values should be normalized as discussed in the same chapter.
 
-2. Call PowerAuth SOAP method `createPersonalizedOfflineSignaturePayload`
+### Call PowerAuth SOAP method `createPersonalizedOfflineSignaturePayload`
 
 The SOAP method `createPersonalizedOfflineSignaturePayload` requires two parameters:
 - `activationId` - ID of the activation of mobile device
@@ -310,7 +310,7 @@ The SOAP method `createPersonalizedOfflineSignaturePayload` requires two paramet
 
 The SOAP method is documented in [PowerAuth documentation](https://github.com/lime-company/powerauth-server/wiki/SOAP-Service-Methods#method-createpersonalizedofflinesignaturepayload).
 
-3. Obtain `createPersonalizedOfflineSignaturePayload` response and validate QR code data
+### Obtain `createPersonalizedOfflineSignaturePayload` response and validate QR code data
 
 The response from SOAP method `createPersonalizedOfflineSignaturePayload` contains data required to display the QR code in field `offlineData`.
 
@@ -321,7 +321,7 @@ The format of `offlineData` is following:
 
 The `nonce` field is available separately in response, so that the `nonce` can be used for signature verification as documented in [Offline Signatures](./https://github.com/lime-company/powerauth-server/wiki/Offline-Signatures#verifying-offline-signatures).
 
-4. Generate QR code
+### Generate QR code
 
 ```java
             BitMatrix matrix = new MultiFormatWriter().encode(
@@ -336,7 +336,7 @@ The `nonce` field is available separately in response, so that the `nonce` can b
             return "data:image/png;base64," + BaseEncoding.base64().encode(bytes);
 ```
 
-5. Verify ECDSA signature of `offlineData`
+### Verify ECDSA signature of `offlineData`
 
 The `ECDSA_SIGNATURE` should be validated on mobile device to verify authenticity of received data by taking contents of `offlineData` before the `ECDSA_SIGNATURE` and computing the ECDSA signature using `KEY_SERVER_PRIVATE`.
 
