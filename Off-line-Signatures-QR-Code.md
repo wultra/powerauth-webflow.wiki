@@ -325,7 +325,7 @@ The response from SOAP method `createPersonalizedOfflineSignaturePayload` contai
 
 The format of `offlineData` is following:
 ```
-{DATA}\n{NONCE}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}
+{DATA}\n{NONCE_B64}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}
 ```
 
 The `nonce` field is available separately in response, so that the `nonce` can be used for signature verification as documented in [Offline Signatures](./https://github.com/lime-company/powerauth-server/wiki/Offline-Signatures#verifying-offline-signatures).
