@@ -3,6 +3,8 @@ layout: page
 title: Migration from 0.19.0 to 0.20.0
 ---
 
+## Changes in APIs
+
 ### Generalized method for decorating form data in Data Adapter
 
 In previous releases, Data Adater interface contained method:
