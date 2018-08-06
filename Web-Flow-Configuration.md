@@ -192,8 +192,10 @@ Change the client_id and client_secret in SQL snipped below. The scope, authoriz
 Initialization of OAuth 2.0 client:
 ```sql
 INSERT INTO oauth_client_details (client_id, client_secret, scope, authorized_grant_types, additional_information, autoapprove)
-VALUES ('democlient', 'changeme', 'profile', 'authorization_code', '{}', 'true');
+VALUES ('democlient', '$2a$12$MkYsT5igDXSDgRwyDVz1B.93h8F81E4GZJd/spy/1vhjM4CJgeed.', 'profile', 'authorization_code', '{}', 'true');
 ```
+
+Note: bcrypt('changeme', 12) => '$2a$12$MkYsT5igDXSDgRwyDVz1B.93h8F81E4GZJd/spy/1vhjM4CJgeed.'
 
 ## Authentication methods and next step definitions
 
