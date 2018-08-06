@@ -50,5 +50,6 @@
 
 **Releases**
 
+- [Release 0.20.0](https://github.com/lime-company/powerauth-webflow/releases/tag/0.20.0)
 - [Release 0.19.0](https://github.com/lime-company/powerauth-webflow/releases/tag/0.19.0)
 - [Release 0.18.0](https://github.com/lime-company/powerauth-webflow/releases/tag/0.18.0)
