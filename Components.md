@@ -52,7 +52,7 @@ Data Adapter handles following use cases:
 
 * User authentication with remote backend based on provided credentials for form based authentication step.
 * Retrieve user details for given user ID such as firstname and surname.
-* Retrieve bank account information for given user (account names, balances, currencies, etc.).
+* Retrieve data for given user and decorate operation data (e.g. bank account names, balances, currencies, etc.).
 * Notify backend about form data changes, e.g. when user fills in some data in Web Flow frontend.
 * Notify backend about operation status changes: finished operation, failed operation and canceled operation.
 * Send authorization SMS messages with OTP code -- message text is prepared and localized, however SMS message needs to be sent by the remote backend.
