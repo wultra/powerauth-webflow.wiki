@@ -50,7 +50,7 @@ Change owner of the "/opt/ext-resources" to "tomcat:tomcat":
 
 `$ sudo chmod -R -x+X /opt/ext-resources/`
 
-Copy all resources which you want to modify into this folder. See resources in projects powerauth-webflow and powerauth-webflow-i18n which contain original resources which can be modified for the concrete installation.
+Copy all resources which you want to modify into this folder. See resources in the [powerauth-webflow-customization project](https://github.com/wultra/powerauth-webflow-customization/tree/master/ext-resources) which contains original resources which can be modified for the concrete installation.
 
 ### Add required libraries
 
