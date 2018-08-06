@@ -18,7 +18,7 @@ Following functionality needs to be customized during Web Flow deployment by imp
 - decorate form data for given user (e.g. add user bank account list)
 - form data change notification
 - operation status change notification
-- generate authorization code
+- generate OTP code for SMS based authorization
 - generate authorization SMS text
 - send authorization SMS 
 
