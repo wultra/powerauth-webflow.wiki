@@ -160,6 +160,28 @@ The parameters are:
 * `template_id` - 1 = login, 2 = payment
 * `mobile_token_mode` - type field contains either `1FA` or `2FA` depending on number of factors, variants contains allowed keys. See [PowerAuth documentation](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures) for details.
 
+## Migrate to new format of operation data
+
+Operation data format has been standardized in Web Flow. You can use class `OperationDataBuilder` to generate operation data easily. The class is located in project `powerauth-nextstep-model`. 
+
+Sample usage:
+
+```java
+        String operationData = new OperationDataBuilder()
+                .templateVersion("A")
+                .templateId("1")
+                .attr1().amount(payment.getAmount(), payment.getCurrency())
+                .attr2().accountGeneric(payment.getAccount())
+                .attr3().reference(payment.getReference())
+                .attr4().date(payment.getDueDate())
+                .attr5().note(payment.getNote())
+                .build();
+```
+
+You can omit attributes when they are not available (e.g. payment reference).
+
+For more details, see: [Operation Data Syntax](https://github.com/wultra/powerauth-webflow/wiki/Off-line-Signatures-QR-Code#operation-data).
+
 ## Java 9 support
 
 Web Flow version 0.20.0 supports Java 9. However, due to the short support cycle of Java 9 we recommend to use Java 8 in production for PowerAuth and wait with Java upgrade for Java 11 which will be the next long-term support release.
