@@ -7,6 +7,8 @@ title: Installation Manual for Tomcat
 
 This manual describes the installation of Web Flow including setting up the environment. The manual assumes installation on a Linux system, however installation on other OSes contains similar steps.
 
+If you prefer a faster setup, consider trying our [Docker images](https://github.com/wultra/powerauth-docker).
+
 ### Create required user and group
 
 Create group "tomcat" and user "tomcat":
