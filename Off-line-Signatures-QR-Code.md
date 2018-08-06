@@ -361,9 +361,12 @@ Sample usage:
         String operationData = new OperationDataBuilder()
                 .templateVersion("A")
                 .templateId("1")
-                .attr1().amount(paymentForm.getAmount(), paymentForm.getCurrency())
-                .attr2().accountGeneric(paymentForm.getAccount())
-                .attr4().date(paymentForm.getDueDate())
-                .attr5().note(paymentForm.getNote())
+                .attr1().amount(payment.getAmount(), payment.getCurrency())
+                .attr2().accountGeneric(payment.getAccount())
+                .attr3().reference(payment.getReference())
+                .attr4().date(payment.getDueDate())
+                .attr5().note(payment.getNote())
                 .build();
 ```
+
+You can omit attributes when they are not available (e.g. payment reference).
