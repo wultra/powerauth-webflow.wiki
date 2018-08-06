@@ -156,7 +156,19 @@ for (FormFieldConfig config: configs) {
 Attribute attr = formData.addBankAccountChoice(BANK_ACCOUNT_CHOICE_ID, bankAccounts, choiceEnabled, defaultValue);
 ```
 
-### Adding banners
+### Adding form banners
+
+The example below adds a banner on top of the operation form:
+```java
+formData.addBanner(BannerType.BANNER_WARNING, "banner.warning");
+```
+
+The banner types are:
+- BANNER_ERROR
+- BANNER_WARNING
+- BANNER_INFO
+
+### Adding banners before fields
 
 The example below decorates operation form data by adding banner above the `BANK_ACCOUNT_CHOICE` attribute which was previously added:
 ```java
