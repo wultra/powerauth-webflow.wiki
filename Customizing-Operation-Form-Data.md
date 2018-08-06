@@ -163,10 +163,12 @@ The example below adds a banner on top of the operation form:
 formData.addBanner(BannerType.BANNER_WARNING, "banner.warning");
 ```
 
-The banner types are:
+The available banner types are:
 - BANNER_ERROR
 - BANNER_WARNING
 - BANNER_INFO
+
+The second parameter is the localization string with text message of the banner.
 
 ### Adding banners before fields
 
@@ -174,6 +176,15 @@ The example below decorates operation form data by adding banner above the `BANK
 ```java
 formData.addBannerBeforeField(BannerType.BANNER_WARNING, "banner.invalidAccount", attr);
 ```
+
+The available banner types are:
+- BANNER_ERROR
+- BANNER_WARNING
+- BANNER_INFO
+
+The second parameter is the localization string with text message of the banner.
+
+The third parameter is the attribute before which the banner is added.
 
 ### Adding headings
 The example below shows how to add a heading attribute:
