@@ -20,7 +20,6 @@ title: Off-line Signature QR Code
   - [`2` Login request](#2-login-request)
 - [Forward compatibility](#forward-compatibility)
 - [How to generate QR codes](#how-to-generate-qr-codes)
-- [How to build operation data](#how-to-build-operation-data)
 
 ## Introduction
 
@@ -350,23 +349,3 @@ Generate the QR code from `offlineData`. Code example in Java:
 ### 5. Verify ECDSA signature of offlineData
 
 The `ECDSA_SIGNATURE` should be validated on mobile device to verify authenticity of received data by taking contents of `offlineData` before the `ECDSA_SIGNATURE` and computing the ECDSA signature using `KEY_SERVER_PRIVATE`. Both signatures must match before continuing with the offline data signature verification.
-
-## How to build operation data
-
-You can use class `OperationDataBuilder` to generate operation data easily. The class is located in project `powerauth-nextstep-model`. 
-
-Sample usage:
-
-```java
-        String operationData = new OperationDataBuilder()
-                .templateVersion("A")
-                .templateId("1")
-                .attr1().amount(payment.getAmount(), payment.getCurrency())
-                .attr2().accountGeneric(payment.getAccount())
-                .attr3().reference(payment.getReference())
-                .attr4().date(payment.getDueDate())
-                .attr5().note(payment.getNote())
-                .build();
-```
-
-You can omit attributes when they are not available (e.g. payment reference).
