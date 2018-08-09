@@ -225,7 +225,7 @@ Note: `label` and `formattedValue` fields in examples below are always null, bec
 - `label` is localized by taking the `id` and localizing it into current language
 - `formattedValue` is constructed using logic based on `valueFormatType` and field value
 
-AMOUNT:
+`AMOUNT`:
 ```json
         {
           "type": "AMOUNT",
@@ -245,7 +245,7 @@ Remarks:
 - Use ISO format of `currency`, the value is localized using message resources (e.g. `currency.CZK.name`)
 - The `currencyId` value is used to determine localization ID for the word "currency"
 
-KEY_VALUE:
+`KEY_VALUE`:
 ```json
         {
           "type": "KEY_VALUE",
@@ -265,7 +265,7 @@ Remarks:
   - `AMOUNT` - monetary amount formatted in operation locale
   - `ACCOUNT` - account value (not formatted because the syntax may differ greatly)
 
-NOTE:
+`NOTE`:
 ```json
         {
           "type": "NOTE",
@@ -280,7 +280,7 @@ NOTE:
 Remarks:
 - The `note` string is not localized, it is taken "as is".
 
-HEADING:
+`HEADING`:
 ```json
         {
           "type": "HEADING",
@@ -296,7 +296,7 @@ Remarks:
 - The `label` is ignored, the `HEADING` field uses only a value.
 - The `value` is formatted using given `valueFormatType` (same value format types as in `KEY_VALUE`).
 
-BANNER:
+`BANNER`:
 ```json
         {
           "type": "BANNER",
@@ -315,7 +315,7 @@ Remarks:
    - BANNER_WARNING
    - BANNER_INFO
 
-PARTY_INFO:
+`PARTY_INFO`:
 ```json
         {
           "type": "PARTY_INFO",
