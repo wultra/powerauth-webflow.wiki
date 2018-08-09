@@ -216,3 +216,119 @@ formData.addPartyInfo("operation.partyInfo", partyInfo);
 ```
 
 In order to add party information before an existing field instead of appending it after last field, use the `addPartyInfoBeforeField()` method.
+
+### Operation Form Data JSON
+
+When creating operations using Next Step API, you can specify operation form data using JSON instead of using the Java API.
+
+Note: `label` and `formattedValue` fields in examples below are always null, because these values are used internally:
+- `label` is localized by taking the `id` and localizing it into current language
+- `formattedValue` is constructed using logic based on `valueFormatType` and field value
+
+AMOUNT:
+```json
+        {
+          "type": "AMOUNT",
+          "id": "operation.amount",
+          "label": null,
+          "valueFormatType": "AMOUNT",
+          "formattedValue": null,
+          "amount": 100,
+          "currency": "CZK",
+          "currencyId": "operation.currency"
+        }
+```
+
+Remarks:
+- Always use `AMOUNT` as `valueFormatType`
+- The `amount` value can use decimal point
+- Use ISO format of `currency`, the value is localized using message resources (e.g. `currency.CZK.name`)
+- The `currencyId` value is used to determine localization ID for the word "currency"
+
+KEY_VALUE:
+```json
+        {
+          "type": "KEY_VALUE",
+          "id": "operation.account",
+          "label": null,
+          "valueFormatType": "ACCOUNT",
+          "formattedValue": null,
+          "value": "238400856/0300"
+        }
+```
+Remarks:
+- Supported value format types which influence the `formattedValue`: 
+  - `TEXT` - non-localized text (as is)
+  - `LOCALIZED_TEXT` - localized text (using message resources)
+  - `DATE` - date formatted in operation locale
+  - `NUMBER` - generic number formatted in operation locale
+  - `AMOUNT` - monetary amount formatted in operation locale
+  - `ACCOUNT` - account value (not formatted because the syntax may differ greatly)
+
+NOTE:
+```json
+        {
+          "type": "NOTE",
+          "id": "operation.note",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "note": "Utility Bill Payment - 05/2017"
+        }
+```
+
+Remarks:
+- The `note` string is not localized, it is taken "as is".
+
+HEADING:
+```json
+        {
+          "type": "HEADING",
+          "id": "operation.heading1",
+          "label": null,
+          "valueFormatType": "TEXT",
+          "formattedValue": null,
+          "value": "Heading"
+        }
+```
+
+Remarks:
+- The `label` is ignored, the `HEADING` field uses only a value.
+- The `value` is formatted using given `valueFormatType` (same value format types as in `KEY_VALUE`).
+
+BANNER:
+```json
+        {
+          "type": "BANNER",
+          "id": "banner.error",
+          "label": null,
+          "message": null,
+          "bannerType": "BANNER_ERROR"
+        }
+```
+
+Remarks:
+- The `label` is ignored, the `BANNER` field uses only a value.
+- The banner message is taken from the `id` field by localizing message resource with such ID.
+- Supported banner types:
+   - BANNER_ERROR
+   - BANNER_WARNING
+   - BANNER_INFO
+
+PARTY_INFO:
+```json
+        {
+          "type": "PARTY_INFO",
+          "id": "operation.partyInfo",
+          "label": null,
+          "partyInfo": {
+            "logoUrl": "https://itesco.cz/img/logo/logo.svg",
+            "name": "Tesco",
+            "description": "Objevte více příběhů psaných s chutí",
+            "websiteUrl": "https://itesco.cz/hello/vse-o-jidle/pribehy-psane-s-chuti/clanek/tomovy-burgery-pro-zapalene-fanousky/15012"
+          }
+        }
+```
+
+Remarks:
+- The value is structured and it is not localized.
