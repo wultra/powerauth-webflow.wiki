@@ -114,10 +114,15 @@ Get the list with all operations that are pending confirmation.
             "note": "Utility Bill Payment - 05/2017"
           },
           {
-            "type": "KEY_VALUE",
+            "type": "PARTY_INFO",
             "id": "operation.partyInfo",
             "label": "Application",
-            "value": "UPC"
+            "partyInfo": {
+              "logoUrl": "https://itesco.cz/img/logo/logo.svg",
+              "name": "Tesco",
+              "description": "Find out more about Tesco...",
+              "websiteUrl": "https://itesco.cz/hello"
+            }
           }
         ]
       }
