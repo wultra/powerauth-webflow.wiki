@@ -93,7 +93,9 @@ Get the list with all operations that are pending confirmation.
             "id": "operation.amount",
             "label": "Amount",
             "amount": 100,
-            "currency": "CZK"
+            "currency": "CZK",
+            "amountFormatted": "100,00",
+            "currencyFormatted": "Kč"
           },
           {
             "type": "KEY_VALUE",
