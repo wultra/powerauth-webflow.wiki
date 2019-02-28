@@ -1,7 +1,8 @@
----
-layout: page
-title: Migration from 0.19.0 to 0.20.0
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Flow-0.20.0**
+
+**Please use the new developer portal to access documentation.**
+***
 
 ## Changes Since 0.19.0
 

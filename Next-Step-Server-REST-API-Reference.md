@@ -1,7 +1,8 @@
----
-layout: page
-title: NextStep Server RESTful API Reference
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Next-Step-Server-REST-API-Reference**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Web Flow communicates with the Next Step Server via a REST API to resolve the next step in the authentication process. This chapter defines the REST API implemented by Next Step Server and consumed by the Web Flow Server during authentication. The REST API can be also used by other components.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Web Flow
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Web Flow provides federated authentication and authorization services for securing web applications. Web Flow is built using [PowerAuth security protocol](https://github.com/lime-company/powerauth-crypto/wiki) and performs role of [an OAuth 2.0 provider](http://projects.spring.io/spring-security-oauth/docs/oauth2.html).
 

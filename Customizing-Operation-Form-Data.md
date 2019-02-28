@@ -1,7 +1,8 @@
----
-layout: page
-title: Customizing Operation Form Data
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Customizing-Operation-Form-Data**
+
+**Please use the new developer portal to access documentation.**
+***
 
 When creating an operation, you can customize the operation form data. This customization has an effect on how the operation form data is displayed during the operation review step.
 

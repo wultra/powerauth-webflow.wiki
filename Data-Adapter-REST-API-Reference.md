@@ -1,7 +1,8 @@
----
-layout: page
-title: Data Adapter RESTful API Reference
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Data-Adapter-REST-API-Reference**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Web Flow server communicates with the Data Adapter via a REST API. This chapter defines the REST API implemented by Data Adapter and consumed by the Web Flow Server.
 

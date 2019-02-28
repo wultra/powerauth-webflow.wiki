@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Web Flow Architecture
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Flow-Architecture**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow architecture diagram:
 

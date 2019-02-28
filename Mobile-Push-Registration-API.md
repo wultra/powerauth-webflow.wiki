@@ -1,7 +1,8 @@
----
-layout: page
-title: Mobile Push Registration API
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Mobile-Push-Registration-API**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In order to register mobile device to the push notifications, following endpoints are published.
 

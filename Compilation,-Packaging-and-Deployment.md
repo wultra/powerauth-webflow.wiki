@@ -1,7 +1,8 @@
----
-layout: page
-title: Compilation, Packaging and Deployment
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Compilation,-Packaging-and-Deployment**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow uses Maven for compilation and packaging. Java 8 should be used to compile Web Flow.
 

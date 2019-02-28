@@ -1,7 +1,8 @@
----
-layout: page
-title: Off-line Signature QR Code
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Off-line-Signatures-QR-Code**
+
+**Please use the new developer portal to access documentation.**
+***
 
 ## Table of contents
 

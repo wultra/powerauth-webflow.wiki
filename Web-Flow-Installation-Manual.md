@@ -1,7 +1,8 @@
----
-layout: page
-title: Installation Manual for Tomcat
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Flow-Installation-Manual**
+
+**Please use the new developer portal to access documentation.**
+***
 
 ## Purpose of this document
 

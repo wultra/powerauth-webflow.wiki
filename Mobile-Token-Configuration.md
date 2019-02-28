@@ -1,7 +1,8 @@
----
-layout: page
-title: Mobile Token Configuration
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Mobile-Token-Configuration**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Mobile Token application requires configuration in order to set an active activation for the `POWERAUTH_TOKEN` authentication method for given user. Mobile token configuration should be performed when user activates the mobile token (e.g. in internet banking). When the user disables the mobile token, the activation should be unconfigured, too.
 

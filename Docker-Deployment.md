@@ -1,7 +1,8 @@
----
-layout: page
-title: Docker Deployment
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Docker-Deployment**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow can be deployed using Docker.
 

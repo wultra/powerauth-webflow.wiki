@@ -1,7 +1,8 @@
----
-layout: page
-title: WebSocket Communication Protocol
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Socket-Communication-Protocol**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow uses Web Sockets to deliver a better user experience with instant reaction of the web user interface to authorization events. This chapter describes the communication protocol.
 

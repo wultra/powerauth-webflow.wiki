@@ -1,7 +1,8 @@
----
-layout: page
-title: Basic Definitions
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Basic-Definitions**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This chapter describes basic definitions of terminology used during the Web Flow authentication and authorization process.
 

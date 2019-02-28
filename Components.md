@@ -1,7 +1,8 @@
----
-layout: page
-title: Web Flow Components
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Components**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow consists of following compoments:
 - [Web Flow Server](#web-flow-server)

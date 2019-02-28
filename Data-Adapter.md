@@ -1,7 +1,8 @@
----
-layout: page
-title: Data Adapter
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Data-Adapter**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Data Adapter integrates Web Flow with other backends required for the authentication process.
 

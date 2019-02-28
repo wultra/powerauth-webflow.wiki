@@ -1,7 +1,8 @@
----
-layout: page
-title: Mobile Token API
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Mobile-Token-API**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Mobile token API provides access to operations.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: Migration Guides
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Migration-Instructions**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Migration guides:
 

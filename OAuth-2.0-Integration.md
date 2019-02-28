@@ -1,7 +1,8 @@
----
-layout: page
-title: OAuth 2.0 Integration
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/OAuth-2.0-Integration**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow serves a role of an [OAuth 2.0 provider](http://projects.spring.io/spring-security-oauth/docs/oauth2.html).
 

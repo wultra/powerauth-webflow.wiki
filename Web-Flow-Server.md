@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Web Flow
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Flow-Server**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow is the main component which serves as an OAuth 2.0 provider.
 

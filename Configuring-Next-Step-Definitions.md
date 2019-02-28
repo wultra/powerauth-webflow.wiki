@@ -1,7 +1,8 @@
----
-layout: page
-title: Configuring NextStep Definitions
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Configuring-Next-Step-Definitions**
+
+**Please use the new developer portal to access documentation.**
+***
 
 During Web Flow deployment authentication methods and next step definitions need to be customized. The customization is currently done using SQL.
 

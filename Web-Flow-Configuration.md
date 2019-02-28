@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Web Flow Configuration
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Web-Flow-Configuration**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This chapter describes configuration of Web Flow.
 

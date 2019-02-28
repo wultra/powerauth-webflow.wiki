@@ -1,7 +1,8 @@
----
-layout: page
-title: Database Table Structure
----
+***
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Database-Table-Structure**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Web Flow requires a database to store data. It is tested with MySQL and Oracle, but should be easily adapted to any other SQL database which supports JDBC.
 
