@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Data-Adapter**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Data-Adapter**
 
 **Please use the new developer portal to access documentation.**
 ***

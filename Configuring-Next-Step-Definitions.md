@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Configuring-Next-Step-Definitions**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Configuring-Next-Step-Definitions**
 
 **Please use the new developer portal to access documentation.**
 ***

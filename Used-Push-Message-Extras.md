@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-webflow/Used-Push-Message-Extras**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Used-Push-Message-Extras**
 
 **Please use the new developer portal to access documentation.**
 ***
