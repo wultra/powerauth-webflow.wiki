@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Web-Socket-Communication-Protocol**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-webflow/Web-Socket-Communication-Protocol**
 
 **Please use the new developer portal to access documentation.**
 ***

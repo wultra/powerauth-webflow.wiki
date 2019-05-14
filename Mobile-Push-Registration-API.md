@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Mobile-Push-Registration-API**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-webflow/Mobile-Push-Registration-API**
 
 **Please use the new developer portal to access documentation.**
 ***

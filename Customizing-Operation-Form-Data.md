@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Customizing-Operation-Form-Data**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-webflow/Customizing-Operation-Form-Data**
 
 **Please use the new developer portal to access documentation.**
 ***

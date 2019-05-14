@@ -1,5 +1,5 @@
 ***
-**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-webflow/Compilation,-Packaging-and-Deployment**
+**PowerAuth Web Flow documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-webflow/Compilation,-Packaging-and-Deployment**
 
 **Please use the new developer portal to access documentation.**
 ***
